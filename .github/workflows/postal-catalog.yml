@@ -1,0 +1,68 @@
+name: 郵印情報 全国取得試験
+on:
+  push:
+    paths: ['.github/workflows/postal-catalog.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Collect official index links
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.robotparser, urllib.parse, time, json, re
+          from html.parser import HTMLParser
+          from pathlib import Path
+          host='https://www.post.japanpost.jp'
+          root=host+'/enjoy/culture/stamp/'
+          agent='YuinBiyori'
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':agent})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  if urllib.parse.urlsplit(r.geturl()).netloc!='www.post.japanpost.jp':
+                      raise ValueError('unexpected host')
+                  return r.read(3000000).decode('utf-8','replace')
+          robots=urllib.robotparser.RobotFileParser()
+          robots.parse(get(host+'/robots.txt').splitlines())
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.links=set()
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a':
+                      h=dict(attrs).get('href')
+                      if h: self.links.add(h)
+          def links(url):
+              if not robots.can_fetch(agent,url): raise ValueError('robots restriction')
+              time.sleep(3)
+              p=Links();p.feed(get(url))
+              return {urllib.parse.urljoin(url,x) for x in p.links}
+          def valid(url, path):
+              p=urllib.parse.urlsplit(url)
+              return p.scheme=='https' and p.netloc=='www.post.japanpost.jp' and p.path==path
+          result={}; errors=[]
+          for i in range(1,48):
+              url=root+'fuke/result_pre.php?pref_id='+str(i)
+              try:
+                  ls=links(url)
+                  details=sorted(x for x in ls if valid(x,'/enjoy/culture/stamp/fuke/detail.php') and re.fullmatch(r'id=[0-9]+',urllib.parse.urlsplit(x).query))
+                  result[str(i)]=details
+                  print(i,len(details),flush=True)
+              except Exception as e:
+                  errors.append({'pref_id':i,'error':str(e)})
+          small=[]
+          try:
+              small=sorted(x for x in links(root+'small/index.php') if valid(x,'/enjoy/culture/stamp/small/detail.php'))
+          except Exception as e: errors.append({'small':str(e)})
+          Path('review').mkdir()
+          Path('review/index-links.json').write_text(json.dumps({'prefecture_index_links':result,'small_index_links':small,'errors':errors},ensure_ascii=False,indent=2))
+          print('Total distinct landscape links:',len(set(x for xs in result.values() for x in xs)))
+          print('Small links:',len(small),'Errors:',len(errors))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: postal-index-review
+          path: review/
+          retention-days: 7
