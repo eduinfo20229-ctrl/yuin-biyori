@@ -24,6 +24,12 @@ def normalized(value):
 def comparable(value):
     return re.sub(r"[‐‑‒–—―−－]", "-", re.sub(r"\s+", "", normalized(value)))
 
+def strip_duplicate_prefecture(address, pref):
+    """Remove only a duplicated leading prefecture, not any city or district."""
+    if pref in PREFS and address.startswith(pref + pref) and len(address)>2*len(pref):
+        return address[len(pref):]
+    return address
+
 def parse_date(value):
     v = normalized(value)
     if not v or v in ("-", "不明"):
@@ -57,6 +63,7 @@ def facts(rec):
         raise ValueError("unknown prefecture/address")
     if rec.get("prefecture_ids") and {str(PREFS.index(pref) + 1)} != {str(x) for x in rec["prefecture_ids"]}:
         raise ValueError("index prefecture and address differ")
+    address = strip_duplicate_prefecture(address, pref)
     note = normalized(f.get("備考"))
     if start_is_metadata(note):
         raise ValueError("official start field is not first-use date")
@@ -114,13 +121,16 @@ def stage(catalog, records):
             for key in ("start", "end"):
                 if row[key] and target.get(key) and row[key] != target[key]:
                     raise ValueError("existing " + key + " differs")
-            if row["address"] and target.get("address") and comparable(target["address"]) != comparable(row["address"]):
+            existing_address = strip_duplicate_prefecture(normalized(target.get("address")), row["pref"])
+            if row["address"] and target.get("address") and comparable(existing_address) != comparable(row["address"]):
                 raise ValueError("existing address differs")
             if target.get("status") == "使用終了" and row["start"] and not target.get("end"):
                 raise ValueError("ended existing version needs manual review")
             if (row["start"] or target.get("start")) and (row["end"] or target.get("end")) and (row["start"] or target["start"]) > (row["end"] or target["end"]):
                 raise ValueError("combined dates reversed")
             patch = {k:row[k] for k in ("address", "start", "end") if row[k] and not target.get(k)}
+            if target.get("address") and existing_address != normalized(target["address"]) and comparable(existing_address) == comparable(row["address"]):
+                patch["address"] = row["address"]
             if not DETAIL.fullmatch(target.get("source", "")):
                 patch["source"] = source
             if patch:

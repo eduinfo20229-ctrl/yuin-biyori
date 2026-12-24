@@ -51,6 +51,16 @@ class StageTests(unittest.TestCase):
         result,report=stage(original,[record()])
         self.assertEqual(result,original)
         self.assertEqual(report["counts"]["review"],1)
+    def test_duplicate_prefecture_only(self):
+        result,report=stage({"marks":[]},[record(address="〒100-0001 東京都東京都千代田区1-2-3")])
+        self.assertEqual(result["marks"][0]["address"],"東京都千代田区1-2-3")
+        orig={"marks":[legacy(id="jp-fuke-42",source=ROOT+"detail.php?id=42",address="東京都東京都千代田区1-2-3")]}
+        result,report=stage(orig,[record()])
+        self.assertEqual(report["counts"]["updated"],1)
+        self.assertEqual(result["marks"][0],dict(orig["marks"][0], address="東京都千代田区1-2-3"))
+        result,report=stage(orig,[record(address="東京都新宿区1-2-3")])
+        self.assertEqual(result,orig)
+        self.assertEqual(report["counts"]["review"],1)
     def test_abolition_needs_review(self):
         for field in ("廃止日","廃止年月日","最終使用日"):
             with self.subTest(field=field):
