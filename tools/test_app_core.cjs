@@ -34,4 +34,10 @@ assert.throws(()=>run("prepareBulk([{id:'bad',name:'試験郵便局',kind:'風�
 assert.throws(()=>run("prepareBulk([{id:'bad',name:'試験郵便局',kind:'風景印',pref:'東京都',abolished:'2020-02-30'}],'marks',[])"),/日付/);
 run("q=db.marks.find(m=>m.abolished&&!m.end).name;prefFilter='';filter='使用終了';markPage=0;results()");
 assert.ok(el('#results').innerHTML.includes('廃止日：'));
-console.log('App regression: 23 assertions passed; actual published feed + 1800 mock rows, search, paging and preservation.');
+// Verify backups preserve full records, while invalid or duplicate rows cannot be restored.
+assert.equal(run("validateBackup({marks:[{id:'m',name:'局',owned:true,memo:'keep'}],stamps:[],photos:[{mark:'m',note:'keep'}]}).marks[0].memo"),'keep');
+assert.throws(()=>run("validateBackup({marks:[null],stamps:[],photos:[]})"),/記録形式/);
+assert.throws(()=>run("validateBackup({marks:[{id:'x',name:'局'},{id:'x',name:'局2'}],stamps:[],photos:[]})"),/ID重複/);
+assert.throws(()=>run("validateBackup({marks:[],stamps:[],photos:[{image:{bad:true}}]})"),/画像形式/);
+assert.throws(()=>run("validateBackup({marks:[],stamps:[]})"),/一覧/);
+console.log('App regression: 28 assertions passed; actual published feed + 1800 mock rows, search, paging and preservation.');

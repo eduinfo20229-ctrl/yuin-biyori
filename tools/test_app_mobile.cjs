@@ -63,6 +63,19 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
     await page.reload();await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
     assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length]),[expected,2]);
+    // Malformed backup must not display a replacement confirmation or mutate saved data.
+    await page.getByRole('button',{name:'設定',exact:true}).click();
+    const saved=await page.evaluate(()=>localStorage.getItem(key));
+    const badDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
+    await page.locator('#import').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({marks:[null],stamps:[],photos:[]}))});
+    assert.deepEqual(await badDialog,['alert','バックアップ形式が正しくありません']);
+    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),saved);
+    const goodDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
+    await page.locator('#import').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(saved)});
+    assert.deepEqual(await goodDialog,['confirm','現在の記録を上書きしますか？']);
+    await page.waitForFunction(()=>JSON.stringify(db)===localStorage.getItem(key));
+    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),saved);
+    await page.getByRole('button',{name:'郵印',exact:true}).click();
     // Large catalog stress: no more than 50 cards per page; date display does not mutate persisted catalog.
     await page.evaluate(()=>{for(let i=0;i<1800;i++)db.marks.push({id:'test-'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',end:'',status:'不明',owned:false});render()});
     assert.equal(await page.locator('#results article').count(),50);
