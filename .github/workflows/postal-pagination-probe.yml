@@ -1,0 +1,94 @@
+name: 風景印 一覧の追加ページ確認
+on:
+  push:
+    paths: ['.github/workflows/postal-pagination-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: postal-details
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect only advertised pagination
+        run: |
+          python - <<'PY'
+          import json, re, time, urllib.request, urllib.parse, urllib.robotparser
+          from html.parser import HTMLParser
+          from pathlib import Path
+          host='https://www.post.japanpost.jp'
+          base=host+'/enjoy/culture/stamp/fuke/'
+          agent='YuinBiyori'
+          # Reject redirects even to same host, rather than issue unreviewed extra requests.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  raise PermissionError('Redirect: stop and review')
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              p=urllib.parse.urlsplit(url)
+              if p.scheme!='https' or p.netloc!='www.post.japanpost.jp': raise PermissionError('Unexpected host')
+              with opener.open(urllib.request.Request(url,headers={'User-Agent':agent}),timeout=20) as r:
+                  data=r.read(3000001)
+                  if len(data)>3000000: raise ValueError('Oversized response')
+                  return data.decode(r.headers.get_content_charset() or 'utf-8')
+          rp=urllib.robotparser.RobotFileParser()
+          rp.parse(get(host+'/robots.txt').splitlines())
+          rate=rp.request_rate(agent)
+          delay=max(8,rp.crawl_delay(agent) or 0,rate.seconds/rate.requests if rate and rate.requests else 0)
+          def fetch(url):
+              if not rp.can_fetch(agent,url): raise PermissionError('robots restriction')
+              time.sleep(delay)
+              return get(url)
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.details=set();self.more=[];self.scripts=[];self.inline=[];self.inscript=False;self.anchor=None
+              def handle_starttag(self,t,a):
+                  attrs=dict(a)
+                  if t=='script':
+                      if attrs.get('src'): self.scripts.append(attrs['src'])
+                      else: self.inscript=True
+                  if t=='a':
+                      self.anchor=[attrs,'']
+                      u=urllib.parse.urljoin(base,attrs.get('href',''))
+                      if u.startswith(base+'detail.php?') and re.fullmatch('id=[0-9]+',urllib.parse.urlsplit(u).query): self.details.add(u)
+              def handle_data(self,d):
+                  if self.inscript and any(s in d for s in ('item.php','pref_id','さらに表示','loadMore')): self.inline.append(d[:4000])
+                  if self.anchor: self.anchor[1]+=d
+              def handle_endtag(self,t):
+                  if t=='script': self.inscript=False
+                  if t=='a' and self.anchor:
+                      a,txt=self.anchor; self.anchor=None
+                      if 'さらに表示' in txt or 'item.php' in a.get('href',''): self.more.append({'text':txt.strip(),'attributes':a})
+          def parse(u):
+              p=Page(); p.feed(fetch(u))
+              return {'source':u,'count':len(p.details),'detail_links':sorted(p.details),'pagination_anchors':p.more,'script_paths':p.scripts,'inline_pagination_snippets':p.inline}
+          first=parse(base+'result_pre.php?pref_id=13')
+          result={'first':first,'fragment':None,'next':None}
+          if not first['count']: raise ValueError('empty index')
+          # Follow only the observed public pagination link, at most once.
+          def advertised(page):
+              for a in page['pagination_anchors']:
+                  u=urllib.parse.urljoin(page['source'],a['attributes'].get('href',''))
+                  if re.fullmatch(re.escape(base)+r'item\.php\?page=[1-9][0-9]*&pref_id=13',u): return u
+              return None
+          u=advertised(first)
+          if u:
+              fragment=parse(u); result['fragment']=fragment
+              result['new_in_fragment']=len(set(fragment['detail_links'])-set(first['detail_links']))
+              u2=advertised(fragment)
+              if u2 and u2!=u:
+                  result['next']=parse(u2)
+                  result['new_in_next']=len(set(result['next']['detail_links'])-set(first['detail_links'])-set(fragment['detail_links']))
+          Path('review').mkdir()
+          Path('review/pagination.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+          print({k:v if not isinstance(v,dict) else {'count':v['count'],'source':v['source'],'pagination_anchors':v['pagination_anchors'],'script_paths':v['script_paths']} for k,v in result.items()})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postal-pagination-probe
+          path: review/
+          retention-days: 30
