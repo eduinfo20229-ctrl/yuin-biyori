@@ -3,6 +3,12 @@ on:
   push:
     paths: ['.github/workflows/postal-details.yml']
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'sample: 6件の確認 / catalog: 全国候補の再取得'
+        type: choice
+        options: [sample, catalog]
+        default: sample
 permissions:
   contents: read
   actions: read
@@ -14,85 +20,138 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: postal-index-review
-          run-id: 49316677215
-          github-token: ${{ github.token }}
-          path: input
       - name: Collect detail facts
+        env:
+          MODE: ${{ inputs.mode || 'sample' }}
         run: |
           python - <<'PY'
-          import json, re, time, urllib.request, urllib.parse, urllib.robotparser
+          import json, re, time, os, urllib.request, urllib.parse, urllib.robotparser
           from html.parser import HTMLParser
           from pathlib import Path
           from datetime import datetime, timezone
           host='https://www.post.japanpost.jp'
           agent='YuinBiyori'
+          root=host+'/enjoy/culture/stamp/fuke/'
+          mode=os.environ.get('MODE','sample')
           def get(url):
               req=urllib.request.Request(url,headers={'User-Agent':agent})
-              with urllib.request.urlopen(req,timeout=25) as r:
-                  if urllib.parse.urlsplit(r.geturl()).netloc!='www.post.japanpost.jp':
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  target=urllib.parse.urlsplit(r.geturl())
+                  if target.scheme!='https' or target.netloc!='www.post.japanpost.jp':
                       raise ValueError('Unexpected redirect')
-                  return r.read(3000000).decode('utf-8','replace')
+                  raw=r.read(3000001)
+                  if len(raw)>3000000: raise ValueError('Oversized response')
+                  charset=r.headers.get_content_charset()
+                  meta=re.search(br'charset\s*=\s*["\']?([a-zA-Z0-9_-]+)',raw[:8192],re.I)
+                  if not charset and meta: charset=meta.group(1).decode('ascii')
+                  for enc in dict.fromkeys([charset,'utf-8','cp932']):
+                      if not enc: continue
+                      try: return raw.decode(enc)
+                      except (UnicodeError,LookupError): pass
+                  raise ValueError('Unrecognized document encoding')
           robots=urllib.robotparser.RobotFileParser()
           robots.parse(get(host+'/robots.txt').splitlines())
+          def fetch(url):
+              if not robots.can_fetch(agent,url): raise PermissionError('robots restriction')
+              time.sleep(max(5,robots.crawl_delay(agent) or 0))
+              return get(url)
+          def norm(s):
+              return ' '.join(s.split()).strip(' ：:')
           class Page(HTMLParser):
               def __init__(self):
-                  super().__init__();self.rows=[];self.row=None;self.cell=None;self.head=None;self.headings=[]
+                  super().__init__()
+                  self.captures=[];self.parts=[];self.headings=[];self.links=set();self.images=[]
               def handle_starttag(self,t,a):
-                  if t=='tr': self.row=[]
-                  if t in ('th','td') and self.row is not None: self.cell=[]
-                  if t in ('h1','h2','h3'): self.head=[]
+                  attrs=dict(a)
+                  if t in ('dt','dd','th','td','h1','h2','h3'):
+                      self.captures.append([t,[]])
+                  if t in ('br','p','div','li'):
+                      for _,chars in self.captures: chars.append(' ')
+                  if t=='a' and attrs.get('href'): self.links.add(attrs['href'])
+                  if t=='img' and attrs.get('src'): self.images.append(attrs)
               def handle_data(self,d):
-                  if self.cell is not None:self.cell.append(d)
-                  if self.head is not None:self.head.append(d)
+                  for _,chars in self.captures: chars.append(d)
               def handle_endtag(self,t):
-                  if t in ('th','td') and self.cell is not None:
-                      self.row.append(' '.join(''.join(self.cell).split()));self.cell=None
-                  if t=='tr' and self.row is not None:
-                      self.rows.append(self.row);self.row=None
-                  if t in ('h1','h2','h3') and self.head is not None:
-                      self.headings.append(' '.join(''.join(self.head).split()));self.head=None
-          src=json.loads(next(Path('input').rglob('index-links.json')).read_text())
-          urls={}
-          for pref,ls in src['prefecture_index_links'].items():
-              for u in ls: urls.setdefault(u,[]).append(pref)
-          assert len(urls)==1880,len(urls)
-          Path('review').mkdir(exist_ok=True)
-          out=Path('review/details.jsonl')
-          errors=Path('review/errors.jsonl')
-          n=0;bad=0;consecutive=0
-          for i,(u,prefs) in enumerate(sorted(urls.items()),1):
+                  for i in range(len(self.captures)-1,-1,-1):
+                      if self.captures[i][0]==t:
+                          tag,chars=self.captures.pop(i)
+                          value=norm(''.join(chars))
+                          if t.startswith('h'): self.headings.append(value)
+                          else: self.parts.append((tag,value))
+                          break
+              def fields(self):
+                  accepted={'使用開始日','使用終了日','使用期間','廃止日','意匠図案説明','図案作成者名','備考','郵便局名','開設場所','郵便局住所','住所','所在地','開設時間'}
+                  result={}
+                  for (tag,key),(next_tag,value) in zip(self.parts,self.parts[1:]):
+                      if tag in ('dt','th','td') and next_tag in ('dd','td') and key in accepted and value:
+                          if key in result and result[key]!=value: raise ValueError('Conflicting field: '+key)
+                          result[key]=value
+                  return result
+          def detail_url(u):
               p=urllib.parse.urlsplit(u)
-              if p.scheme!='https' or p.netloc!='www.post.japanpost.jp' or p.path!='/enjoy/culture/stamp/fuke/detail.php' or not re.fullmatch(r'id=[0-9]+',p.query):
-                  raise ValueError('Unexpected URL')
-              if not robots.can_fetch(agent,u): raise ValueError('robots restriction')
-              time.sleep(max(5,robots.crawl_delay(agent) or 0))
+              return p.scheme=='https' and p.netloc=='www.post.japanpost.jp' and p.path=='/enjoy/culture/stamp/fuke/detail.php' and bool(re.fullmatch(r'id=[0-9]+',p.query))
+          def parse_detail(u,body,prefs):
+              page=Page();page.feed(body)
+              fields=page.fields()
+              if not fields.get('郵便局名') or not any(fields.get(k) for k in ('開設場所','郵便局住所','住所','所在地')) or not any(fields.get(k) for k in ('使用開始日','使用終了日','使用期間','廃止日','意匠図案説明')):
+                  raise ValueError('Missing required detail fields; tags='+','.join(t for t,_ in page.parts[:35]))
+              imgs=[]
+              for im in page.images:
+                  if '風景印' in im.get('alt',''):
+                      src=urllib.parse.urljoin(u,im['src']);p=urllib.parse.urlsplit(src)
+                      if p.scheme=='https' and p.netloc=='www.post.japanpost.jp': imgs.append(src)
+              return {'source':u,'prefecture_ids':prefs,'headings':page.headings,'fields':fields,'image_urls':sorted(set(imgs)),'retrieved_at':datetime.now(timezone.utc).isoformat()}
+          # Self-contained regression check of both old and new markup.
+          for fixture in (
+              '<h1>テスト郵便局</h1><dl><dt>郵便局名</dt><dd>テスト郵便局</dd><dt>開設場所</dt><dd>東京都<br>テスト</dd><dt>使用開始日</dt><dd>2026年1月1日</dd></dl>',
+              '<table><tr><th>郵便局名</th><td>テスト郵便局</td></tr><tr><th>開設場所</th><td>東京都</td></tr><tr><th>使用開始日</th><td>2026年1月1日</td></tr></table>',
+          ):
+              assert parse_detail(root+'detail.php?id=1',fixture,[])['fields']['郵便局名']=='テスト郵便局'
+          Path('review').mkdir(exist_ok=True)
+          out=Path('review/details.jsonl');errors=Path('review/errors.jsonl')
+          out.touch();errors.touch()
+          def append(path,rec):
+              with path.open('a',encoding='utf-8') as f: f.write(json.dumps(rec,ensure_ascii=False)+'\n')
+          urls={}
+          if mode=='catalog':
+              for i in range(1,48):
+                  u=root+'result_pre.php?pref_id='+str(i)
+                  try:
+                      page=Page();page.feed(fetch(u))
+                      found=sorted({urllib.parse.urljoin(u,x) for x in page.links if detail_url(urllib.parse.urljoin(u,x))})
+                      if not found: raise ValueError('No detail links in prefecture '+str(i))
+                      for link in found: urls.setdefault(link,[]).append(str(i))
+                      print('Prefecture',i,len(found),flush=True)
+                  except Exception as e:
+                      append(errors,{'source':u,'error':str(e)})
+                      raise
+              Path('review/index-links.json').write_text(json.dumps(urls,ensure_ascii=False),encoding='utf-8')
+          else:
+              for i in (10035,10037,10069,10070,10071,12534):
+                  urls[root+'detail.php?id='+str(i)]=[]
+          n=bad=consecutive=0
+          for i,(u,prefs) in enumerate(sorted(urls.items()),1):
+              if not detail_url(u): raise ValueError('Unexpected URL')
               try:
-                  page=Page();page.feed(get(u))
-                  fields={}
-                  for row in page.rows:
-                      if len(row)>=2:
-                          key=row[0].strip(' ：:')
-                          if any(x in key for x in ('郵便局','局名','所在地','住所','使用','廃止','図案','図柄','意匠','郵頼','押印','配備')):
-                              fields[key]=' '.join(row[1:])
-                  if not fields: raise ValueError('No recognized fields')
-                  rec={'source':u,'prefecture_ids':prefs,'headings':page.headings,'fields':fields,'retrieved_at':datetime.now(timezone.utc).isoformat()}
-                  with out.open('a',encoding='utf-8') as f:f.write(json.dumps(rec,ensure_ascii=False)+'\n')
+                  rec=parse_detail(u,fetch(u),prefs)
+                  append(out,rec)
                   n+=1;consecutive=0
+                  if mode=='sample': print('OK',u,rec['fields']['郵便局名'],flush=True)
               except Exception as e:
                   bad+=1;consecutive+=1
-                  with errors.open('a',encoding='utf-8') as f:f.write(json.dumps({'source':u,'error':str(e)},ensure_ascii=False)+'\n')
-                  if getattr(e,'code',None) in (403,429,503) or consecutive>=5:
+                  append(errors,{'source':u,'error':str(e)})
+                  print('ERROR',u,str(e),flush=True)
+                  if isinstance(e,PermissionError) or getattr(e,'code',None) in (403,429,503) or consecutive>=5:
                       print('Stopped to respect site limits or repeated failures',flush=True);break
-              if i%25==0:print('Processed',i,'of',len(urls),'success',n,'errors',bad,flush=True)
-          Path('review/summary.json').write_text(json.dumps({'expected':len(urls),'success':n,'errors':bad,'complete':n==len(urls)}))
-          print('Success',n,'Errors',bad,'Expected',len(urls),flush=True)
+              if i%25==0: print('Processed',i,'of',len(urls),'success',n,'errors',bad,flush=True)
+          summary={'mode':mode,'expected':len(urls),'success':n,'errors':bad,'complete':n==len(urls)}
+          Path('review/summary.json').write_text(json.dumps(summary),encoding='utf-8')
+          print(summary,flush=True)
+          if not summary['complete']: raise SystemExit('Review incomplete; no data has been published')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: postal-detail-review
           path: review/
-          retention-days: 30
+          retention-days: 90
