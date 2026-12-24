@@ -72,7 +72,8 @@ jobs:
           def advertised(page):
               for a in page['pagination_anchors']:
                   u=urllib.parse.urljoin(page['source'],a['attributes'].get('href',''))
-                  if re.fullmatch(re.escape(base)+r'item\.php\?page=[1-9][0-9]*&pref_id=13',u): return u
+                  parts=urllib.parse.urlsplit(u); q=urllib.parse.parse_qs(parts.query,strict_parsing=True)
+                  if parts.scheme=='https' and parts.netloc=='www.post.japanpost.jp' and parts.path=='/enjoy/culture/stamp/fuke/item.php' and set(q)=={'page','pref_id'} and q['pref_id']==['13'] and len(q['page'])==1 and re.fullmatch(r'[1-9][0-9]*',q['page'][0]): return u
               return None
           u=advertised(first)
           if u:
@@ -82,6 +83,20 @@ jobs:
               if u2 and u2!=u:
                   result['next']=parse(u2)
                   result['new_in_next']=len(set(result['next']['detail_links'])-set(first['detail_links'])-set(fragment['detail_links']))
+          # Inspect the explicitly linked infinite-scroll implementation for the page-number behavior.
+          # Save only relevant short matching lines, not the script itself.
+          for src in first['script_paths']:
+              script=urllib.parse.urljoin(first['source'],src)
+              parsed=urllib.parse.urlsplit(script)
+              if parsed.scheme=='https' and parsed.netloc=='www.post.japanpost.jp' and parsed.path.endswith('/js/jquery.infinitescroll.js'):
+                  js=fetch(script)
+                  lines=[]
+                  for m in re.finditer(r'page|pathParse|nextSelector',js,re.I):
+                      snippet=js[max(0,m.start()-40):m.end()+80]
+                      if snippet not in lines: lines.append(snippet)
+                      if len(lines)>=30: break
+                  result['pagination_script']={'source':script,'relevant_snippets':lines}
+                  break
           Path('review').mkdir()
           Path('review/pagination.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
           print({k:v if not isinstance(v,dict) else {'count':v['count'],'source':v['source'],'pagination_anchors':v['pagination_anchors'],'script_paths':v['script_paths']} for k,v in result.items()})
