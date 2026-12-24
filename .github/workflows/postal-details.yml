@@ -1,13 +1,13 @@
 name: 風景印 詳細取得
 on:
   push:
-    paths: ['.github/workflows/postal-details.yml']
+    paths: ['.github/workflows/postal-details.yml', 'reports/landscape-pagination-queue.json']
   workflow_dispatch:
     inputs:
       mode:
-        description: 'sample: 6件 / catalog: 全国候補 / retry: 取得失敗分 / paged: 追加一覧の試験'
+        description: 'sample: 6件 / catalog: 全国候補 / retry: 取得失敗分 / paged: 追加一覧の試験 / batch: 追加一覧の小分け'
         type: choice
-        options: [sample, catalog, retry, paged]
+        options: [sample, catalog, retry, paged, batch]
         default: sample
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect detail facts
         env:
-          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || (contains(github.event.head_commit.message, '[retry-missing]') && 'retry') || (contains(github.event.head_commit.message, '[paged-test]') && 'paged') || 'sample' }}
+          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || (contains(github.event.head_commit.message, '[retry-missing]') && 'retry') || (contains(github.event.head_commit.message, '[paged-test]') && 'paged') || (contains(github.event.head_commit.message, '[paged-batch]') && 'batch') || 'sample' }}
         run: |
           python - <<'PY'
           import json, re, time, os, urllib.request, urllib.parse, urllib.robotparser, urllib.error
@@ -103,7 +103,7 @@ jobs:
           def parse_detail(u,body,prefs):
               page=Page();page.feed(body)
               fields=page.fields()
-              if not fields.get('郵便局名') or (mode not in ('retry','paged') and not any(fields.get(k) for k in ('開設場所','郵便局住所','住所','所在地'))) or not any(fields.get(k) for k in ('使用開始日','使用終了日','使用期間','廃止日','廃止年月日','最終使用日','意匠図案説明')):
+              if not fields.get('郵便局名') or (mode not in ('retry','paged','batch') and not any(fields.get(k) for k in ('開設場所','郵便局住所','住所','所在地'))) or not any(fields.get(k) for k in ('使用開始日','使用終了日','使用期間','廃止日','廃止年月日','最終使用日','意匠図案説明')):
                   raise ValueError('Missing required detail fields; tags='+','.join(t for t,_ in page.parts[:35]))
               imgs=[]
               for im in page.images:
@@ -178,6 +178,73 @@ jobs:
               for u in sorted(fresh-known): urls[u]=[pref]
               if len(urls)>40: raise ValueError('Page batch exceeded 40 candidates')
               Path('review/index-links.json').write_text(json.dumps(urls,ensure_ascii=False),encoding='utf-8')
+          elif mode=='batch':
+              # At most six additional public listing pages, one request at a time.
+              queue=json.loads(Path('reports/landscape-pagination-queue.json').read_text(encoding='utf-8'))
+              tasks=queue['tasks']; limit=int(queue['max_details'])
+              if not (1<=len(tasks)<=6 and 1<=limit<=240): raise ValueError('Batch exceeds safety limit')
+              first_pages=json.loads(Path('reports/landscape-first-pages-2026-12-24.json').read_text(encoding='utf-8'))['prefecture_ids']
+              progress=json.loads(Path('reports/landscape-pagination-progress.json').read_text(encoding='utf-8'))['verified_pages']
+              catalog=json.loads(Path('public/updates.json').read_text(encoding='utf-8'))['marks']
+              known={m.get('source') for m in catalog}
+              # Avoid requesting previously reviewed/held details even if not published.
+              prior=json.loads(Path('reports/retired-2026-12-24.json').read_text(encoding='utf-8'))
+              known.update(x['source'] for x in prior['pending_review'])
+              known.update(root+'detail.php?id='+str(v) for ids in first_pages.values() for v in ids)
+              for pages in progress.values():
+                  known.update(root+'detail.php?id='+str(v) for ids in pages.values() for v in ids)
+              results=[];seen_tasks=set();current_cache={}
+              def save_results():
+                  Path('review/pagination.json').write_text(json.dumps({'tasks':results},ensure_ascii=False,indent=2),encoding='utf-8')
+                  Path('review/index-links.json').write_text(json.dumps(urls,ensure_ascii=False),encoding='utf-8')
+              def links_for(u):
+                  p=Page();p.feed(fetch(u))
+                  return {urllib.parse.urljoin(u,x) for x in p.links}
+              def detail_links(links): return {u for u in links if detail_url(u)}
+              def first_link_ok(links,pref):
+                  for u in links:
+                      parsed=urllib.parse.urlsplit(u)
+                      if parsed.scheme=='https' and parsed.netloc=='www.post.japanpost.jp' and parsed.path=='/enjoy/culture/stamp/fuke/item.php':
+                          if urllib.parse.parse_qs(parsed.query)=={'pref_id':[pref],'page':['1']}: return True
+                  return False
+              for task in tasks:
+                  pref=str(task['prefecture_id']);num=task['page']
+                  if pref not in first_pages or type(num)!=int or not 2<=num<=50 or (pref,num) in seen_tasks: raise ValueError('Invalid task')
+                  seen_tasks.add((pref,num))
+                  existing=progress.get(pref,{})
+                  if str(num) in existing: raise ValueError('Page already collected')
+                  if any(str(n) not in existing for n in range(2,num)): raise ValueError('Previous pages not reviewed')
+                  earlier={root+'detail.php?id='+str(v) for v in first_pages[pref]}
+                  for n in range(2,num): earlier.update(root+'detail.php?id='+str(v) for v in existing[str(n)])
+                  r={'prefecture_id':pref,'page':num,'status':'pending'}
+                  results.append(r)
+                  try:
+                      if pref not in current_cache:
+                          linkset=links_for(root+'result_pre.php?pref_id='+pref)
+                          current=detail_links(linkset)
+                          initial={root+'detail.php?id='+str(v) for v in first_pages[pref]}
+                          current_cache[pref]=(current==initial and first_link_ok(linkset,pref))
+                      if not current_cache[pref]:
+                          r['status']='first-page-changed-or-no-pagination';save_results();continue
+                      page_url=root+'item.php?pref_id='+pref+'&page='+str(num)
+                      found=detail_links(links_for(page_url))
+                      r.update(source=page_url,count=len(found),overlap=len(found&earlier))
+                      if not found or found&earlier or len(found)>40:
+                          r['status']='empty-or-overlap-review';save_results();continue
+                      r['ids']=sorted(int(u.rsplit('=',1)[1]) for u in found)
+                      fresh=found-known
+                      if len(urls)+len(fresh)>limit:
+                          r['status']='batch-limit';save_results();break
+                      for u in sorted(found):
+                          if u in urls and pref not in urls[u]: urls[u].append(pref)
+                          elif u in fresh: urls[u]=[pref]
+                      r['status']='collected';r['new_details']=len(fresh)
+                      known.update(found)
+                      print('Page',pref,num,len(found),'new details',len(fresh),flush=True)
+                      save_results()
+                  except Exception as e:
+                      r['status']='error';r['error']=str(e);save_results();raise
+              save_results()
           else:
               for i in (10035,10037,10069,10070,10071,12534):
                   urls[root+'detail.php?id='+str(i)]=[]

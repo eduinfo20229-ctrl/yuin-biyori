@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-25",
+  "source_run": 51607019591,
+  "artifact_id": 17775898891,
+  "verified_pages": {
+    "13": {
+      "2": [
+        76,
+        124,
+        197,
+        468,
+        485,
+        733,
+        1269,
+        1368,
+        1369,
+        1452,
+        1453,
+        1474,
+        1538,
+        1570,
+        1571,
+        1632,
+        1633,
+        1706,
+        1708,
+        1709,
+        1710,
+        1711,
+        1713,
+        1745,
+        1762,
+        1763,
+        1773,
+        1774,
+        1788,
+        1789,
+        1819,
+        1833,
+        1840,
+        1841,
+        1880,
+        1899,
+        1911,
+        1952,
+        5204,
+        5267
+      ]
+    }
+  },
+  "pending_review": [
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1452",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1453",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1369",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1709",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1711",
+      "reason": "possible duplicate or unconfirmed office version"
+    }
+  ],
+  "counts": {
+    "added": 34,
+    "updated": 0,
+    "review": 5
+  },
+  "published_total_if_deploy_succeeds": 1872,
+  "scope": "Verified Tokyo page 2. Initial page for 47 prefectures is separately recorded."
+}
