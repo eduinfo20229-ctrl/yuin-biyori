@@ -52,9 +52,11 @@ class StageTests(unittest.TestCase):
         self.assertEqual(result,original)
         self.assertEqual(report["counts"]["review"],1)
     def test_abolition_needs_review(self):
-        rec=record();rec["fields"]["廃止日"]="2026年1月1日"
-        result,report=stage({"marks":[]},[rec])
-        self.assertEqual(result["marks"],[])
-        self.assertEqual(report["counts"]["review"],1)
+        for field in ("廃止日","廃止年月日","最終使用日"):
+            with self.subTest(field=field):
+                rec=record();rec["fields"][field]="2026年1月1日"
+                result,report=stage({"marks":[]},[rec])
+                self.assertEqual(result["marks"],[])
+                self.assertEqual(report["counts"]["review"],1)
 if __name__=="__main__":
     unittest.main()

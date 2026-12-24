@@ -20,339 +20,591 @@
   "pending_parse": [
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1077",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "20"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1082",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "7"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1091",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "9"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1165",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "8"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1166",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "8"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1175",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "3"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1176",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "3"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1194",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "5"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12295",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12299",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "30"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12305",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12306",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "44"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12318",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "13"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12326",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "13"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12331",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "40"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12333",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "44"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12337",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "42"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12350",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "46"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12354",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "40"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12401",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "40"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12407",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "3"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12408",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "46"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12417",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "26"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12422",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "26"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12455",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12456",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12461",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "46"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12462",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "45"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12470",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "40"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12474",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "22"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12475",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "23"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12476",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "23"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12488",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "46"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12489",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "23"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12510",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "11"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12512",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "12"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12523",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "8"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1320",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "9"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1344",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1345",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1357",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "20"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1371",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "20"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1374",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "20"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1377",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "8"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1398",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "6"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1517",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1559",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "24"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1588",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "11"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1589",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1591",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "29"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1594",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "3"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1599",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1642",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "24"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1673",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "7"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1674",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "7"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1675",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "4"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1683",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "10"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1690",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "4"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1691",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1697",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "10"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1714",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "4"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1722",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "10"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1737",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1743",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "9"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1769",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "15"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1775",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1779",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "47"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1786",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "24"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1848",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "20"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1871",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "26"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1872",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "26"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1895",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1900",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "7"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1914",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1917",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "25"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1924",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1930",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "28"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1931",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1934",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "24"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1957",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "26"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1960",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "27"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=222",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "38"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=936",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "5"
+      ]
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=985",
-      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd",
+      "prefecture_ids": [
+        "35"
+      ]
     }
   ],
   "pending_review": [

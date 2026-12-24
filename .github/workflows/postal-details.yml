@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'sample: 6件の確認 / catalog: 全国候補の再取得'
+        description: 'sample: 6件 / catalog: 全国候補 / retry: 取得失敗分'
         type: choice
-        options: [sample, catalog]
+        options: [sample, catalog, retry]
         default: sample
 permissions:
   contents: read
@@ -20,9 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
+      - uses: actions/checkout@v4
       - name: Collect detail facts
         env:
-          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || 'sample' }}
+          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || (contains(github.event.head_commit.message, '[retry-missing]') && 'retry') || 'sample' }}
         run: |
           python - <<'PY'
           import json, re, time, os, urllib.request, urllib.parse, urllib.robotparser
@@ -80,7 +81,7 @@ jobs:
                           else: self.parts.append((tag,value))
                           break
               def fields(self):
-                  accepted={'使用開始日','使用終了日','使用期間','廃止日','意匠図案説明','図案作成者名','備考','郵便局名','開設場所','郵便局住所','住所','所在地','開設時間'}
+                  accepted={'使用開始日','使用終了日','使用期間','廃止日','廃止年月日','最終使用日','意匠図案説明','図案作成者名','備考','郵便局名','開設場所','郵便局住所','住所','所在地','開設時間'}
                   result={}
                   for (tag,key),(next_tag,value) in zip(self.parts,self.parts[1:]):
                       if tag in ('dt','th','td') and next_tag in ('dd','td') and key in accepted and value:
@@ -93,7 +94,7 @@ jobs:
           def parse_detail(u,body,prefs):
               page=Page();page.feed(body)
               fields=page.fields()
-              if not fields.get('郵便局名') or not any(fields.get(k) for k in ('開設場所','郵便局住所','住所','所在地')) or not any(fields.get(k) for k in ('使用開始日','使用終了日','使用期間','廃止日','意匠図案説明')):
+              if not fields.get('郵便局名') or (mode!='retry' and not any(fields.get(k) for k in ('開設場所','郵便局住所','住所','所在地'))) or not any(fields.get(k) for k in ('使用開始日','使用終了日','使用期間','廃止日','廃止年月日','最終使用日','意匠図案説明')):
                   raise ValueError('Missing required detail fields; tags='+','.join(t for t,_ in page.parts[:35]))
               imgs=[]
               for im in page.images:
@@ -107,6 +108,10 @@ jobs:
               '<table><tr><th>郵便局名</th><td>テスト郵便局</td></tr><tr><th>開設場所</th><td>東京都</td></tr><tr><th>使用開始日</th><td>2026年1月1日</td></tr></table>',
           ):
               assert parse_detail(root+'detail.php?id=1',fixture,[])['fields']['郵便局名']=='テスト郵便局'
+          # A retired design may omit its street address; capture only for review.
+          if mode=='retry':
+              fixture='<h1>試験郵便局</h1><dl><dt>郵便局名</dt><dd>試験郵便局</dd><dt>廃止年月日</dt><dd>2027年1月1日</dd><dt>最終使用日</dt><dd>2026年12月31日</dd></dl>'
+              assert parse_detail(root+'detail.php?id=2',fixture,['13'])['fields']['最終使用日']=='2026年12月31日'
           Path('review').mkdir(exist_ok=True)
           out=Path('review/details.jsonl');errors=Path('review/errors.jsonl')
           out.touch();errors.touch()
@@ -125,6 +130,14 @@ jobs:
                   except Exception as e:
                       append(errors,{'source':u,'error':str(e)})
                       raise
+              Path('review/index-links.json').write_text(json.dumps(urls,ensure_ascii=False),encoding='utf-8')
+          elif mode=='retry':
+              pending=json.loads(Path('reports/landscape-2026-12-24.json').read_text(encoding='utf-8'))['pending_parse']
+              if len(pending)>100: raise ValueError('Retry must be limited to 100 candidates')
+              for p in pending:
+                  u,prefs=p['source'],p['prefecture_ids']
+                  if not detail_url(u) or not prefs or not all(str(x) in {str(i) for i in range(1,48)} for x in prefs): raise ValueError('Unexpected retry candidate')
+                  urls[u]=prefs
               Path('review/index-links.json').write_text(json.dumps(urls,ensure_ascii=False),encoding='utf-8')
           else:
               for i in (10035,10037,10069,10070,10071,12534):
