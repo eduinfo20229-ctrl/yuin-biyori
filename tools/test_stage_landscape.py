@@ -58,5 +58,8 @@ class StageTests(unittest.TestCase):
                 result,report=stage({"marks":[]},[rec])
                 self.assertEqual(result["marks"],[])
                 self.assertEqual(report["counts"]["review"],1)
+    def test_publication_date_is_not_first_use(self):
+        rec=record(note="使用開始年月日はHP掲載日です。使用開始日は平成2年3月30日です。")
+        a,b=stage({"marks":[]},[rec]);self.assertEqual(a["marks"],[]);self.assertEqual(b["counts"]["review"],1)
 if __name__=="__main__":
     unittest.main()

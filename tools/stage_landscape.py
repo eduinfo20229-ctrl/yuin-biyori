@@ -33,6 +33,12 @@ def parse_date(value):
         raise ValueError("unsupported date format")
     return date(*(int(x) for x in m.groups())).isoformat()
 
+# Some historical official pages reuse the date field for publication or last use.
+# Never infer that date as the design's first use when the remarks say otherwise.
+START_METADATA = re.compile(r"使用開始(?:年月日|日)[^。※・]{0,24}(?:掲載(?:開始)?日|廃止日|最終押印日|使用終了日|最終使用日)")
+def start_is_metadata(note):
+    return bool(START_METADATA.search(normalized(note)))
+
 def facts(rec):
     source = rec.get("source", "")
     m = DETAIL.fullmatch(source)
@@ -52,6 +58,8 @@ def facts(rec):
     if rec.get("prefecture_ids") and {str(PREFS.index(pref) + 1)} != {str(x) for x in rec["prefecture_ids"]}:
         raise ValueError("index prefecture and address differ")
     note = normalized(f.get("備考"))
+    if start_is_metadata(note):
+        raise ValueError("official start field is not first-use date")
     start_unknown = bool(re.search(r"使用開始日(?:は|が)?\s*不明", note)) or normalized(f.get("使用開始日")) == "不明"
     start = "" if start_unknown else parse_date(f.get("使用開始日"))
     # Do not equate a cancellation date with the last day of postal use.

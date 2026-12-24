@@ -19,4 +19,10 @@ class Retirement(unittest.TestCase):
     def test_ambiguous_version_held(self):
         old={'marks':[dict(id='old',source=ROOT+'result_pre.php?pref_id=13',kind='風景印',pref='東京都',name='試験郵便局',owned=True)]}
         a,b=stage_retired(old,[record()]);self.assertEqual(a,old);self.assertEqual(b['counts']['review'],1)
+    def test_start_field_reused_as_end(self):
+        r=record();r['fields']['使用開始日']='2020年1月2日';r['fields']['備考']+=' 使用開始年月日は、使用終了日を表示しています。'
+        a,b=stage_retired({'marks':[]},[r]);self.assertEqual(a['marks'][0]['start'],'');self.assertEqual(a['marks'][0]['end'],'2020-01-02')
+    def test_era_last_date_conflict_held(self):
+        r=record('最終押印日は令和2年1月3日です。');r['fields']['使用開始日']='2020年1月2日'
+        a,b=stage_retired({'marks':[]},[r]);self.assertEqual(a['marks'],[]);self.assertEqual(b['counts']['review'],1)
 if __name__=='__main__': unittest.main()

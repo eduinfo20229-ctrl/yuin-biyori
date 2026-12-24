@@ -5,11 +5,24 @@ import argparse,json,re
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
-from stage_landscape import DETAIL, PREFS, normalized, comparable, parse_date
+from stage_landscape import DETAIL, PREFS, normalized, comparable, parse_date, start_is_metadata
 
 DATE = r'\d{4}年\s*\d{1,2}月\s*\d{1,2}日'
 BANNER = re.compile(r'^※この風景印は('+DATE+r')をもって廃止いたしました※')
-LAST = re.compile(r'(?:最終使用日(?:は|が)|最終押印日(?:は|が)|窓口での最終押印(?:は|が))\s*[、:]?\s*('+DATE+r')')
+ERA_DATE = r'(?:昭和|平成|令和)\s*(?:元|\d{1,2})年\s*\d{1,2}月\s*\d{1,2}日'
+LAST = re.compile(r'(?:最終使用\s*日(?:は|が)|最終押印日(?:は|が)|窓口での最終押印(?:は|が))\s*[、:]?\s*('+DATE+'|'+ERA_DATE+r')')
+END_FIELD = re.compile(r'使用開始(?:年月日|日)[^。※・]{0,24}(?:最終押印日|使用終了日|最終使用日)')
+def note_date(value):
+    v=normalized(value)
+    m=re.fullmatch(r'(昭和|平成|令和)\s*(元|\d{1,2})年\s*(\d{1,2})月\s*(\d{1,2})日',v)
+    if not m: return parse_date(v)
+    era,year,month,day=m.groups()
+    y=1 if year=='元' else int(year)
+    base,lower,upper={'昭和':(1925,date(1926,12,25),date(1989,1,7)),'平成':(1988,date(1989,1,8),date(2019,4,30)),'令和':(2018,date(2019,5,1),date.max)}[era]
+    d=date(base+y,int(month),int(day))
+    if y<1 or not lower<=d<=upper: raise ValueError('invalid era date')
+    return d.isoformat()
+
 def retired_fact(r):
     source=r.get('source','')
     match=DETAIL.fullmatch(source)
@@ -30,8 +43,12 @@ def retired_fact(r):
     if not pref or not r.get('prefecture_ids') or {str(PREFS.index(pref)+1)}!={str(x) for x in r['prefecture_ids']} or len(address)<=len(pref): raise ValueError('unverified address/prefecture')
     if address.startswith(pref+pref): address=address[len(pref):]
     if f.get('使用期間'): raise ValueError('period requires review')
-    start='' if re.search(r'使用開始日(?:は|が)?\s*不明',note) or normalized(f.get('使用開始日'))=='不明' else parse_date(f.get('使用開始日'))
-    ends={parse_date(x) for x in LAST.findall(note)}
+    field_date='' if re.search(r'使用開始日(?:は|が)?\s*不明',note) or normalized(f.get('使用開始日'))=='不明' else parse_date(f.get('使用開始日'))
+    # Equal dates on a permanent landscape design are often a reused retirement field.
+    # Keep first use unknown unless a different, unambiguous start is stated.
+    start='' if start_is_metadata(note) or field_date==abolition else field_date
+    ends={note_date(x) for x in LAST.findall(note)}
+    if field_date and END_FIELD.search(note): ends.add(field_date)
     for key in ('最終使用日','使用終了日'):
         if f.get(key): ends.add(parse_date(f[key]))
     ends.discard('')
