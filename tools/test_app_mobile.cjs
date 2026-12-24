@@ -1,4 +1,7 @@
-const { chromium, devices }=require('playwright');
+const { chromium, webkit, devices }=require('playwright');
+const engine=process.env.YUIN_BROWSER||'chromium';
+assertEngine(engine);
+function assertEngine(value){if(!['chromium','webkit'].includes(value))throw Error('Unsupported browser '+value)}
 const fs=require('fs');
 const assert=require('node:assert/strict');
 const http=require('http');
@@ -14,11 +17,11 @@ const server=http.createServer((req,res)=>{
 });
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
-  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const browser=await (engine==='webkit'?webkit:chromium).launch(engine==='webkit'?{headless:true}:{headless:true,args:['--no-sandbox']});
   try{
     const ctx=await browser.newContext({...devices['iPhone 13'],isMobile:true,hasTouch:true});
     // Test the fallback path for Safari versions without AbortSignal.timeout.
-    await ctx.addInitScript(()=>{AbortSignal.timeout=undefined});
+    await ctx.addInitScript(forceImageFallback=>{AbortSignal.timeout=undefined;if(forceImageFallback)globalThis.createImageBitmap=undefined},engine==='webkit');
     const page=await ctx.newPage();const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto('http://127.0.0.1:'+server.address().port);
@@ -65,6 +68,6 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#results article').count(),50);
     assert.equal(await page.evaluate(()=>db.marks.find(x=>x.id==='test-0').status),'不明');
     assert.deepEqual(errors,[]);
-    console.log('Mobile browser: all 23+ assertions passed (updates, pagination, search, photos, map, reload, large catalog, no errors).');
+    console.log('Mobile browser ('+engine+'): all 23+ assertions passed (updates, pagination, search, photos, map, reload, large catalog, no errors).');
   }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1})
