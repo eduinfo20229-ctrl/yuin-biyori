@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Collect detail facts
         env:
-          MODE: ${{ inputs.mode || 'sample' }}
+          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || 'sample' }}
         run: |
           python - <<'PY'
           import json, re, time, os, urllib.request, urllib.parse, urllib.robotparser
