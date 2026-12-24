@@ -55,7 +55,7 @@ def facts(rec):
     start_unknown = bool(re.search(r"使用開始日(?:は|が)?\s*不明", note)) or normalized(f.get("使用開始日")) == "不明"
     start = "" if start_unknown else parse_date(f.get("使用開始日"))
     # Do not equate a cancellation date with the last day of postal use.
-    if any(f.get(k) for k in ("廃止日", "廃止年月日", "最終使用日", "使用期間")) or re.search(r"(?:使用を終了|廃止します|廃止とな|取扱いを終了)", note):
+    if any(f.get(k) for k in ("廃止日", "廃止年月日", "最終使用日", "使用期間")) or re.search(r"(?:使用を終了|廃止します|廃止いたしました|廃止とな|取扱いを終了)", note):
         raise ValueError("end-of-use or period requires review")
     end = parse_date(f.get("使用終了日"))
     if start and end and start > end:

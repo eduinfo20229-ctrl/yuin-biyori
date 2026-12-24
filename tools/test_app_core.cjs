@@ -24,4 +24,14 @@ assert.equal(run("pageWindow(db.marks,0).items.length"),50);
 assert.equal(run("db.marks.find(m=>m.id==='T0').status"),'不明');
 assert.equal((el('#results').innerHTML.match(/<article>/g)||[]).length,50);
 assert.equal(run('db.marks[0].id'),testId);
-console.log('App regression: 16 assertions passed; actual published feed + 1800 mock rows, search, paging and preservation.');
+// Retired designs retain their official abolition date separately from the last-use date.
+const retired=run("db.marks.find(m=>m.abolished&&!m.end)");
+assert.ok(retired);
+assert.equal(retired.status,'使用終了');
+assert.equal(run("statusOf(db.marks.find(m=>m.abolished&&!m.end),'2026-12-24')"),'使用終了');
+assert.ok(run("markMatches(db.marks.find(m=>m.abolished&&!m.end),'2026-12-24','','','使用終了')"));
+assert.throws(()=>run("prepareBulk([{id:'bad',name:'試験郵便局',kind:'風景印',pref:'東京都',start:'2020-01-02',abolished:'2020-01-01'}],'marks',[])"),/廃止日/);
+assert.throws(()=>run("prepareBulk([{id:'bad',name:'試験郵便局',kind:'風景印',pref:'東京都',abolished:'2020-02-30'}],'marks',[])"),/日付/);
+run("q=db.marks.find(m=>m.abolished&&!m.end).name;prefFilter='';filter='使用終了';markPage=0;results()");
+assert.ok(el('#results').innerHTML.includes('廃止日：'));
+console.log('App regression: 23 assertions passed; actual published feed + 1800 mock rows, search, paging and preservation.');
