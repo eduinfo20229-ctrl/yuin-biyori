@@ -1,0 +1,1221 @@
+{
+  "date": "2026-12-24",
+  "source_run": 51547123397,
+  "artifact_id": 17764946182,
+  "scope": "First results page (40 links per prefecture), not the full nationwide listing. Additional pages remain.",
+  "collection": {
+    "mode": "catalog",
+    "expected": 1880,
+    "success": 1796,
+    "errors": 84,
+    "complete": false
+  },
+  "staged": {
+    "added": 1457,
+    "updated": 109,
+    "unchanged": 15,
+    "review": 215
+  },
+  "published_total_if_deploy_succeeds": 1690,
+  "pending_parse": [
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1077",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1082",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1091",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1165",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1166",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1175",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1176",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1194",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12295",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12299",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12305",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12306",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12318",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12326",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12331",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12333",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12337",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12350",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12354",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12401",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12407",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12408",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12417",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12422",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12455",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12456",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12461",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12462",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12470",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12474",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12475",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12476",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12488",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12489",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12510",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12512",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12523",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1320",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1344",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1345",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1357",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1371",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1374",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1377",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1398",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1517",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1559",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1588",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1589",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1591",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1594",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1599",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1642",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1673",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1674",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1675",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1683",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1690",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1691",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1697",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1714",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1722",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1737",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1743",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1769",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1775",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1779",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1786",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1848",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1871",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1872",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1895",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1900",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1914",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1917",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1924",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1930",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1931",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1934",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1957",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1960",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=222",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=936",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=985",
+      "error": "Missing required detail fields; tags=dt,dd,dt,dd,dt,dd,dt,dd"
+    }
+  ],
+  "pending_review": [
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10170",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10367",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1147",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11613",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11618",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11674",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11688",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1177",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1184",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1185",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1186",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1187",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11881",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1189",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1190",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1224",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1225",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12264",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12279",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12285",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12300",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12301",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12302",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12308",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1231",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12311",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12319",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12320",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12321",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12322",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12359",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12360",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12389",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12405",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12414",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12415",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12416",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12419",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12421",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12423",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12425",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12426",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12433",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12443",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12444",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12445",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12446",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12451",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12454",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12465",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12466",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12467",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12468",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12469",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12508",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12509",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12525",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12526",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12527",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12542",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1261",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1286",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1296",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1303",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1310",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1350",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1352",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1397",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1408",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1481",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1482",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1487",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1493",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1495",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1497",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1507",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1508",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1520",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1535",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1569",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1579",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1581",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1582",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1585",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1586",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1592",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1600",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1604",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1663",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1670",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1676",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1696",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1700",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1725",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1736",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1759",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1761",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1777",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1805",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1821",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1852",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1873",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1874",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1884",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1908",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1916",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1922",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1926",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1928",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1935",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1939",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1940",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1954",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1958",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1966",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=2099",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=323",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=327",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=342",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=344",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=351",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=373",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=374",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=376",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=378",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=382",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=383",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=385",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=386",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=387",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=388",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=393",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=398",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=399",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=423",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=434",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=4510",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=483",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5004",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5038",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=510",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5107",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=511",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=512",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5123",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=513",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=514",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5163",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5213",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5223",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5230",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5290",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=538",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5620",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5621",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5622",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5623",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5625",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5626",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5627",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5628",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5629",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5630",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5631",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5632",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5633",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5634",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5635",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5637",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5638",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5639",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5640",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5641",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5642",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5643",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5644",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5645",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5646",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5647",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5648",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5649",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5650",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5651",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5652",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5653",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5654",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5655",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=5656",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=590",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=591",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=610",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=611",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=651",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=6571",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=661",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=684",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=6980",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=7042",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=749",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=784",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=785",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=819",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=830",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=831",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=844",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=894",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=901",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=902",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=9146",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=9148",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=9149",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=9151",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=9152",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=980",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=9909",
+      "reason": "possible duplicate or unconfirmed office version"
+    }
+  ],
+  "policy": "No unknown use dates or unverifiable statuses inferred; existing 233 IDs retained; only empty addresses and verified source URLs enriched."
+}
