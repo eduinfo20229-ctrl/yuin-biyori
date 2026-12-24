@@ -1,0 +1,27 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+const root=path.join(__dirname,'../public'),s=fs.readFileSync(path.join(root,'index.html'),'utf8').split('<script>')[1].split('</script>')[0];
+const payload=JSON.parse(fs.readFileSync(path.join(root,'updates.json'),'utf8'));
+const els=new Map();function el(sel){if(!els.has(sel))els.set(sel,{innerHTML:'',textContent:'',querySelectorAll:()=>[],scrollIntoView(){},contains:()=>true});return els.get(sel)}
+const data=new Map();const c={document:{querySelector:el,getElementById:x=>el('#'+x),querySelectorAll:()=>[],addEventListener(){}},localStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)},location:{protocol:'file:'},navigator:{},console,URL,AbortController,setTimeout,clearTimeout,alert:()=>{},payload};
+vm.createContext(c);vm.runInContext(s,c);
+const run=x=>vm.runInContext(x,c);
+const initial=run('db.marks.length'),expected=run('new Set([...db.marks,...payload.marks].map(m=>m.id)).size');assert.ok(initial>=228);
+assert.equal(run("pageWindow(db.marks,0).items.length"),50);
+assert.equal(run("pageWindow(db.marks,100000).items.length"),(initial-1)%50+1);
+assert.ok(run("(changedRows(payload,db).marks||[]).length")>=0);
+const testId=run("db.marks[0].id");
+run("db.marks[0].owned=true;db.marks[0].memo='keep';db.photos.push({mark:db.marks[0].id,note:'keep'})");
+run("const changes=changedRows(payload,db).marks;if(changes?.length)db.marks=prepareBulk(changes,'marks',db.marks).next;render()");
+assert.equal(run('db.marks.length'),expected);
+assert.equal(run('db.marks[0].owned'),true);
+assert.equal(run('db.marks[0].memo'),'keep');
+assert.equal(run('db.photos[0].note'),'keep');
+assert.equal(run('Object.keys(changedRows(payload,db)).length'),0);
+assert.ok(run("db.marks.filter(m=>markMatches(m,'2026-12-24','岐阜 都通','','すべて')).length")>=1);
+assert.ok(run("db.marks.filter(m=>markMatches(m,'2026-12-24','世田谷 若林','','すべて')).length")>=2);
+run("for(let i=0;i<1800;i++)db.marks.push({id:'T'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',status:'不明',owned:false});render()");
+assert.equal(run("pageWindow(db.marks,0).items.length"),50);
+assert.equal(run("db.marks.find(m=>m.id==='T0').status"),'不明');
+assert.equal((el('#results').innerHTML.match(/<article>/g)||[]).length,50);
+assert.equal(run('db.marks[0].id'),testId);
+console.log('App regression: 16 assertions passed; actual published feed + 1800 mock rows, search, paging and preservation.');

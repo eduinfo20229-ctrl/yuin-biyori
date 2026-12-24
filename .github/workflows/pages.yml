@@ -21,6 +21,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test safe catalog staging
         run: python -m unittest discover -s tools -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test app update and rendering
+        run: node tools/test_app_core.cjs
+      - name: Install mobile browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Test mobile browser flow
+        run: node tools/test_app_mobile.cjs
       - name: Check catalog
         run: |
           python -c "import json; d=json.load(open('public/updates.json')); assert len(d['marks'])>=228; assert len({x['id'] for x in d['marks']})==len(d['marks'])"

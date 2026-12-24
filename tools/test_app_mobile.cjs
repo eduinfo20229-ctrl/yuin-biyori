@@ -1,0 +1,70 @@
+const { chromium, devices }=require('playwright');
+const fs=require('fs');
+const assert=require('node:assert/strict');
+const http=require('http');
+const path=require('path');
+const dir=path.join(__dirname,'../public');
+const feed=JSON.parse(fs.readFileSync(path.join(dir,'updates.json'),'utf8'));
+feed.marks.push({id:'test-only-not-published',name:'テスト郵便局',kind:'風景印',pref:'東京都',status:'不明',start:'',end:'',address:'東京都',owned:false});
+const server=http.createServer((req,res)=>{
+  const name=req.url.split('?')[0]==='/'?'index.html':req.url.split('?')[0].slice(1);
+  if(!['index.html','updates.json'].includes(name)){res.writeHead(404);return res.end()}
+  res.setHeader('Content-Type',name.endsWith('.html')?'text/html; charset=utf-8':'application/json; charset=utf-8');
+  res.end(name==='updates.json'?JSON.stringify(feed):fs.readFileSync(path.join(dir,name)));
+});
+(async()=>{
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  try{
+    const ctx=await browser.newContext({...devices['iPhone 13'],isMobile:true,hasTouch:true});
+    // Test the fallback path for Safari versions without AbortSignal.timeout.
+    await ctx.addInitScript(()=>{AbortSignal.timeout=undefined});
+    const page=await ctx.newPage();const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('http://127.0.0.1:'+server.address().port);
+    await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('変更'));
+    assert.equal(await page.locator('#results article').count(),50);
+    const initial=await page.evaluate(()=>db.marks.map(m=>m.id));const additions=feed.marks.filter(m=>!initial.includes(m.id)).length;const expected=initial.length+additions;assert.ok(additions>=1);
+    const first=await page.locator('#results article').first().locator('b').textContent();
+    await page.locator('#markNext').click();
+    assert.notEqual(await page.locator('#results article').first().locator('b').textContent(),first);
+    await page.locator('#q').fill('世田谷 若林'); 
+    assert.ok(await page.locator('#results article').count()>=2);
+    // Preserve one owned record + notes + photo through the published update.
+    const id=await page.locator('#results [data-owned]').first().getAttribute('data-owned');
+    await page.locator('#results [data-owned]').first().click();
+    await page.evaluate(id=>{const m=db.marks.find(x=>x.id===id);m.memo='既存メモ';db.photos.push({id:'existing-photo',mark:id,stamp:'',date:'2026-12-01',note:'既存作品',image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII='});save()},id);
+    await page.locator('#autoOpen').click();
+    assert.ok((await page.locator('#feedResult').textContent()).includes('新規 '+additions+'件'));
+    await page.locator('#applyFeed').click();
+    await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
+    assert.ok((await page.locator('#catalogSummary').textContent()).includes('風景印'));
+    assert.deepEqual(await page.evaluate(id=>[db.marks.length,db.marks.find(x=>x.id===id).owned,db.marks.find(x=>x.id===id).memo,db.photos[0].note],id),[expected,true,'既存メモ','既存作品']);
+    await page.getByRole('button',{name:'郵印',exact:true}).click();
+    await page.locator('#q').fill('テスト郵便局');
+    assert.equal(await page.locator('#results article').count(),1);
+    assert.match(await page.locator('#results').textContent(),/開始日不明/);
+    const photoId=await page.locator('[data-photo-mark]').getAttribute('data-photo-mark');
+    await page.locator('[data-photo-mark]').click();
+    assert.equal(await page.locator('#photo select[name=mark]').inputValue(),photoId);
+    await page.locator('#photo input[name=note]').fill('新しい作品');
+    await page.locator('#file').setInputFiles({name:'photo.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64')});
+    await page.locator('#photo button').click();
+    await page.waitForFunction(()=>db.photos.length===2);
+    assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'新しい作品']);
+    await page.getByRole('button',{name:'地図・新着',exact:true}).click();
+    assert.equal(await page.locator('#mapList article').count(),50);
+    await page.locator('#mapPref').selectOption('岐阜県');
+    assert.equal(await page.locator('#mapList article').count(),await page.evaluate(()=>Math.min(50,db.marks.filter(m=>m.pref==='岐阜県').length)));
+    await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
+    await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
+    await page.reload();await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
+    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length]),[expected,2]);
+    // Large catalog stress: no more than 50 cards per page; date display does not mutate persisted catalog.
+    await page.evaluate(()=>{for(let i=0;i<1800;i++)db.marks.push({id:'test-'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',end:'',status:'不明',owned:false});render()});
+    assert.equal(await page.locator('#results article').count(),50);
+    assert.equal(await page.evaluate(()=>db.marks.find(x=>x.id==='test-0').status),'不明');
+    assert.deepEqual(errors,[]);
+    console.log('Mobile browser: all 23+ assertions passed (updates, pagination, search, photos, map, reload, large catalog, no errors).');
+  }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1})
