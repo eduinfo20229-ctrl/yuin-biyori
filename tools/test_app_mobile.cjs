@@ -36,13 +36,13 @@ const server=http.createServer((req,res)=>{
     // Preserve one owned record + notes + photo through the published update.
     const id=await page.locator('#results [data-owned]').first().getAttribute('data-owned');
     await page.locator('#results [data-owned]').first().click();
-    await page.evaluate(id=>{const m=db.marks.find(x=>x.id===id);m.memo='既存メモ';db.photos.push({id:'existing-photo',mark:id,stamp:'',date:'2026-12-01',note:'既存作品',image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII='});save()},id);
+    await page.evaluate(id=>{const m=db.marks.find(x=>x.id===id);m.memo='既存メモ';m.tags='私の図柄タグ';db.photos.push({id:'existing-photo',mark:id,stamp:'',date:'2026-12-01',note:'既存作品',image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII='});save()},id);
     await page.locator('#autoOpen').click();
     assert.ok((await page.locator('#feedResult').textContent()).includes('新規 '+additions+'件'));
     await page.locator('#applyFeed').click();
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
     assert.ok((await page.locator('#catalogSummary').textContent()).includes('風景印'));
-    assert.deepEqual(await page.evaluate(id=>[db.marks.length,db.marks.find(x=>x.id===id).owned,db.marks.find(x=>x.id===id).memo,db.photos[0].note],id),[expected,true,'既存メモ','既存作品']);
+    assert.deepEqual(await page.evaluate(id=>[db.marks.length,db.marks.find(x=>x.id===id).owned,db.marks.find(x=>x.id===id).memo,db.marks.find(x=>x.id===id).tags,db.photos[0].note],id),[expected,true,'既存メモ','私の図柄タグ','既存作品']);
     await page.getByRole('button',{name:'郵印',exact:true}).click();
     await page.locator('#q').fill('テスト郵便局');
     assert.equal(await page.locator('#results article').count(),1);

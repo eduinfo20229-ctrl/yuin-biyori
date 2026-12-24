@@ -40,4 +40,9 @@ assert.throws(()=>run("validateBackup({marks:[null],stamps:[],photos:[]})"),/記
 assert.throws(()=>run("validateBackup({marks:[{id:'x',name:'局'},{id:'x',name:'局2'}],stamps:[],photos:[]})"),/ID重複/);
 assert.throws(()=>run("validateBackup({marks:[],stamps:[],photos:[{image:{bad:true}}]})"),/画像形式/);
 assert.throws(()=>run("validateBackup({marks:[],stamps:[]})"),/一覧/);
-console.log('App regression: 28 assertions passed; actual published feed + 1800 mock rows, search, paging and preservation.');
+// Published updates must never replace personal design tags; manual import can still edit them.
+assert.equal(run("planUpdate({marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'配信タグ',address:'東京都千代田区'}]},{marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'私のタグ',owned:true,memo:'keep'}]}).marks.next[0].tags"),'私のタグ');
+assert.equal(run("planUpdate({marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'配信タグ'}]},{marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:''}]}).marks.next[0].tags"),'配信タグ');
+assert.equal(run("Object.keys(changedRows({marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:''}]},{marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'私のタグ'}]})).length"),0);
+assert.equal(run("prepareBulk([{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'手動変更'}],'marks',[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'私のタグ'}]).next[0].tags"),'手動変更');
+console.log('App regression: 32 assertions passed; actual published feed + 1800 mock rows, search, paging, tags and preservation.');
