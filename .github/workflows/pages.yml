@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test safe catalog staging
+        run: python -m unittest discover -s tools -v
       - name: Check catalog
         run: |
           python -c "import json; d=json.load(open('public/updates.json')); assert len(d['marks'])>=228; assert len({x['id'] for x in d['marks']})==len(d['marks'])"

@@ -2768,6 +2768,71 @@
       "address": "",
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
       "owned": false
+    },
+    {
+      "id": "jp-fuke-10035",
+      "name": "岐阜都通郵便局",
+      "kind": "風景印",
+      "pref": "岐阜県",
+      "address": "岐阜県岐阜市本郷町5-26",
+      "start": "",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10035",
+      "tags": "ケヤキ,金華山,岐阜城",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-10037",
+      "name": "鏡島郵便局",
+      "kind": "風景印",
+      "pref": "岐阜県",
+      "address": "岐阜県岐阜市鏡島精華3-1-20",
+      "start": "",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10037",
+      "tags": "乙津寺,弘法大師,梅,岐阜縮緬",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-10069",
+      "name": "瑞浪郵便局",
+      "kind": "風景印",
+      "pref": "岐阜県",
+      "address": "岐阜県瑞浪市寺河戸町1177-1",
+      "start": "",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10069",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-10070",
+      "name": "恵那郵便局",
+      "kind": "風景印",
+      "pref": "岐阜県",
+      "address": "岐阜県恵那市大井町185-1",
+      "start": "",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10070",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-10071",
+      "name": "土岐郵便局",
+      "kind": "風景印",
+      "pref": "岐阜県",
+      "address": "岐阜県土岐市土岐津町高山東田140-1",
+      "start": "",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10071",
+      "tags": "",
+      "owned": false
     }
   ]
 }
