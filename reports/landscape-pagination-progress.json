@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
-  "source_run": 51808842824,
-  "artifact_id": 17858488189,
+  "source_run": 51816283593,
+  "artifact_id": 17860344751,
   "verified_pages": {
     "13": {
       "2": [
@@ -3246,6 +3246,48 @@
         8753,
         8754,
         8761
+      ],
+      "3": [
+        8621,
+        8622,
+        8625,
+        8629,
+        8643,
+        8648,
+        8650,
+        8651,
+        8652,
+        8658,
+        8659,
+        8665,
+        8672,
+        8673,
+        8676,
+        8678,
+        8681,
+        8684,
+        8693,
+        8694,
+        8703,
+        8704,
+        8708,
+        8709,
+        8711,
+        8713,
+        8714,
+        8715,
+        8716,
+        8718,
+        8719,
+        8723,
+        8730,
+        8736,
+        8740,
+        8741,
+        8742,
+        8745,
+        8747,
+        8760
       ]
     },
     "40": {
@@ -3342,6 +3384,48 @@
         10551,
         10552,
         10553
+      ],
+      "3": [
+        1702,
+        1797,
+        10554,
+        10555,
+        10556,
+        10557,
+        10558,
+        10559,
+        10560,
+        10561,
+        10562,
+        10563,
+        10564,
+        10565,
+        10566,
+        10567,
+        10568,
+        10569,
+        10570,
+        10571,
+        10572,
+        10573,
+        10574,
+        10575,
+        10576,
+        10577,
+        10578,
+        10579,
+        10580,
+        10581,
+        10582,
+        10583,
+        10584,
+        10585,
+        10586,
+        10587,
+        10588,
+        10589,
+        10590,
+        10591
       ]
     },
     "43": {
@@ -3386,6 +3470,43 @@
         10668,
         10669,
         10670
+      ],
+      "3": [
+        345,
+        722,
+        723,
+        759,
+        888,
+        1001,
+        1002,
+        1196,
+        1216,
+        1217,
+        1255,
+        1349,
+        1380,
+        1423,
+        1424,
+        1542,
+        1765,
+        1951,
+        1962,
+        10671,
+        10672,
+        10673,
+        10674,
+        10676,
+        10677,
+        10678,
+        10679,
+        10680,
+        10681,
+        10682,
+        10683,
+        10684,
+        10685,
+        10686,
+        10687
       ]
     },
     "44": {
@@ -3772,15 +3893,31 @@
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=10919",
       "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1349",
+      "reason": "possible same-office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1001",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1424",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=723",
+      "reason": "possible duplicate or unconfirmed office version"
     }
   ],
   "counts": {
-    "added": 129,
+    "added": 111,
     "updated": 0,
     "unchanged": 0,
-    "review": 0
+    "review": 4
   },
-  "published_total_if_deploy_succeeds": 5047,
+  "published_total_if_deploy_succeeds": 5158,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -8183,9 +8320,181 @@
         }
       ],
       "sha256": "b43e72ad2425001364d8ee106ada941f8e1d2c3393b8bebb1481eb46174953e2"
+    },
+    {
+      "run": 51816283593,
+      "artifact": 17860344751,
+      "counts": {
+        "added": 111,
+        "updated": 0,
+        "unchanged": 0,
+        "review": 4
+      },
+      "tasks": [
+        {
+          "prefecture_id": "39",
+          "page": 3,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=39&page=3",
+          "count": 40,
+          "overlap": 0,
+          "ids": [
+            8621,
+            8622,
+            8625,
+            8629,
+            8643,
+            8648,
+            8650,
+            8651,
+            8652,
+            8658,
+            8659,
+            8665,
+            8672,
+            8673,
+            8676,
+            8678,
+            8681,
+            8684,
+            8693,
+            8694,
+            8703,
+            8704,
+            8708,
+            8709,
+            8711,
+            8713,
+            8714,
+            8715,
+            8716,
+            8718,
+            8719,
+            8723,
+            8730,
+            8736,
+            8740,
+            8741,
+            8742,
+            8745,
+            8747,
+            8760
+          ],
+          "new_details": 40
+        },
+        {
+          "prefecture_id": "40",
+          "page": 3,
+          "status": "first-page-changed-or-no-pagination"
+        },
+        {
+          "prefecture_id": "42",
+          "page": 3,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=42&page=3",
+          "count": 40,
+          "overlap": 0,
+          "ids": [
+            1702,
+            1797,
+            10554,
+            10555,
+            10556,
+            10557,
+            10558,
+            10559,
+            10560,
+            10561,
+            10562,
+            10563,
+            10564,
+            10565,
+            10566,
+            10567,
+            10568,
+            10569,
+            10570,
+            10571,
+            10572,
+            10573,
+            10574,
+            10575,
+            10576,
+            10577,
+            10578,
+            10579,
+            10580,
+            10581,
+            10582,
+            10583,
+            10584,
+            10585,
+            10586,
+            10587,
+            10588,
+            10589,
+            10590,
+            10591
+          ],
+          "new_details": 40
+        },
+        {
+          "prefecture_id": "43",
+          "page": 3,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=43&page=3",
+          "count": 35,
+          "overlap": 0,
+          "ids": [
+            345,
+            722,
+            723,
+            759,
+            888,
+            1001,
+            1002,
+            1196,
+            1216,
+            1217,
+            1255,
+            1349,
+            1380,
+            1423,
+            1424,
+            1542,
+            1765,
+            1951,
+            1962,
+            10671,
+            10672,
+            10673,
+            10674,
+            10676,
+            10677,
+            10678,
+            10679,
+            10680,
+            10681,
+            10682,
+            10683,
+            10684,
+            10685,
+            10686,
+            10687
+          ],
+          "new_details": 35
+        }
+      ],
+      "sha256": "50ea425fa5517538bb26737def98b1d3f01c145120a52a540dfd6cecbedc68a4"
     }
   ],
-  "held_pages": [],
+  "held_pages": [
+    {
+      "prefecture_id": "40",
+      "page": 3,
+      "status": "first-page-changed-or-no-pagination"
+    }
+  ],
   "date_corrections": [
     {
       "id": "osaka-list-721d881280de7fe488",
@@ -9665,14 +9974,26 @@
         "terminal_not_confirmed": true
       },
       {
+        "prefecture_id": "43",
+        "last_verified_page": 3,
+        "count": 35,
+        "terminal_not_confirmed": true
+      },
+      {
         "prefecture_id": "45",
         "last_verified_page": 2,
         "count": 11,
         "terminal_not_confirmed": true
       }
     ],
-    "held_or_limited": [],
-    "eligible_next_pages": 42,
+    "held_or_limited": [
+      {
+        "prefecture_id": "40",
+        "page": 3,
+        "reason": "held page requires review"
+      }
+    ],
+    "eligible_next_pages": 40,
     "nationwide_complete": false
   }
 }
