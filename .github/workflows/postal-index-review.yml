@@ -1,0 +1,27 @@
+name: 郵印公式一覧 更新確認
+on:
+  push:
+    branches: [main]
+    paths: ['reports/postal-index-review-queue.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: postal-details
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test safe official index review
+        run: python -m unittest discover -s tools -p test_review_index_changes.py -v
+      - name: Capture official index changes for review only
+        run: python tools/review_index_changes.py --queue reports/postal-index-review-queue.json --baseline reports/landscape-first-pages-2026-12-24.json --output-dir review/index
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postal-index-change-review
+          path: review/index/
+          retention-days: 90
