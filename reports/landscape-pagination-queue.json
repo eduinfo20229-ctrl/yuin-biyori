@@ -1,17 +1,21 @@
 {
   "tasks": [
     {
-      "prefecture_id": "28",
+      "prefecture_id": "31",
       "page": 3
     },
     {
-      "prefecture_id": "29",
+      "prefecture_id": "32",
       "page": 3
     },
     {
-      "prefecture_id": "30",
+      "prefecture_id": "33",
+      "page": 3
+    },
+    {
+      "prefecture_id": "34",
       "page": 3
     }
   ],
-  "max_details": 120
+  "max_details": 160
 }

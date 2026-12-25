@@ -1,0 +1,35 @@
+import unittest
+from copy import deepcopy
+from plan_landscape_pages import plan
+
+def fixture():
+    base={'prefecture_ids':{str(i):list(range(i*1000,i*1000+40)) for i in range(1,48)}}
+    p={'verified_pages':{},'held_pages':[]}
+    return base,p
+
+class PlanTests(unittest.TestCase):
+    def test_breadth_first_and_no_repeat(self):
+        b,p=fixture();p['verified_pages']['1']={'2':list(range(1040,1080))}
+        q,r=plan(b,p,4)
+        self.assertEqual(q,{'tasks':[{'prefecture_id':str(i),'page':2} for i in range(2,6)],'max_details':160})
+        self.assertFalse(r['nationwide_complete'])
+    def test_short_and_held_pages_not_repeated(self):
+        b,p=fixture();p['verified_pages']['1']={'2':[1040]};p['held_pages']=[{'prefecture_id':'2','page':2}]
+        q,r=plan(b,p)
+        self.assertEqual(q['tasks'][0],{'prefecture_id':'3','page':2})
+        self.assertEqual(r['short_page_candidates'],[{'prefecture_id':'1','last_verified_page':2,'count':1,'terminal_not_confirmed':True}])
+        self.assertEqual(r['held_or_limited'][0]['prefecture_id'],'2')
+    def test_reject_unsafe_progress(self):
+        for case in ('gap','overlap','interrupted','bad_baseline'):
+            with self.subTest(case=case):
+                b,p=fixture()
+                if case=='gap':p['verified_pages']['1']={'3':[1080]}
+                if case=='overlap':p['verified_pages']['1']={'2':[1001]}
+                if case=='interrupted':p['blocked_batch']={'run':1}
+                if case=='bad_baseline':b['prefecture_ids'].pop('2')
+                with self.assertRaises(ValueError):plan(b,p)
+    def test_limit(self):
+        b,p=fixture()
+        for x in (0,5,True):
+            with self.assertRaises(ValueError):plan(b,p,x)
+if __name__=='__main__':unittest.main()
