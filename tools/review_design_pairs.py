@@ -14,6 +14,7 @@ from stage_landscape import DETAIL, ROOT, PREFS, comparable, facts, normalized, 
 from stage_retired import retired_fact, DATE
 
 NEW_DESIGN = re.compile(r'図案(?:改正|改定|変更)|風景印(?:の)?デザイン(?:を)?変更|新規で使用する風景印のデザイン|風景印を改正|新意匠の風景入通信日付印')
+OLD_DESIGN_CHANGE = re.compile(r'(?:図案|意匠|デザイン)(?:の)?(?:変更|改正|改定|更改)')
 IMAGE = re.compile(r'https://www\.post\.japanpost\.jp/kitte_hagaki/stamp/preview/img/fuke/[^/?#]+\.(?:jpg|jpeg|png)', re.I)
 
 # A few new-design announcements also describe the cancellation of the old
@@ -83,9 +84,15 @@ def stage_pairs(catalog, progress, records):
                     continue
             if not distinct_images(rec,oldrec): continue
             newdesc=normalized(rec['fields'].get('意匠図案説明')); olddesc=normalized(oldrec['fields'].get('意匠図案説明'))
-            if not newdesc or not olddesc or newdesc==olddesc: continue
+            if not newdesc or (olddesc and newdesc==olddesc): continue
+            # Some official retirement announcements omit the old design
+            # description but explicitly explain that its design was replaced.
+            # With distinct official images, exact same office/address,
+            # close dates and explicit new-design evidence, this is sufficient
+            # to establish two design versions without guessing a description.
+            if not olddesc and not OLD_DESIGN_CHANGE.search(normalized(oldrec['fields'].get('備考'))): continue
             rows.append(dict(new,tags='',owned=False))
-            accepted.append({'source':s,'id':new['id'],'predecessor_source':os,'predecessor_id':old['id'],'abolished':oldfact['abolished'],'start':new['start'],**({'evidence':'explicit old cancellation and successor start corroborated on both official pages'} if explicit else {})})
+            accepted.append({'source':s,'id':new['id'],'predecessor_source':os,'predecessor_id':old['id'],'abolished':oldfact['abolished'],'start':new['start'],**({'evidence':'explicit old cancellation and successor start corroborated on both official pages'} if explicit else {'evidence':'both official pages explicitly state design change; old description omitted'} if not olddesc else {})})
         except (KeyError,ValueError,TypeError):
             continue
     resolved={a['source'] for a in accepted}

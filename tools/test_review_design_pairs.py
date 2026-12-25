@@ -41,6 +41,19 @@ class PairTests(unittest.TestCase):
                 result,nextp,report=stage_pairs(c,p,records)
                 self.assertEqual(result,c); self.assertEqual(report,[]); self.assertEqual(nextp['pending_review'],p['pending_review'])
 
+    def test_old_description_missing_requires_explicit_old_design_change(self):
+        c,p,o,n=setup();o['fields'].pop('意匠図案説明')
+        a,b,r=stage_pairs(c,p,[o,n])
+        self.assertEqual(a,c);self.assertFalse(r)
+        o['fields']['備考']+=' 図案改正に伴い旧意匠を廃止します。'
+        a,b,r=stage_pairs(c,p,[o,n])
+        self.assertEqual(len(r),1);self.assertEqual(a['marks'][0],c['marks'][0])
+        self.assertIn('old description omitted',r[0]['evidence'])
+        self.assertEqual(b['pending_review'],[])
+        n['fields'].pop('意匠図案説明')
+        a,b,r=stage_pairs(c,p,[o,n])
+        self.assertEqual(a,c);self.assertFalse(r)
+
     def explicit(self):
         c,p,o,n=setup()
         p['pending_review'][0]['reason']='end-of-use or period requires review'
