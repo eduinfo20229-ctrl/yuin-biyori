@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
-  "source_run": 51852226173,
-  "artifact_id": 17875555208,
+  "source_run": 51859206644,
+  "artifact_id": 17877749854,
   "verified_pages": {
     "13": {
       "2": [
@@ -87,6 +87,48 @@
         1366,
         1367,
         5478
+      ],
+      "4": [
+        302,
+        308,
+        336,
+        337,
+        338,
+        346,
+        390,
+        391,
+        392,
+        482,
+        484,
+        486,
+        487,
+        501,
+        508,
+        530,
+        531,
+        542,
+        634,
+        639,
+        640,
+        657,
+        658,
+        659,
+        666,
+        674,
+        732,
+        750,
+        751,
+        798,
+        799,
+        833,
+        834,
+        4994,
+        4996,
+        4999,
+        5011,
+        5028,
+        5087,
+        5566
       ]
     },
     "1": {
@@ -1640,6 +1682,48 @@
         5690,
         5692,
         5694
+      ],
+      "4": [
+        5567,
+        5568,
+        5569,
+        5570,
+        5571,
+        5572,
+        5693,
+        5695,
+        5696,
+        5697,
+        5698,
+        5699,
+        5700,
+        5701,
+        5702,
+        5703,
+        5704,
+        5708,
+        5709,
+        5710,
+        5711,
+        5712,
+        12137,
+        12138,
+        12140,
+        12141,
+        12142,
+        12143,
+        12144,
+        12145,
+        12146,
+        12147,
+        12148,
+        12149,
+        12150,
+        12151,
+        12152,
+        12153,
+        12154,
+        12155
       ]
     },
     "15": {
@@ -1726,6 +1810,48 @@
         7681,
         7685,
         7686
+      ],
+      "4": [
+        7127,
+        7144,
+        7491,
+        7498,
+        7501,
+        7502,
+        7505,
+        7506,
+        7507,
+        7509,
+        7510,
+        7513,
+        7518,
+        7522,
+        7526,
+        7532,
+        7546,
+        7549,
+        7572,
+        7575,
+        7603,
+        7606,
+        7607,
+        7608,
+        7609,
+        7612,
+        7615,
+        7616,
+        7617,
+        7618,
+        7634,
+        7647,
+        7648,
+        7651,
+        7672,
+        7688,
+        7689,
+        7699,
+        7704,
+        7705
       ]
     },
     "16": {
@@ -3767,6 +3893,48 @@
         10410,
         10411,
         10412
+      ],
+      "3": [
+        579,
+        757,
+        849,
+        850,
+        1097,
+        1116,
+        1304,
+        1309,
+        1354,
+        1355,
+        1521,
+        1704,
+        1705,
+        1823,
+        1905,
+        1964,
+        10413,
+        10414,
+        10415,
+        10416,
+        10417,
+        10418,
+        10419,
+        10420,
+        10421,
+        10422,
+        10424,
+        10425,
+        10426,
+        10427,
+        10428,
+        10430,
+        10431,
+        10433,
+        10434,
+        10435,
+        10436,
+        10437,
+        10438,
+        10441
       ]
     },
     "41": {
@@ -4498,15 +4666,55 @@
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=3612",
       "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=390",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=392",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1304",
+      "reason": "end-of-use or period requires review"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1704",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=308",
+      "reason": "official start field is not first-use date"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=337",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=508",
+      "reason": "office name and heading differ"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=531",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=798",
+      "reason": "possible duplicate or unconfirmed office version"
+    },
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=834",
+      "reason": "possible duplicate or unconfirmed office version"
     }
   ],
   "counts": {
-    "added": 89,
+    "added": 143,
     "updated": 0,
     "unchanged": 0,
-    "review": 0
+    "review": 11
   },
-  "published_total_if_deploy_succeeds": 5688,
+  "published_total_if_deploy_succeeds": 5832,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -9874,6 +10082,223 @@
         }
       ],
       "sha256": "da1af8b57b469769a5e796f65596b9bd68623395a6ff570664e06ee15731f8b9"
+    },
+    {
+      "run": 51859206644,
+      "artifact": 17877749854,
+      "counts": {
+        "added": 143,
+        "updated": 0,
+        "unchanged": 0,
+        "review": 11
+      },
+      "tasks": [
+        {
+          "prefecture_id": "40",
+          "page": 3,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=40&page=3",
+          "count": 40,
+          "overlap": 0,
+          "ids": [
+            579,
+            757,
+            849,
+            850,
+            1097,
+            1116,
+            1304,
+            1309,
+            1354,
+            1355,
+            1521,
+            1704,
+            1705,
+            1823,
+            1905,
+            1964,
+            10413,
+            10414,
+            10415,
+            10416,
+            10417,
+            10418,
+            10419,
+            10420,
+            10421,
+            10422,
+            10424,
+            10425,
+            10426,
+            10427,
+            10428,
+            10430,
+            10431,
+            10433,
+            10434,
+            10435,
+            10436,
+            10437,
+            10438,
+            10441
+          ],
+          "new_details": 34
+        },
+        {
+          "prefecture_id": "13",
+          "page": 4,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=13&page=4",
+          "count": 40,
+          "overlap": 0,
+          "ids": [
+            302,
+            308,
+            336,
+            337,
+            338,
+            346,
+            390,
+            391,
+            392,
+            482,
+            484,
+            486,
+            487,
+            501,
+            508,
+            530,
+            531,
+            542,
+            634,
+            639,
+            640,
+            657,
+            658,
+            659,
+            666,
+            674,
+            732,
+            750,
+            751,
+            798,
+            799,
+            833,
+            834,
+            4994,
+            4996,
+            4999,
+            5011,
+            5028,
+            5087,
+            5566
+          ],
+          "new_details": 40
+        },
+        {
+          "prefecture_id": "14",
+          "page": 4,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=14&page=4",
+          "count": 40,
+          "overlap": 0,
+          "ids": [
+            5567,
+            5568,
+            5569,
+            5570,
+            5571,
+            5572,
+            5693,
+            5695,
+            5696,
+            5697,
+            5698,
+            5699,
+            5700,
+            5701,
+            5702,
+            5703,
+            5704,
+            5708,
+            5709,
+            5710,
+            5711,
+            5712,
+            12137,
+            12138,
+            12140,
+            12141,
+            12142,
+            12143,
+            12144,
+            12145,
+            12146,
+            12147,
+            12148,
+            12149,
+            12150,
+            12151,
+            12152,
+            12153,
+            12154,
+            12155
+          ],
+          "new_details": 40
+        },
+        {
+          "prefecture_id": "15",
+          "page": 4,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=15&page=4",
+          "count": 40,
+          "overlap": 0,
+          "ids": [
+            7127,
+            7144,
+            7491,
+            7498,
+            7501,
+            7502,
+            7505,
+            7506,
+            7507,
+            7509,
+            7510,
+            7513,
+            7518,
+            7522,
+            7526,
+            7532,
+            7546,
+            7549,
+            7572,
+            7575,
+            7603,
+            7606,
+            7607,
+            7608,
+            7609,
+            7612,
+            7615,
+            7616,
+            7617,
+            7618,
+            7634,
+            7647,
+            7648,
+            7651,
+            7672,
+            7688,
+            7689,
+            7699,
+            7704,
+            7705
+          ],
+          "new_details": 40
+        }
+      ],
+      "sha256": "9e1d3b80006b3bdb9fecc539423d659ab90832b85fd64f9b6aaf2ed78da20ff2"
     }
   ],
   "held_pages": [],
@@ -11049,6 +11474,11 @@
       "id": "jp-fuke-739",
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=739",
       "name": "名古屋柳橋郵便局(旧 タワーズ内郵便局)"
+    },
+    {
+      "id": "jp-fuke-391",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=391",
+      "name": "赤坂郵便局(旧赤坂支店)"
     }
   ],
   "index_review_history": [
@@ -11711,5 +12141,19 @@
       },
       "reason": "Official first-page order changed; reverify pages without refetching known details."
     }
-  ]
+  ],
+  "next_terminal_review": {
+    "tasks": [
+      {
+        "prefecture_id": "41",
+        "last_verified_page": 2
+      },
+      {
+        "prefecture_id": "45",
+        "last_verified_page": 2
+      }
+    ],
+    "review_only": true,
+    "reason": "Short pages need independent first/last/next evidence; never infer completion from count."
+  }
 }

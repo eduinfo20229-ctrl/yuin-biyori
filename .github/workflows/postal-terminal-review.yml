@@ -1,0 +1,27 @@
+name: 風景印 一覧末尾確認
+on:
+  push:
+    branches: [main]
+    paths: ['reports/landscape-terminal-review-queue.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: postal-details
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test bounded review
+        run: python -m unittest discover -s tools -p test_review_terminal_pages.py -v
+      - name: Capture terminal page evidence only
+        run: python tools/review_terminal_pages.py --queue reports/landscape-terminal-review-queue.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --output-dir review/terminal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postal-terminal-review
+          path: review/terminal/
+          retention-days: 90
