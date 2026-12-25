@@ -1,13 +1,13 @@
 name: 風景印 詳細取得
 on:
   push:
-    paths: ['.github/workflows/postal-details.yml', 'reports/landscape-pagination-queue.json', 'reports/landscape-resume.json']
+    paths: ['.github/workflows/postal-details.yml', 'reports/landscape-pagination-queue.json', 'reports/landscape-resume.json', 'reports/landscape-first-page-review.json']
   workflow_dispatch:
     inputs:
       mode:
-        description: 'sample: 6件 / catalog: 全国候補 / retry: 取得失敗分 / paged: 追加一覧の試験 / batch: 追加一覧の小分け / resume: 中断分の続き'
+        description: 'sample: 6件 / catalog: 全国候補 / retry: 取得失敗分 / paged: 追加一覧の試験 / batch: 追加一覧の小分け / resume: 中断分の続き / refresh: 確認済み新規一覧候補'
         type: choice
-        options: [sample, catalog, retry, paged, batch, resume]
+        options: [sample, catalog, retry, paged, batch, resume, refresh]
         default: sample
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect detail facts
         env:
-          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || (contains(github.event.head_commit.message, '[retry-missing]') && 'retry') || (contains(github.event.head_commit.message, '[paged-test]') && 'paged') || (contains(github.event.head_commit.message, '[paged-batch]') && 'batch') || (contains(github.event.head_commit.message, '[resume-batch]') && 'resume') || 'sample' }}
+          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || (contains(github.event.head_commit.message, '[retry-missing]') && 'retry') || (contains(github.event.head_commit.message, '[paged-test]') && 'paged') || (contains(github.event.head_commit.message, '[paged-batch]') && 'batch') || (contains(github.event.head_commit.message, '[resume-batch]') && 'resume') || (contains(github.event.head_commit.message, '[refresh-first-page]') && 'refresh') || 'sample' }}
         run: |
           python - <<'PY'
           import json, re, time, os, urllib.request, urllib.parse, urllib.robotparser, urllib.error
@@ -162,6 +162,36 @@ jobs:
                   if not detail_url(u) or not isinstance(prefs,list) or not prefs or not set(prefs)<=allowed_prefs: raise ValueError('Unexpected resume candidate')
                   urls[u]=prefs
               Path('review/index-links.json').write_text(json.dumps(urls,ensure_ascii=False),encoding='utf-8')
+          elif mode=='refresh':
+              # Only newly observed first-page IDs from a separately reviewed
+              # and authenticated official index snapshot. Never refetch known IDs.
+              manifest=json.loads(Path('reports/landscape-first-page-review.json').read_text(encoding='utf-8'))
+              progress=json.loads(Path('reports/landscape-pagination-progress.json').read_text(encoding='utf-8'))
+              if manifest.get('review_only') is not True or manifest.get('complete') is not True or manifest.get('errors') or progress.get('index_refresh_pending')!=manifest.get('provenance'):
+                  raise ValueError('Unconfirmed index review')
+              first_pages=json.loads(Path('reports/landscape-first-pages-2026-12-24.json').read_text(encoding='utf-8'))['prefecture_ids']
+              known={m.get('source') for m in json.loads(Path('public/updates.json').read_text(encoding='utf-8'))['marks']}
+              known.update(root+'detail.php?id='+str(i) for ids in first_pages.values() for i in ids)
+              known.update(root+'detail.php?id='+str(i) for pages in progress['verified_pages'].values() for ids in pages.values() for i in ids)
+              prior=json.loads(Path('reports/retired-2026-12-24.json').read_text(encoding='utf-8'))
+              known.update(x['source'] for x in prior['pending_review'])
+              known.update(x['source'] for x in progress['pending_review'])
+              seen=set()
+              for page in manifest['prefectures']:
+                  pref=page['prefecture_id']
+                  if pref in seen or pref not in first_pages or page.get('pagination_link_present') is not True or page.get('source')!=root+'result_pre.php?pref_id='+pref:
+                      raise ValueError('Unexpected first-page review')
+                  seen.add(pref)
+                  old=page['baseline_ids']; current=page['ids']; fresh=page['new_to_first_page']
+                  if sorted(old)!=sorted(first_pages[pref]) or not 1<=len(current)<=40 or len(set(current))!=len(current) or not all(type(i)==int and i>0 for i in current) or not isinstance(fresh,list) or len(fresh)!=len(set(fresh)) or set(fresh)!=set(current)-set(old) or set(page['removed_from_first_page'])!=set(old)-set(current):
+                      raise ValueError('First-page snapshot differs from baseline')
+                  for i in fresh:
+                      u=root+'detail.php?id='+str(i)
+                      if u in urls: raise ValueError('Repeated new candidate')
+                      if u not in known: urls[u]=[pref]
+              if set(urls)!=set(manifest['provenance']['new_sources']): raise ValueError('Review source set changed')
+              if not 1<=len(urls)<=10: raise ValueError('Refresh requires 1–10 verified new candidates')
+              Path('review/index-links.json').write_text(json.dumps(urls,ensure_ascii=False),encoding='utf-8')
           elif mode=='paged':
               # The official index links to item.php?pref_id=13&page=1 and its
               # own infinite-scroll script increments the page number.
@@ -274,7 +304,7 @@ jobs:
                   bad+=1;consecutive+=1
                   append(errors,{'source':u,'error':str(e)})
                   print('ERROR',u,str(e),flush=True)
-                  if mode=='resume' or isinstance(e,(PermissionError,urllib.error.URLError,TimeoutError)) or consecutive>=5:
+                  if mode in ('resume','refresh') or isinstance(e,(PermissionError,urllib.error.URLError,TimeoutError)) or consecutive>=5:
                       print('Stopped to respect site limits or repeated failures',flush=True);break
               if i%25==0: print('Processed',i,'of',len(urls),'success',n,'errors',bad,flush=True)
           summary={'mode':mode,'expected':len(urls),'success':n,'errors':bad,'complete':n==len(urls)}
