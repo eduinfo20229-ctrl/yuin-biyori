@@ -19,6 +19,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Protect existing catalog IDs and collection fields
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PREVIOUS_SHA" ]; then
+            PREVIOUS_SHA=$(git rev-parse HEAD^)
+          elif ! [[ "$PREVIOUS_SHA" =~ ^[0-9a-f]{40}$ ]] || [[ "$PREVIOUS_SHA" =~ ^0+$ ]]; then
+            echo 'No valid previous catalog commit; review required'
+            exit 1
+          fi
+          if ! git cat-file -e "$PREVIOUS_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$PREVIOUS_SHA"
+          fi
+          git show "$PREVIOUS_SHA:public/updates.json" > "$RUNNER_TEMP/previous-catalog.json"
+          python tools/verify_catalog.py "$RUNNER_TEMP/previous-catalog.json" public/updates.json
       - name: Test safe catalog staging
         run: python -m unittest discover -s tools -v
       - uses: actions/setup-node@v4
