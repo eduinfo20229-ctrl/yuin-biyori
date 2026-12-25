@@ -45,4 +45,12 @@ assert.equal(run("planUpdate({marks:[{id:'tag-test',name:'局',kind:'風景印',
 assert.equal(run("planUpdate({marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'配信タグ'}]},{marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:''}]}).marks.next[0].tags"),'配信タグ');
 assert.equal(run("Object.keys(changedRows({marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:''}]},{marks:[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'私のタグ'}]})).length"),0);
 assert.equal(run("prepareBulk([{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'手動変更'}],'marks',[{id:'tag-test',name:'局',kind:'風景印',pref:'東京都',tags:'私のタグ'}]).next[0].tags"),'手動変更');
-console.log('App regression: 32 assertions passed; actual published feed + 1800 mock rows, search, paging, tags and preservation.');
+// Automatic checks are foreground-only, online-only and throttled.
+assert.equal(run('shouldCheckPublished(1800000,0,true,true,false)'),true);
+assert.equal(run('shouldCheckPublished(1800000,1,true,true,false)'),false);
+assert.equal(run('shouldCheckPublished(1800001,1,true,true,false)'),true);
+assert.equal(run('shouldCheckPublished(1800001,1,false,true,false)'),false);
+assert.equal(run('shouldCheckPublished(1800001,1,true,false,false)'),false);
+assert.equal(run('shouldCheckPublished(1800001,1,true,true,true)'),false);
+assert.equal(run('shouldCheckPublished(10,20,true,true,false)'),true);
+console.log('App regression: actual published feed + 1800 mock rows, search, paging, tags, preservation and periodic check passed.');

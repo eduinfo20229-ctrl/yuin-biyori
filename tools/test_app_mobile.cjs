@@ -43,6 +43,15 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
     assert.ok((await page.locator('#catalogSummary').textContent()).includes('風景印'));
     assert.deepEqual(await page.evaluate(id=>[db.marks.length,db.marks.find(x=>x.id===id).owned,db.marks.find(x=>x.id===id).memo,db.marks.find(x=>x.id===id).tags,db.photos[0].note],id),[expected,true,'既存メモ','私の図柄タグ','既存作品']);
+    // A later foreground check detects a newly published row but never silently applies it.
+    feed.marks.push({id:'test-periodic-only',name:'定期確認テスト郵便局',kind:'風景印',pref:'東京都',status:'不明',owned:false});
+    await page.evaluate(()=>{lastAutoAttempt=Date.now()-CATALOG_CHECK_INTERVAL;return maybeCheckPublished()});
+    await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('変更 1件'));
+    assert.equal(await page.evaluate(()=>db.marks.some(m=>m.id==='test-periodic-only')),false);
+    assert.equal(await page.evaluate(()=>db.marks.length),expected);
+    feed.marks.pop();
+    await page.evaluate(()=>{lastAutoAttempt=Date.now()-CATALOG_CHECK_INTERVAL;return maybeCheckPublished()});
+    await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
     await page.getByRole('button',{name:'郵印',exact:true}).click();
     await page.locator('#q').fill('テスト郵便局');
     assert.equal(await page.locator('#results article').count(),1);
