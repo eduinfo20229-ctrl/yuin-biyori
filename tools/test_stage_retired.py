@@ -1,5 +1,5 @@
 import unittest
-from stage_retired import stage_retired
+from stage_retired import stage_retired,retired_fact
 from stage_landscape import ROOT
 def record(last=''):
     return {'source':ROOT+'detail.php?id=42','headings':['試験郵便局'],'prefecture_ids':['13'],'fields':{'郵便局名':'試験郵便局','開設場所':'東京都千代田区1-2-3','廃止年月日':'2020年1月2日','備考':'※この風景印は2020年1月2日をもって廃止いたしました※ '+last}}
@@ -25,4 +25,12 @@ class Retirement(unittest.TestCase):
     def test_era_last_date_conflict_held(self):
         r=record('最終押印日は令和2年1月3日です。');r['fields']['使用開始日']='2020年1月2日'
         a,b=stage_retired({'marks':[]},[r]);self.assertEqual(a['marks'],[]);self.assertEqual(b['counts']['review'],1)
+    def test_scheduled_retirement_never_marked_ended(self):
+        r=record();r['fields']['廃止年月日']='2027年1月29日';r['fields']['使用開始日']='1979年11月1日'
+        r['fields']['備考']='※この風景印は2027年1月29日をもって廃止いたします※ 最終押印日は2027年1月29日です。'
+        with self.assertRaises(ValueError):retired_fact(r,as_of='2026-12-25')
+        row=retired_fact(r,allow_scheduled=True,as_of='2026-12-25')
+        self.assertEqual(row['status'],'使用中');self.assertEqual(row['abolished'],'2027-01-29')
+        self.assertEqual(row['end'],'2027-01-29')
+        with self.assertRaises(ValueError):retired_fact(r,allow_scheduled=True,as_of='2027-01-30')
 if __name__=='__main__': unittest.main()

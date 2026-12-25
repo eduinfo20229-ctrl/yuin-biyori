@@ -169,9 +169,11 @@ jobs:
               progress=json.loads(Path('reports/landscape-pagination-progress.json').read_text(encoding='utf-8'))
               if manifest.get('review_only') is not True or manifest.get('complete') is not True or manifest.get('errors') or progress.get('index_refresh_pending')!=manifest.get('provenance'):
                   raise ValueError('Unconfirmed index review')
-              first_pages=json.loads(Path('reports/landscape-first-pages-2026-12-24.json').read_text(encoding='utf-8'))['prefecture_ids']
+              first_pages=json.loads(Path('reports/landscape-first-pages-current.json').read_text(encoding='utf-8'))['prefecture_ids']
               known={m.get('source') for m in json.loads(Path('public/updates.json').read_text(encoding='utf-8'))['marks']}
               known.update(root+'detail.php?id='+str(i) for ids in first_pages.values() for i in ids)
+              original_first=json.loads(Path('reports/landscape-first-pages-2026-12-24.json').read_text(encoding='utf-8'))['prefecture_ids']
+              known.update(root+'detail.php?id='+str(i) for ids in original_first.values() for i in ids)
               known.update(root+'detail.php?id='+str(i) for pages in progress['verified_pages'].values() for ids in pages.values() for i in ids)
               prior=json.loads(Path('reports/retired-2026-12-24.json').read_text(encoding='utf-8'))
               known.update(x['source'] for x in prior['pending_review'])
@@ -198,7 +200,7 @@ jobs:
               # Prior probes 51597027869/51597340360 confirmed page 1 repeats the index.
               # Test exactly one next page, not a blind nationwide sweep.
               pref='13'
-              previous=json.loads(Path('reports/landscape-first-pages-2026-12-24.json').read_text(encoding='utf-8'))['prefecture_ids'][pref]
+              previous=json.loads(Path('reports/landscape-first-pages-current.json').read_text(encoding='utf-8'))['prefecture_ids'][pref]
               first={root+'detail.php?id='+str(i) for i in previous}
               index=root+'result_pre.php?pref_id='+pref
               p=Page();p.feed(fetch(index))
@@ -227,7 +229,7 @@ jobs:
               queue=json.loads(Path('reports/landscape-pagination-queue.json').read_text(encoding='utf-8'))
               tasks=queue['tasks']; limit=int(queue['max_details'])
               if not (1<=len(tasks)<=6 and 1<=limit<=240): raise ValueError('Batch exceeds safety limit')
-              first_pages=json.loads(Path('reports/landscape-first-pages-2026-12-24.json').read_text(encoding='utf-8'))['prefecture_ids']
+              first_pages=json.loads(Path('reports/landscape-first-pages-current.json').read_text(encoding='utf-8'))['prefecture_ids']
               progress=json.loads(Path('reports/landscape-pagination-progress.json').read_text(encoding='utf-8'))['verified_pages']
               catalog=json.loads(Path('public/updates.json').read_text(encoding='utf-8'))['marks']
               known={m.get('source') for m in catalog}
@@ -235,6 +237,8 @@ jobs:
               prior=json.loads(Path('reports/retired-2026-12-24.json').read_text(encoding='utf-8'))
               known.update(x['source'] for x in prior['pending_review'])
               known.update(root+'detail.php?id='+str(v) for ids in first_pages.values() for v in ids)
+              original_first=json.loads(Path('reports/landscape-first-pages-2026-12-24.json').read_text(encoding='utf-8'))['prefecture_ids']
+              known.update(root+'detail.php?id='+str(v) for ids in original_first.values() for v in ids)
               for pages in progress.values():
                   known.update(root+'detail.php?id='+str(v) for ids in pages.values() for v in ids)
               results=[];seen_tasks=set();current_cache={}

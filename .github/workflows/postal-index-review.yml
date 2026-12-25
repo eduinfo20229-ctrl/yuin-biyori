@@ -18,7 +18,7 @@ jobs:
       - name: Test safe official index review
         run: python -m unittest discover -s tools -p test_review_index_changes.py -v
       - name: Capture official index changes for review only
-        run: python tools/review_index_changes.py --queue reports/postal-index-review-queue.json --baseline reports/landscape-first-pages-2026-12-24.json --output-dir review/index
+        run: python tools/review_index_changes.py --queue reports/postal-index-review-queue.json --baseline reports/landscape-first-pages-current.json --output-dir review/index
       - uses: actions/upload-artifact@v4
         if: always()
         with:

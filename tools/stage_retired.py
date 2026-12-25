@@ -9,6 +9,7 @@ from stage_landscape import DETAIL, PREFS, normalized, comparable, parse_date, s
 
 DATE = r'\d{4}年\s*\d{1,2}月\s*\d{1,2}日'
 BANNER = re.compile(r'^※この風景印は('+DATE+r')をもって廃止いたしました※')
+SCHEDULED_BANNER = re.compile(r'^※この風景印は('+DATE+r')をもって廃止いたします※')
 ERA_DATE = r'(?:昭和|平成|令和)\s*(?:元|\d{1,2})年\s*\d{1,2}月\s*\d{1,2}日'
 LAST = re.compile(r'(?:最終使用\s*日(?:は|が)|最終押印日(?:は|が)|窓口での最終押印(?:は|が))\s*[、:]?\s*('+DATE+'|'+ERA_DATE+r')')
 END_FIELD = re.compile(r'使用開始(?:年月日|日)[^。※・]{0,24}(?:最終押印日|使用終了日|最終使用日)')
@@ -23,16 +24,21 @@ def note_date(value):
     if y<1 or not lower<=d<=upper: raise ValueError('invalid era date')
     return d.isoformat()
 
-def retired_fact(r, *, allow_named_variant=False):
+def retired_fact(r, *, allow_named_variant=False, allow_scheduled=False, as_of=None):
     source=r.get('source','')
     match=DETAIL.fullmatch(source)
     if not match: raise ValueError('not official detail')
     f=r['fields']
     note=normalized(f.get('備考'))
-    banner=BANNER.match(note)
+    planned=SCHEDULED_BANNER.match(note) if allow_scheduled else None
+    banner=BANNER.match(note) or planned
     if not banner: raise ValueError('no explicit retirement confirmation')
     abolition=parse_date(banner.group(1))
-    if abolition>=date.today().isoformat(): raise ValueError('date not historical')
+    today=as_of or date.today().isoformat()
+    date.fromisoformat(today)
+    scheduled=abolition>=today
+    if scheduled and not (allow_scheduled and planned): raise ValueError('date not historical')
+    if planned and not scheduled: raise ValueError('Scheduled notice is not proof of actual retirement')
     for k in ('廃止年月日','廃止日'):
         if f.get(k) and parse_date(f[k])!=abolition: raise ValueError('abolition date differs')
     name=normalized(f.get('郵便局名'))
@@ -55,7 +61,8 @@ def retired_fact(r, *, allow_named_variant=False):
     if len(ends)>1 or any(x>abolition for x in ends) or (start and start>abolition): raise ValueError('conflicting dates')
     end=next(iter(ends),'')
     if start and end and start>end: raise ValueError('reversed dates')
-    return dict(id='jp-fuke-'+match.group(1),name=name,kind='風景印',pref=pref,address=address,start=start,end=end,abolished=abolition,status='使用終了',source=source)
+    status='使用終了' if not scheduled else ('使用予定' if start and start>today else '使用中' if start and end else '不明')
+    return dict(id='jp-fuke-'+match.group(1),name=name,kind='風景印',pref=pref,address=address,start=start,end=end,abolished=abolition,status=status,source=source)
 def stage_retired(catalog, records):
     result=deepcopy(catalog); rows=result['marks']; seen=set()
     report=dict(added=[],updated=[],unchanged=[],review=[])
