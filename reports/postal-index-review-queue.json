@@ -1,4 +1,6 @@
 {
-  "prefecture_ids": ["40", "46"],
+  "prefecture_ids": [
+    "40"
+  ],
   "include_small": true
 }
