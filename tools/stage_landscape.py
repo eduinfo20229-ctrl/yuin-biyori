@@ -45,7 +45,7 @@ START_METADATA = re.compile(r"使用開始(?:年月日|日)[^。※・]{0,24}(?:
 def start_is_metadata(note):
     return bool(START_METADATA.search(normalized(note)))
 
-def facts(rec):
+def facts(rec, *, allow_named_variant=False):
     source = rec.get("source", "")
     m = DETAIL.fullmatch(source)
     if not m:
@@ -54,7 +54,7 @@ def facts(rec):
     if not isinstance(f, dict):
         raise ValueError("missing official fields")
     name = normalized(f.get("郵便局名"))
-    if not name.endswith("郵便局") or name not in [normalized(x) for x in rec.get("headings", [])]:
+    if (not name.endswith("郵便局") and not allow_named_variant) or name not in [normalized(x) for x in rec.get("headings", [])]:
         raise ValueError("office name and heading differ")
     address = next((normalized(f.get(k)) for k in ("開設場所", "郵便局住所", "住所", "所在地") if f.get(k)), "")
     address = re.sub(r"^〒?\s*\d{3}-\d{4}\s*", "", address)

@@ -23,7 +23,7 @@ def note_date(value):
     if y<1 or not lower<=d<=upper: raise ValueError('invalid era date')
     return d.isoformat()
 
-def retired_fact(r):
+def retired_fact(r, *, allow_named_variant=False):
     source=r.get('source','')
     match=DETAIL.fullmatch(source)
     if not match: raise ValueError('not official detail')
@@ -36,7 +36,7 @@ def retired_fact(r):
     for k in ('廃止年月日','廃止日'):
         if f.get(k) and parse_date(f[k])!=abolition: raise ValueError('abolition date differs')
     name=normalized(f.get('郵便局名'))
-    if not name.endswith('郵便局') or name not in [normalized(x) for x in r.get('headings',[])]: raise ValueError('office name and heading differ')
+    if (not name.endswith('郵便局') and not allow_named_variant) or name not in [normalized(x) for x in r.get('headings',[])]: raise ValueError('office name and heading differ')
     address=next((normalized(f.get(k)) for k in ('開設場所','郵便局住所','住所','所在地') if f.get(k)), '')
     address=re.sub(r'^〒?\s*\d{3}-\d{4}\s*','',address)
     pref=next((p for p in PREFS if address.startswith(p)), '')
