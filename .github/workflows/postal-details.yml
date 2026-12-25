@@ -230,7 +230,8 @@ jobs:
               tasks=queue['tasks']; limit=int(queue['max_details'])
               if not (1<=len(tasks)<=6 and 1<=limit<=240): raise ValueError('Batch exceeds safety limit')
               first_pages=json.loads(Path('reports/landscape-first-pages-current.json').read_text(encoding='utf-8'))['prefecture_ids']
-              progress=json.loads(Path('reports/landscape-pagination-progress.json').read_text(encoding='utf-8'))['verified_pages']
+              progress_report=json.loads(Path('reports/landscape-pagination-progress.json').read_text(encoding='utf-8'))
+              progress=progress_report['verified_pages']
               catalog=json.loads(Path('public/updates.json').read_text(encoding='utf-8'))['marks']
               known={m.get('source') for m in catalog}
               # Avoid requesting previously reviewed/held details even if not published.
@@ -241,6 +242,12 @@ jobs:
               known.update(root+'detail.php?id='+str(v) for ids in original_first.values() for v in ids)
               for pages in progress.values():
                   known.update(root+'detail.php?id='+str(v) for ids in pages.values() for v in ids)
+              known.update(x['source'] for x in progress_report.get('pending_review',[]))
+              # Old page IDs are evidence, not current pagination positions.
+              # Preserve their detail-fetch history after a verified rebase.
+              for archived in progress_report.get('archived_pagination',[]):
+                  known.update(root+'detail.php?id='+str(v) for v in archived['baseline_ids'])
+                  known.update(root+'detail.php?id='+str(v) for ids in archived['verified_pages'].values() for v in ids)
               results=[];seen_tasks=set();current_cache={}
               def save_results():
                   Path('review/pagination.json').write_text(json.dumps({'tasks':results},ensure_ascii=False,indent=2),encoding='utf-8')

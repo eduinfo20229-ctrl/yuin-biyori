@@ -3630,50 +3630,7 @@
         8760
       ]
     },
-    "40": {
-      "2": [
-        10377,
-        10378,
-        10379,
-        10380,
-        10381,
-        10383,
-        10384,
-        10385,
-        10386,
-        10387,
-        10388,
-        10389,
-        10390,
-        10391,
-        10392,
-        10393,
-        10394,
-        10395,
-        10396,
-        10397,
-        10398,
-        10399,
-        10400,
-        10401,
-        10402,
-        10403,
-        10404,
-        10405,
-        10406,
-        10407,
-        10408,
-        10410,
-        10411,
-        10412,
-        10413,
-        10414,
-        10415,
-        10416,
-        10417,
-        10418
-      ]
-    },
+    "40": {},
     "41": {
       "2": [
         238,
@@ -4411,7 +4368,7 @@
     "unchanged": 0,
     "review": 1
   },
-  "published_total_if_deploy_succeeds": 5593,
+  "published_total_if_deploy_succeeds": 5599,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -9595,13 +9552,7 @@
       "sha256": "656fb8b9e41804a8591c08bac3bbe6a2bb9405b2adda6ff366f6e20df779f59c"
     }
   ],
-  "held_pages": [
-    {
-      "prefecture_id": "40",
-      "page": 3,
-      "status": "first-page-changed-or-no-pagination"
-    }
-  ],
+  "held_pages": [],
   "date_corrections": [
     {
       "id": "osaka-list-721d881280de7fe488",
@@ -11178,6 +11129,69 @@
         "artifact": 17846307738,
         "sha256": "8bdc4cb5ea1a1a0cf5b7db4bcdedf063a7f6da1f0cf59f0ac8f0884451c1489b"
       }
+    },
+    {
+      "provenance": {
+        "run": 51838499814,
+        "artifact": 17869543467,
+        "sha256": "2ab7eafe7e6522322692ca45908179008b81dcf03eafb7e6ce18f6d464a20b0e",
+        "new_sources": [
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12535",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12536",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12537",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12538",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12539",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12540"
+        ]
+      },
+      "detail_artifact": {
+        "run": 51844785987,
+        "artifact": 17872000356,
+        "sha256": "fe227d9bc831b7a8d3173d9e5682697ef3fa5c1909ad9856c57cf6c2f9ba0fcb"
+      },
+      "additions": [
+        {
+          "id": "jp-fuke-12535",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12535",
+          "status": "使用予定",
+          "start": "2027-02-10"
+        },
+        {
+          "id": "jp-fuke-12536",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12536",
+          "status": "使用予定",
+          "start": "2027-02-10",
+          "predecessor_id": "jp-fuke-12541",
+          "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12541",
+          "abolished": "2027-01-29"
+        },
+        {
+          "id": "jp-fuke-12537",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12537",
+          "status": "使用予定",
+          "start": "2027-02-10"
+        },
+        {
+          "id": "jp-fuke-12538",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12538",
+          "status": "使用予定",
+          "start": "2027-02-10"
+        },
+        {
+          "id": "jp-fuke-12539",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12539",
+          "status": "使用予定",
+          "start": "2027-02-10"
+        },
+        {
+          "id": "jp-fuke-12540",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12540",
+          "status": "使用予定",
+          "start": "2027-02-10"
+        }
+      ],
+      "pending": [],
+      "reverify_pages": true
     }
   ],
   "resolved_held_pages": [
@@ -11194,6 +11208,12 @@
       "status": "first-page-changed-or-no-pagination",
       "resolved_run": 51781121970,
       "resolved_artifact": 17847946635
+    },
+    {
+      "prefecture_id": "40",
+      "page": 3,
+      "status": "first-page-changed-or-no-pagination",
+      "resolution": "rebase and reverify; not proof of completion"
     }
   ],
   "next_plan": {
@@ -11241,48 +11261,125 @@
         "terminal_not_confirmed": true
       }
     ],
-    "held_or_limited": [
-      {
-        "prefecture_id": "40",
-        "page": 3,
-        "reason": "held page requires review"
-      }
-    ],
-    "eligible_next_pages": 39,
+    "held_or_limited": [],
+    "eligible_next_pages": 40,
     "nationwide_complete": false
   },
-  "index_refresh_pending": {
-    "run": 51838499814,
-    "artifact": 17869543467,
-    "sha256": "2ab7eafe7e6522322692ca45908179008b81dcf03eafb7e6ce18f6d464a20b0e",
-    "new_sources": [
-      "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12535",
-      "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12536",
-      "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12537",
-      "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12538",
-      "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12539",
-      "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12540"
-    ]
-  },
-  "next_batch_after_refresh": {
-    "tasks": [
-      {
-        "prefecture_id": "10",
-        "page": 4
+  "archived_pagination": [
+    {
+      "prefecture_id": "40",
+      "baseline_ids": [
+        10276,
+        10286,
+        10291,
+        10293,
+        10294,
+        10358,
+        10359,
+        10360,
+        10361,
+        10362,
+        10363,
+        10364,
+        10365,
+        10366,
+        10367,
+        10368,
+        10369,
+        10370,
+        10371,
+        10372,
+        10373,
+        10374,
+        10375,
+        10376,
+        10382,
+        10423,
+        10429,
+        12323,
+        12331,
+        12352,
+        12353,
+        12354,
+        12401,
+        12409,
+        12410,
+        12411,
+        12460,
+        12470,
+        12480,
+        12541
+      ],
+      "verified_pages": {
+        "2": [
+          10377,
+          10378,
+          10379,
+          10380,
+          10381,
+          10383,
+          10384,
+          10385,
+          10386,
+          10387,
+          10388,
+          10389,
+          10390,
+          10391,
+          10392,
+          10393,
+          10394,
+          10395,
+          10396,
+          10397,
+          10398,
+          10399,
+          10400,
+          10401,
+          10402,
+          10403,
+          10404,
+          10405,
+          10406,
+          10407,
+          10408,
+          10410,
+          10411,
+          10412,
+          10413,
+          10414,
+          10415,
+          10416,
+          10417,
+          10418
+        ]
       },
-      {
-        "prefecture_id": "11",
-        "page": 4
+      "held_pages": [
+        {
+          "prefecture_id": "40",
+          "page": 3,
+          "status": "first-page-changed-or-no-pagination"
+        }
+      ],
+      "provenance": {
+        "run": 51838499814,
+        "artifact": 17869543467,
+        "sha256": "2ab7eafe7e6522322692ca45908179008b81dcf03eafb7e6ce18f6d464a20b0e",
+        "new_sources": [
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12535",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12536",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12537",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12538",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12539",
+          "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12540"
+        ]
       },
-      {
-        "prefecture_id": "12",
-        "page": 4
+      "detail_artifact": {
+        "run": 51844785987,
+        "artifact": 17872000356,
+        "sha256": "fe227d9bc831b7a8d3173d9e5682697ef3fa5c1909ad9856c57cf6c2f9ba0fcb"
       },
-      {
-        "prefecture_id": "13",
-        "page": 4
-      }
-    ],
-    "max_details": 160
-  }
+      "reason": "Official first-page order changed; reverify pages without refetching known details."
+    }
+  ]
 }
