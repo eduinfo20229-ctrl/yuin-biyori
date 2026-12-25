@@ -41,4 +41,31 @@ class PairTests(unittest.TestCase):
                 result,nextp,report=stage_pairs(c,p,records)
                 self.assertEqual(result,c); self.assertEqual(report,[]); self.assertEqual(nextp['pending_review'],p['pending_review'])
 
+    def explicit(self):
+        c,p,o,n=setup()
+        p['pending_review'][0]['reason']='end-of-use or period requires review'
+        n['fields']['備考']='新デザインの風景印を掲載します。 旧デザインの風景印（現在使用している風景印）は2020年1月31日（金）で廃止します。'
+        o['fields']['備考']+=' 新デザインの風景印は2020年2月3日（月）使用開始です。'
+        return c,p,o,n
+    def test_explicit_both_pages(self):
+        c,p,o,n=self.explicit();result,nextp,report=stage_pairs(c,p,[o,n])
+        self.assertEqual(result['marks'][0],c['marks'][0])
+        self.assertEqual(result['marks'][1]['start'],'2020-02-03')
+        self.assertEqual(len(report),1)
+        self.assertEqual(nextp['pending_review'],[])
+    def test_explicit_refuses_unconfirmed(self):
+        for case in ('different_old_date','no_old_start','wrong_old_start','no_new_announcement','new_retired','extra_cancellation','same_image','different_address'):
+            with self.subTest(case=case):
+                c,p,o,n=self.explicit()
+                if case=='different_old_date':n['fields']['備考']=n['fields']['備考'].replace('1月31日','1月30日')
+                if case=='no_old_start':o['fields']['備考']=o['fields']['備考'].split(' 新デザイン')[0]
+                if case=='wrong_old_start':o['fields']['備考']=o['fields']['備考'].replace('2月3日','2月4日')
+                if case=='no_new_announcement':n['fields']['備考']=n['fields']['備考'].split('。',1)[1]
+                if case=='new_retired':n['fields']['備考']+=' この新図案は廃止します。'
+                if case=='extra_cancellation':n['fields']['備考']+=' 現在使用している風景印は2020年2月1日で廃止します。'
+                if case=='same_image':n['image_urls']=o['image_urls']
+                if case=='different_address':n['fields']['開設場所']='東京都千代田区3-4'
+                a,b,r=stage_pairs(c,p,[o,n])
+                self.assertEqual(a,c);self.assertFalse(r);self.assertEqual(b['pending_review'],p['pending_review'])
+
 if __name__=='__main__': unittest.main()

@@ -10,11 +10,35 @@ from datetime import date
 import json
 from pathlib import Path
 import re
-from stage_landscape import DETAIL, ROOT, PREFS, comparable, facts, normalized
-from stage_retired import retired_fact
+from stage_landscape import DETAIL, ROOT, PREFS, comparable, facts, normalized, parse_date
+from stage_retired import retired_fact, DATE
 
 NEW_DESIGN = re.compile(r'図案(?:改正|改定|変更)|風景印(?:の)?デザイン(?:を)?変更|新規で使用する風景印のデザイン|風景印を改正|新意匠の風景入通信日付印')
 IMAGE = re.compile(r'https://www\.post\.japanpost\.jp/kitte_hagaki/stamp/preview/img/fuke/[^/?#]+\.(?:jpg|jpeg|png)', re.I)
+
+# A few new-design announcements also describe the cancellation of the old
+# design. Do not apply this exception unless the old page independently
+# confirms both the cancellation date AND the new design's start date.
+NEW_ANNOUNCEMENT = re.compile(r'(?:新デザインの風景印|新規で使用する風景印のデザイン)を掲載します。')
+DAY = r'(?:\s*\([月火水木金土日]\))?'
+OLD_CANCELLATION = re.compile(r'(?:旧デザインの風景印(?:\(現在使用している風景印\))?|現在使用している風景印)は\s*('+DATE+')'+DAY+r'\s*(?:で|をもって)廃止します。')
+NEW_START_ON_OLD_PAGE = re.compile(r'新デザインの風景印は\s*('+DATE+')'+DAY+r'\s*使用開始です。')
+
+def explicit_transition(rec):
+    note=normalized(rec['fields'].get('備考'))
+    if not NEW_ANNOUNCEMENT.search(note):
+        raise ValueError('new design announcement not explicit')
+    matches=list(OLD_CANCELLATION.finditer(note))
+    if len(matches)!=1:
+        raise ValueError('old-design cancellation not uniquely stated')
+    match=matches[0]
+    # Remove this exact old-design sentence only in a temporary copy so the
+    # ordinary stage validation still rejects any other retirement evidence.
+    clean=deepcopy(rec)
+    clean['fields']['備考']=note[:match.start()]+note[match.end():]
+    row,_=facts(clean)
+    return row,parse_date(match.group(1))
+
 
 def reviewed_ids(progress):
     return {ROOT+'detail.php?id='+str(i):str(pref) for pref, pages in progress['verified_pages'].items() for ids in pages.values() for i in ids}
@@ -33,11 +57,15 @@ def stage_pairs(catalog, progress, records):
     verified=reviewed_ids(progress); accepted=[]
     for pending in progress['pending_review']:
         s=pending['source']
-        if pending['reason']!='possible duplicate or unconfirmed office version' or s not in verified or s in duplicates or s not in by_source:
+        if pending['reason'] not in ('possible duplicate or unconfirmed office version','end-of-use or period requires review') or s not in verified or s in duplicates or s not in by_source:
             continue
         try:
-            rec=by_source[s]; new,_=facts(rec)
-            if rec.get('prefecture_ids')!=[verified[s]] or not new['start'] or new['end'] or not NEW_DESIGN.search(normalized(rec['fields'].get('備考'))):
+            rec=by_source[s]; explicit=pending['reason']=='end-of-use or period requires review'
+            if explicit:
+                new,claimed_abolition=explicit_transition(rec)
+            else:
+                new,_=facts(rec)
+            if rec.get('prefecture_ids')!=[verified[s]] or not new['start'] or new['end'] or (not explicit and not NEW_DESIGN.search(normalized(rec['fields'].get('備考')))):
                 continue
             if any(m.get('id')==new['id'] or m.get('source')==s for m in rows): continue
             office=[m for m in rows if m.get('kind')=='風景印' and normalized(m.get('name'))==new['name'] and m.get('pref')==new['pref']]
@@ -49,11 +77,15 @@ def stage_pairs(catalog, progress, records):
             if comparable(oldfact['address'])!=comparable(new['address']) or comparable(old.get('address'))!=comparable(new['address']): continue
             gap=(date.fromisoformat(new['start'])-date.fromisoformat(oldfact['abolished'])).days
             if not 1<=gap<=7: continue
+            if explicit:
+                corroborated=NEW_START_ON_OLD_PAGE.findall(normalized(oldrec['fields'].get('備考')))
+                if claimed_abolition!=oldfact['abolished'] or len(corroborated)!=1 or parse_date(corroborated[0])!=new['start']:
+                    continue
             if not distinct_images(rec,oldrec): continue
             newdesc=normalized(rec['fields'].get('意匠図案説明')); olddesc=normalized(oldrec['fields'].get('意匠図案説明'))
             if not newdesc or not olddesc or newdesc==olddesc: continue
             rows.append(dict(new,tags='',owned=False))
-            accepted.append({'source':s,'id':new['id'],'predecessor_source':os,'predecessor_id':old['id'],'abolished':oldfact['abolished'],'start':new['start']})
+            accepted.append({'source':s,'id':new['id'],'predecessor_source':os,'predecessor_id':old['id'],'abolished':oldfact['abolished'],'start':new['start'],**({'evidence':'explicit old cancellation and successor start corroborated on both official pages'} if explicit else {})})
         except (KeyError,ValueError,TypeError):
             continue
     resolved={a['source'] for a in accepted}
