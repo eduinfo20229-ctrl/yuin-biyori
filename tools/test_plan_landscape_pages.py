@@ -28,6 +28,12 @@ class PlanTests(unittest.TestCase):
                 if case=='interrupted':p['blocked_batch']={'run':1}
                 if case=='bad_baseline':b['prefecture_ids'].pop('2')
                 with self.assertRaises(ValueError):plan(b,p)
+    def test_terminal_evidence_must_match_current_snapshot(self):
+        b,p=fixture();p['verified_pages']['1']={'2':[1040]}
+        p['confirmed_terminal_pages']={'1':{'last_verified_page':2,'first_ids':b['prefecture_ids']['1'][:],'last_ids':[1040],'next_page':3,'provenance':{'run':1}}}
+        q,r=plan(b,p);self.assertEqual(len(r['confirmed_terminal_pages']),1);self.assertFalse(r['short_page_candidates'])
+        b['prefecture_ids']['1'][0]=999
+        q,r=plan(b,p);self.assertEqual(len(r['confirmed_terminal_pages']),0);self.assertEqual(len(r['short_page_candidates']),1)
     def test_limit(self):
         b,p=fixture()
         for x in (0,5,True):
