@@ -13209,6 +13209,169 @@
         "last": "5ee9548e8886427b59101567d4820339584282812c9493206585627bc5588f81",
         "next": "7a21e7c8d902d70381d4b2fc0cd4a2d2a63ce2651b91e34bdaa95e88a5f6bea4"
       }
+    },
+    "19": {
+      "prefecture_id": "19",
+      "last_verified_page": 3,
+      "first_ids": [
+        12194,
+        12195,
+        12196,
+        12197,
+        12198,
+        12199,
+        12200,
+        12201,
+        12202,
+        12203,
+        12204,
+        12205,
+        12206,
+        12207,
+        12208,
+        12209,
+        12210,
+        12211,
+        12212,
+        12213,
+        12214,
+        12215,
+        12216,
+        12217,
+        12218,
+        12219,
+        12220,
+        12221,
+        12222,
+        12223,
+        12224,
+        12225,
+        12226,
+        12227,
+        12228,
+        12229,
+        12230,
+        12231,
+        12232,
+        12425
+      ],
+      "last_ids": [
+        196,
+        298,
+        301,
+        359
+      ],
+      "next_page": 4,
+      "confirmed_at": "2026-12-26T01:44:28.838516+00:00",
+      "evidence": "matching first and last IDs; HTTP 200 exact empty stampBlock template",
+      "provenance": {
+        "run": 51879288259,
+        "artifact": 17885006316,
+        "sha256": "645eb8889fc5a62c866b568ec61330296d18be8bbfa4de8f3ddce4d4ac343be2"
+      },
+      "html_sha256": {
+        "first": "ac7abdff46e5138cdfd114bfc93c436dcfe075dfa4fab93255033dedb5961687",
+        "last": "26f1ab1d21fabfcdc38a2da86566adf7da69b02c0554795998738bff610beb01",
+        "next": "7a21e7c8d902d70381d4b2fc0cd4a2d2a63ce2651b91e34bdaa95e88a5f6bea4"
+      }
+    },
+    "36": {
+      "prefecture_id": "36",
+      "last_verified_page": 3,
+      "first_ids": [
+        132,
+        592,
+        636,
+        780,
+        821,
+        8219,
+        8223,
+        8224,
+        8232,
+        8235,
+        8237,
+        8239,
+        8241,
+        8244,
+        8245,
+        8251,
+        8256,
+        8260,
+        8265,
+        8267,
+        8268,
+        8275,
+        8281,
+        8289,
+        8292,
+        8293,
+        8302,
+        8303,
+        8306,
+        8309,
+        8310,
+        8313,
+        8316,
+        8317,
+        8320,
+        8322,
+        8323,
+        8324,
+        8328,
+        12419
+      ],
+      "last_ids": [
+        8220,
+        8221,
+        8225,
+        8228,
+        8229,
+        8230,
+        8231,
+        8233,
+        8234,
+        8238,
+        8240,
+        8243,
+        8246,
+        8249,
+        8250,
+        8252,
+        8253,
+        8254,
+        8255,
+        8257,
+        8258,
+        8259,
+        8262,
+        8263,
+        8266,
+        8269,
+        8270,
+        8272,
+        8278,
+        8284,
+        8287,
+        8294,
+        8304,
+        8307,
+        8308,
+        8311,
+        8312
+      ],
+      "next_page": 4,
+      "confirmed_at": "2026-12-26T01:44:28.838516+00:00",
+      "evidence": "matching first and last IDs; HTTP 200 exact empty stampBlock template",
+      "provenance": {
+        "run": 51879288259,
+        "artifact": 17885006316,
+        "sha256": "645eb8889fc5a62c866b568ec61330296d18be8bbfa4de8f3ddce4d4ac343be2"
+      },
+      "html_sha256": {
+        "first": "c7e4a47abfb2a1d90d8808fe54af9ddbe5b13a1fc5708b880aa333bdeb6856d2",
+        "last": "7c60ce8f57e6762c7f9bf3cf85942923528826f3d12fb5e2277ece87e3a2b9a3",
+        "next": "7a21e7c8d902d70381d4b2fc0cd4a2d2a63ce2651b91e34bdaa95e88a5f6bea4"
+      }
     }
   },
   "terminal_review_history": [
@@ -13247,21 +13410,26 @@
         }
       ],
       "checked_at": "2026-12-26T00:42:49.382836+00:00"
+    },
+    {
+      "provenance": {
+        "run": 51879288259,
+        "artifact": 17885006316,
+        "sha256": "645eb8889fc5a62c866b568ec61330296d18be8bbfa4de8f3ddce4d4ac343be2"
+      },
+      "results": [
+        {
+          "prefecture_id": "19",
+          "status": "terminal-confirmed"
+        },
+        {
+          "prefecture_id": "36",
+          "status": "terminal-confirmed"
+        }
+      ],
+      "checked_at": "2026-12-26T01:44:28.838516+00:00"
     }
   ],
-  "next_terminal_review": {
-    "tasks": [
-      {
-        "prefecture_id": "19",
-        "last_verified_page": 3
-      },
-      {
-        "prefecture_id": "36",
-        "last_verified_page": 3
-      }
-    ],
-    "review_only": true
-  },
   "last_cross_batch_review": {
     "detail_records": 2091,
     "resolved": 0,
@@ -13285,5 +13453,15 @@
       51872500813
     ],
     "method": "Offline verified artifact digests; conservative existing pair/variant gates; no network requests."
+  },
+  "blocked_batch": {
+    "run": 51879288257,
+    "artifact": 17885505751,
+    "sha256": "553420a11fe103694ec34147d90d38f35bc65d4c8c38b62493dee946ad08f2dc",
+    "expected": 126,
+    "success": 42,
+    "errors": 1,
+    "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11599",
+    "reason": "HTTP 502; stop. After a cooldown resume only pending sources in small batches; no publication until complete; stop immediately on error."
   }
 }
