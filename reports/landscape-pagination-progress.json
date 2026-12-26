@@ -13462,6 +13462,14 @@
     "success": 42,
     "errors": 1,
     "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11599",
-    "reason": "HTTP 502; stop. After a cooldown resume only pending sources in small batches; no publication until complete; stop immediately on error."
+    "reason": "HTTP 502; stop. After a cooldown resume only pending sources in small batches; no publication until complete; stop immediately on error.",
+    "resume_artifacts": [
+      {
+        "run": 51885763809,
+        "artifact": 17887946829,
+        "sha256": "954189f71639acf53ecd65430a9c768baba5f5612fe3a3f2b5c520fba1a41046",
+        "success": 30
+      }
+    ]
   }
 }
