@@ -1,11 +1,11 @@
 {
   "tasks": [
     {
-      "prefecture_id": "19",
-      "last_verified_page": 3
+      "prefecture_id": "25",
+      "last_verified_page": 4
     },
     {
-      "prefecture_id": "36",
+      "prefecture_id": "37",
       "last_verified_page": 3
     }
   ]
