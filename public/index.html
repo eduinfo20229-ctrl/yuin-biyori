@@ -1,23 +1,39 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>郵印日和</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#8d3039"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{font:16px system-ui;background:#faf6ed;color:#342c29;margin:0}header,main{max-width:760px;margin:auto;padding:18px}header{background:#8d3039;color:white}h1{margin:0}button,input,select,textarea{font:inherit;padding:10px;border:1px solid #cbbfb2;border-radius:9px;background:white;color:inherit;max-width:100%;box-sizing:border-box}button{cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}article,section.panel{background:white;border:1px solid #e6ded2;border-radius:12px;padding:15px;margin:12px 0} .owned{background:#d8eddf;color:#195b36} .muted{color:#746962;font-size:14px}label{display:block;margin:10px 0}input:not([type=file]),textarea,select{width:100%}a{color:#8d3039}img{max-width:100%;max-height:300px;object-fit:contain} [hidden]{display:none!important} .active{background:#8d3039;color:white} #pinMap{height:360px;background:#eee;border-radius:10px;overflow:hidden} .map-pin{width:22px;height:22px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #555}  .pager{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}.pager button:disabled{opacity:.5;cursor:default}button{min-height:44px} </style><header><h1>郵印日和</h1>風景印・小型印 × 切手</header><main><p class="muted" id="catalogSummary">郵印図鑑の読み込み中</p><section class="panel" id="autoNotice" aria-live="polite"><span id="autoStatus">配信データの確認準備中</span> <button id="autoOpen" hidden>更新内容を見る</button></section><nav id="nav"></nav><div id="view"></div></main><script>
 const key='yuin-biyori-v1';const seed={marks:[{id:'m1',name:'富士山郵便局（架空）',kind:'風景印',pref:'山梨県',status:'使用中',tags:'富士山,山',address:'',start:'',end:'',owned:false},{id:'m2',name:'富士山郵便局（架空・旧図柄）',kind:'風景印',pref:'山梨県',status:'使用終了',tags:'富士山,桜',address:'',start:'',end:'',owned:false},{id:'m3',name:'春の切手展（架空）',kind:'小型印',pref:'東京都',status:'使用予定',tags:'桜,切手',address:'',start:'',end:'',owned:false}],stamps:[{id:'s1',name:'富士山の切手（例）',tags:'富士山,山',date:'',value:''},{id:'s2',name:'桜の切手（例）',tags:'桜,花',date:'',value:''}],photos:[]};seed.marks=[];seed.stamps=[];// Compact only the catalog, preserving all fields, records and their order.
-function packStorage(data){
+// Version 2 also shortens two repeated official prefixes; user-entered strings
+// starting with the escape marker are escaped, never interpreted as an ID.
+const compactPrefixes={id:'jp-fuke-',source:'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id='};
+function packCatalogValue(k,v){
+  if(typeof v!=='string'||!Object.prototype.hasOwnProperty.call(compactPrefixes,k))return v;
+  if(v.startsWith('~'))return '~'+v;
+  const prefix=compactPrefixes[k],suffix=v.slice(prefix.length);
+  return v.startsWith(prefix)&&/^[0-9]+$/.test(suffix)?'~'+suffix:v;
+}
+function unpackCatalogValue(k,v){
+  if(typeof v!=='string'||!Object.prototype.hasOwnProperty.call(compactPrefixes,k)||!v.startsWith('~'))return v;
+  if(v.startsWith('~~'))return v.slice(1);
+  if(!/^~[0-9]+$/.test(v))throw Error('保存形式');
+  return compactPrefixes[k]+v.slice(1);
+}
+function packStorage(data,version=2){
   const schemas=[],lookup=new Map(),rows=[];
   for(const m of data.marks){
     const fields=Object.keys(m).filter(k=>m[k]!==undefined),signature=JSON.stringify(fields);
     let n=lookup.get(signature);
     if(n===undefined){n=schemas.length;lookup.set(signature,n);schemas.push(fields)}
-    rows.push([n,...fields.map(k=>m[k])]);
+    rows.push([n,...fields.map(k=>version===2?packCatalogValue(k,m[k]):m[k])]);
   }
-  return JSON.stringify({yuinStorage:1,data:{...data,marks:[]},schemas,rows});
+  return JSON.stringify({yuinStorage:version,data:{...data,marks:[]},schemas,rows});
 }
 function unpackStorage(raw){
   const stored=JSON.parse(raw);
-  if(!stored||stored.yuinStorage!==1)return stored;
+  if(!stored||!Object.prototype.hasOwnProperty.call(stored,'yuinStorage'))return stored;
+  if(stored.yuinStorage!==1&&stored.yuinStorage!==2)throw Error('保存形式');
   if(!Array.isArray(stored.schemas)||!Array.isArray(stored.rows)||!stored.data)throw Error('保存形式');
   const marks=stored.rows.map(row=>{
     const fields=stored.schemas[row[0]];
     if(!Array.isArray(fields)||row.length!==fields.length+1)throw Error('保存形式');
-    return Object.fromEntries(fields.map((k,i)=>[k,row[i+1]]));
+    return Object.fromEntries(fields.map((k,i)=>[k,stored.yuinStorage===2?unpackCatalogValue(k,row[i+1]):row[i+1]]));
   });
   return {...stored.data,marks};
 }

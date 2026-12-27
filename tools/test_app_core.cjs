@@ -65,3 +65,20 @@ c.localStorage.setItem=(k,v)=>{if(v.length*2>5*1024*1024)throw Error('quota');da
 assert.equal(run('save()'),true);
 assert.deepEqual(JSON.parse(run('JSON.stringify(unpackStorage(localStorage.getItem(key)))')),JSON.parse(raw));
 console.log('Storage UTF-16 bytes: raw',raw.length*2,'packed',packed.length*2);
+
+// Version 1 storage remains readable after migration; only exact official
+// prefixes are shortened. Personal IDs, custom URLs, arbitrary fields and
+// strings resembling escape tokens survive the round trip.
+assert.deepEqual(JSON.parse(run('JSON.stringify(unpackStorage(packStorage(db,1)))')),JSON.parse(raw));
+assert.ok(packed.length < run('packStorage(db,1)').length, 'prefix packing should free storage');
+run("db.marks.push({id:'~123',name:'試験',source:'~~456',memo:'keep',owned:true,custom:42});db.marks.push({id:'jp-fuke-001',name:'先頭ゼロ',source:'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=001',extra:null})");
+assert.deepEqual(JSON.parse(run('JSON.stringify(unpackStorage(packStorage(db)))')),JSON.parse(run('JSON.stringify(db)')));
+run("for(let i=0;i<10;i++)db.photos.push({id:'quota-photo-'+i,mark:db.marks[0].id,note:'保存試験',image:'data:image/jpeg;base64,'+'A'.repeat(80000)})");
+const withPhotos=run('JSON.stringify(db)');
+assert.equal(run('save()'),true,'national catalog plus ten 80k-character test photos must fit');
+assert.deepEqual(JSON.parse(run('JSON.stringify(unpackStorage(localStorage.getItem(key)))')),JSON.parse(withPhotos));
+assert.ok(run('packStorage(db,1)').length*2>5*1024*1024,'test must exceed the old format quota');
+const lastSaved=run('localStorage.getItem(key)');
+run("db.photos.push({id:'too-big',image:'A'.repeat(3000000)})");
+assert.equal(run('save()'),false);assert.equal(run('localStorage.getItem(key)'),lastSaved);
+console.log('Version 2 storage + 10 photos and quota rollback passed.');

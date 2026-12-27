@@ -2,15 +2,15 @@
   "tasks": [
     {
       "prefecture_id": "1",
-      "page": 17
+      "page": 18
     },
     {
       "prefecture_id": "13",
-      "page": 17
+      "page": 18
     },
     {
       "prefecture_id": "23",
-      "page": 17
+      "page": 18
     }
   ],
   "max_details": 160
