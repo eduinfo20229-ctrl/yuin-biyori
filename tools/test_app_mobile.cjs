@@ -39,7 +39,9 @@ const server=http.createServer((req,res)=>{
     await page.evaluate(id=>{const m=db.marks.find(x=>x.id===id);m.memo='既存メモ';m.tags='私の図柄タグ';db.photos.push({id:'existing-photo',mark:id,stamp:'',date:'2026-12-01',note:'既存作品',image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII='});save()},id);
     await page.locator('#autoOpen').click();
     assert.ok((await page.locator('#feedResult').textContent()).includes('新規 '+additions+'件'));
+    const unexpectedDialogs=[];const onDialog=async d=>{unexpectedDialogs.push(d.message());await d.dismiss()};page.on('dialog',onDialog);
     await page.locator('#applyFeed').click();
+    page.off('dialog',onDialog);assert.deepEqual(unexpectedDialogs,[]);
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
     assert.ok((await page.locator('#catalogSummary').textContent()).includes('風景印'));
     assert.deepEqual(await page.evaluate(id=>[db.marks.length,db.marks.find(x=>x.id===id).owned,db.marks.find(x=>x.id===id).memo,db.marks.find(x=>x.id===id).tags,db.photos[0].note],id),[expected,true,'既存メモ','私の図柄タグ','既存作品']);
@@ -83,15 +85,16 @@ const server=http.createServer((req,res)=>{
     // Malformed backup must not display a replacement confirmation or mutate saved data.
     await page.getByRole('button',{name:'設定',exact:true}).click();
     const saved=await page.evaluate(()=>localStorage.getItem(key));
+    const backup=await page.evaluate(()=>JSON.stringify(db));
     const badDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
     await page.locator('#import').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({marks:[null],stamps:[],photos:[]}))});
     assert.deepEqual(await badDialog,['alert','バックアップ形式が正しくありません']);
     assert.equal(await page.evaluate(()=>localStorage.getItem(key)),saved);
     const goodDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
-    await page.locator('#import').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(saved)});
+    await page.locator('#import').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(backup)});
     assert.deepEqual(await goodDialog,['confirm','現在の記録を上書きしますか？']);
-    await page.waitForFunction(()=>JSON.stringify(db)===localStorage.getItem(key));
-    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),saved);
+    await page.waitForFunction(()=>JSON.stringify(db)===JSON.stringify(unpackStorage(localStorage.getItem(key))));
+    assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify(db))),JSON.parse(backup));
     await page.getByRole('button',{name:'郵印',exact:true}).click();
     // Large catalog stress: no more than 50 cards per page; date display does not mutate persisted catalog.
     await page.evaluate(()=>{for(let i=0;i<1800;i++)db.marks.push({id:'test-'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',end:'',status:'不明',owned:false});render()});

@@ -54,3 +54,14 @@ assert.equal(run('shouldCheckPublished(1800001,1,true,false,false)'),false);
 assert.equal(run('shouldCheckPublished(1800001,1,true,true,true)'),false);
 assert.equal(run('shouldCheckPublished(10,20,true,true,false)'),true);
 console.log('App regression: actual published feed + 1800 mock rows, search, paging, tags, preservation and periodic check passed.');
+
+// The full national catalog must fit the WebKit 5 MiB UTF-16 localStorage limit.
+const raw=run('JSON.stringify(db)');
+const packed=run('packStorage(db)');
+assert.ok(packed.length*2 < 5*1024*1024, 'packed UTF-16 catalog exceeds quota');
+assert.deepEqual(JSON.parse(run('JSON.stringify(unpackStorage(packStorage(db)))')),JSON.parse(raw));
+assert.deepEqual(JSON.parse(run('JSON.stringify(unpackStorage(JSON.stringify(db)))')),JSON.parse(raw));
+c.localStorage.setItem=(k,v)=>{if(v.length*2>5*1024*1024)throw Error('quota');data.set(k,v)};
+assert.equal(run('save()'),true);
+assert.deepEqual(JSON.parse(run('JSON.stringify(unpackStorage(localStorage.getItem(key)))')),JSON.parse(raw));
+console.log('Storage UTF-16 bytes: raw',raw.length*2,'packed',packed.length*2);
