@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "source_run": 52109524734,
-  "artifact_id": 17977377418,
+  "source_run": 52117420312,
+  "artifact_id": 17979858760,
   "verified_pages": {
     "13": {
       "2": [
@@ -5560,6 +5560,38 @@
         10148,
         10149,
         10150
+      ],
+      "11": [
+        9457,
+        9458,
+        9463,
+        9467,
+        9473,
+        9485,
+        9508,
+        9533,
+        9553,
+        9557,
+        9559,
+        9562,
+        9598,
+        9656,
+        9663,
+        9665,
+        9666,
+        9668,
+        9681,
+        9683,
+        9686,
+        9689,
+        9709,
+        9711,
+        9718,
+        9726,
+        9731,
+        9732,
+        9754,
+        10146
       ]
     },
     "23": {
@@ -5940,6 +5972,48 @@
         9265,
         9268,
         9269
+      ],
+      "11": [
+        9270,
+        9271,
+        9274,
+        9275,
+        9276,
+        9277,
+        9278,
+        9279,
+        9280,
+        9281,
+        9282,
+        9283,
+        9284,
+        9285,
+        9288,
+        9289,
+        9291,
+        9293,
+        9294,
+        9295,
+        9296,
+        9297,
+        9298,
+        9299,
+        9300,
+        9303,
+        9304,
+        9305,
+        9306,
+        9308,
+        9310,
+        9312,
+        9314,
+        9315,
+        9316,
+        9317,
+        9318,
+        9319,
+        9321,
+        9322
       ]
     },
     "24": {
@@ -7177,6 +7251,43 @@
         11490,
         11491,
         11492
+      ],
+      "11": [
+        11154,
+        11157,
+        11161,
+        11167,
+        11170,
+        11177,
+        11179,
+        11185,
+        11191,
+        11202,
+        11204,
+        11209,
+        11210,
+        11217,
+        11229,
+        11255,
+        11259,
+        11260,
+        11262,
+        11282,
+        11290,
+        11291,
+        11311,
+        11319,
+        11325,
+        11330,
+        11332,
+        11338,
+        11379,
+        11388,
+        11397,
+        11479,
+        11501,
+        11505,
+        11514
       ]
     },
     "29": {
@@ -10190,12 +10301,12 @@
     }
   ],
   "counts": {
-    "added": 153,
+    "added": 105,
     "updated": 0,
     "unchanged": 0,
-    "review": 7
+    "review": 0
   },
-  "published_total_if_deploy_succeeds": 10723,
+  "published_total_if_deploy_succeeds": 10828,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -22746,6 +22857,164 @@
         }
       ],
       "sha256": "b38644596cbf9acd95c77def35327c51e68501bcfaea894f96ac9fc2a1cb4e0a"
+    },
+    {
+      "run": 52117420312,
+      "artifact": 17979858760,
+      "counts": {
+        "added": 105,
+        "updated": 0,
+        "unchanged": 0,
+        "review": 0
+      },
+      "tasks": [
+        {
+          "prefecture_id": "20",
+          "page": 11,
+          "status": "empty-or-overlap-review",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=20&page=11",
+          "count": 0,
+          "overlap": 0
+        },
+        {
+          "prefecture_id": "22",
+          "page": 11,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=22&page=11",
+          "count": 30,
+          "overlap": 0,
+          "ids": [
+            9457,
+            9458,
+            9463,
+            9467,
+            9473,
+            9485,
+            9508,
+            9533,
+            9553,
+            9557,
+            9559,
+            9562,
+            9598,
+            9656,
+            9663,
+            9665,
+            9666,
+            9668,
+            9681,
+            9683,
+            9686,
+            9689,
+            9709,
+            9711,
+            9718,
+            9726,
+            9731,
+            9732,
+            9754,
+            10146
+          ],
+          "new_details": 30
+        },
+        {
+          "prefecture_id": "23",
+          "page": 11,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=23&page=11",
+          "count": 40,
+          "overlap": 0,
+          "ids": [
+            9270,
+            9271,
+            9274,
+            9275,
+            9276,
+            9277,
+            9278,
+            9279,
+            9280,
+            9281,
+            9282,
+            9283,
+            9284,
+            9285,
+            9288,
+            9289,
+            9291,
+            9293,
+            9294,
+            9295,
+            9296,
+            9297,
+            9298,
+            9299,
+            9300,
+            9303,
+            9304,
+            9305,
+            9306,
+            9308,
+            9310,
+            9312,
+            9314,
+            9315,
+            9316,
+            9317,
+            9318,
+            9319,
+            9321,
+            9322
+          ],
+          "new_details": 40
+        },
+        {
+          "prefecture_id": "28",
+          "page": 11,
+          "status": "collected",
+          "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=28&page=11",
+          "count": 35,
+          "overlap": 0,
+          "ids": [
+            11154,
+            11157,
+            11161,
+            11167,
+            11170,
+            11177,
+            11179,
+            11185,
+            11191,
+            11202,
+            11204,
+            11209,
+            11210,
+            11217,
+            11229,
+            11255,
+            11259,
+            11260,
+            11262,
+            11282,
+            11290,
+            11291,
+            11311,
+            11319,
+            11325,
+            11330,
+            11332,
+            11338,
+            11379,
+            11388,
+            11397,
+            11479,
+            11501,
+            11505,
+            11514
+          ],
+          "new_details": 35
+        }
+      ]
     }
   ],
   "held_pages": [
@@ -22762,6 +23031,14 @@
       "page": 6,
       "status": "empty-or-overlap-review",
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=40&page=6",
+      "count": 0,
+      "overlap": 0
+    },
+    {
+      "prefecture_id": "20",
+      "page": 11,
+      "status": "empty-or-overlap-review",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?pref_id=20&page=11",
       "count": 0,
       "overlap": 0
     }
@@ -24535,7 +24812,20 @@
     }
   ],
   "next_plan": {
-    "short_page_candidates": [],
+    "short_page_candidates": [
+      {
+        "prefecture_id": "22",
+        "last_verified_page": 11,
+        "count": 30,
+        "terminal_not_confirmed": true
+      },
+      {
+        "prefecture_id": "28",
+        "last_verified_page": 11,
+        "count": 35,
+        "terminal_not_confirmed": true
+      }
+    ],
     "confirmed_terminal_pages": [
       {
         "prefecture_id": "2",
@@ -24773,12 +25063,17 @@
         "reason": "held page requires review"
       },
       {
+        "prefecture_id": "20",
+        "page": 11,
+        "reason": "held page requires review"
+      },
+      {
         "prefecture_id": "40",
         "page": 6,
         "reason": "held page requires review"
       }
     ],
-    "eligible_next_pages": 7,
+    "eligible_next_pages": 4,
     "nationwide_complete": false
   },
   "archived_pagination": [
@@ -28374,7 +28669,7 @@
     }
   ],
   "last_cross_batch_review": {
-    "detail_records": 6724,
+    "detail_records": 6829,
     "resolved": 0,
     "pending": 142,
     "source_runs": [
@@ -28426,8 +28721,21 @@
       52090101015,
       52096503833,
       52103577886,
-      52109524734
+      52109524734,
+      52117420312
     ],
     "method": "Offline verified artifact digests; conservative existing pair/variant gates; no network requests."
+  },
+  "next_terminal_review": {
+    "tasks": [
+      {
+        "prefecture_id": "22",
+        "last_verified_page": 11
+      },
+      {
+        "prefecture_id": "28",
+        "last_verified_page": 11
+      }
+    ]
   }
 }
