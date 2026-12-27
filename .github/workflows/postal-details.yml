@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect detail facts
         env:
-          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || (contains(github.event.head_commit.message, '[retry-missing]') && 'retry') || (contains(github.event.head_commit.message, '[paged-test]') && 'paged') || (contains(github.event.head_commit.message, '[paged-batch]') && 'batch') || (contains(github.event.head_commit.message, '[resume-batch]') && 'resume') || (contains(github.event.head_commit.message, '[refresh-first-page]') && 'refresh') || 'sample' }}
+          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[collect-catalog]') && 'catalog') || (contains(github.event.head_commit.message, '[retry-missing]') && 'retry') || (contains(github.event.head_commit.message, '[paged-test]') && 'paged') || (contains(github.event.head_commit.message, '[paged-batch]') && 'batch') || (contains(github.event.head_commit.message, '[resume-batch]') && 'resume') || (contains(github.event.head_commit.message, '[refresh-first-page]') && 'refresh') || 'invalid' }}
         run: |
           python - <<'PY'
           import json, re, time, os, urllib.request, urllib.parse, urllib.robotparser, urllib.error
@@ -33,7 +33,9 @@ jobs:
           host='https://www.post.japanpost.jp'
           agent='YuinBiyori'
           root=host+'/enjoy/culture/stamp/fuke/'
-          mode=os.environ.get('MODE','sample')
+          mode=os.environ.get('MODE','invalid')
+          if mode not in {'sample','catalog','retry','paged','batch','resume','refresh'}:
+              raise SystemExit('No explicit collection mode; no network requests made')
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs):
                   raise PermissionError('Unexpected redirect; stop for review')
@@ -58,7 +60,10 @@ jobs:
                       except (UnicodeError,LookupError): pass
                   raise ValueError('Unrecognized document encoding')
           robots=urllib.robotparser.RobotFileParser()
-          robots.parse(get(host+'/robots.txt').splitlines())
+          raw_robots=get(host+'/robots.txt')
+          if not re.search(r'^\s*User-agent\s*:',raw_robots,re.M|re.I):
+              raise PermissionError('Unrecognized robots.txt; no detail requests made')
+          robots.parse(raw_robots.splitlines())
           rate=robots.request_rate(agent)
           delay=max(8,robots.crawl_delay(agent) or 0,rate.seconds/rate.requests if rate and rate.requests else 0)
           def fetch(url):
