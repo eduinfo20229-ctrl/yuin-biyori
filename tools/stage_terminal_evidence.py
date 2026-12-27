@@ -9,7 +9,7 @@ from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 from review_index_changes import analyze_index,index_url
-from review_terminal_pages import detail_ids,page_url
+from review_terminal_pages import detail_ids,page_url,terminal_eligible
 
 EMPTY_BLOCK=re.compile(r'\s*<div class="stampBlock">\s*</div><!-- \.stampBlock -->\s*\Z')
 
@@ -27,9 +27,8 @@ def stage(baseline,progress,queue,report,raw,provenance):
         return data.decode('utf-8')
     for t in report['tasks']:
         pref=t['prefecture_id'];n=t['last_verified_page']
-        require(not any(p['prefecture_id']==pref for p in progress.get('held_pages',[])),'Held prefecture')
+        require(terminal_eligible(progress,pref,n),'Invalid last-page evidence')
         pages=progress['verified_pages'][pref];first=baseline['prefecture_ids'][pref]
-        require(sorted(map(int,pages))==list(range(2,n+1)) and 1<=len(pages[str(n)])<40,'Invalid last-page evidence')
         fi=t['first'];html=read(pref,'first',fi,index_url(pref));a=analyze_index(pref,html,first)
         if not a['same_as_baseline'] or not a['pagination_link_present']:
             require(t['status']=='first-page-changed','Inconsistent first-page review')
@@ -45,7 +44,12 @@ def stage(baseline,progress,queue,report,raw,provenance):
             out.append(dict(prefecture_id=pref,status='further-review-required',next_ids=ids2));continue
         require(t['status']=='no-detail-links-review','Unexpected status')
         record={'prefecture_id':pref,'last_verified_page':n,'first_ids':sorted(first),'last_ids':ids,'next_page':n+1,'confirmed_at':report['checked_at'],'evidence':'matching first and last IDs; HTTP 200 exact empty stampBlock template','provenance':provenance,'html_sha256':{k:t[k]['sha256'] for k in ('first','last','next')}}
-        confirmed[pref]=record;out.append(dict(prefecture_id=pref,status='terminal-confirmed'))
+        confirmed[pref]=record
+        matching=[p for p in result.get('held_pages',[]) if p['prefecture_id']==pref]
+        if matching:
+            result['held_pages']=[p for p in result['held_pages'] if p['prefecture_id']!=pref]
+            result.setdefault('resolved_held_pages',[]).append(dict(matching[0],resolution='terminal-confirmed',provenance=provenance))
+        out.append(dict(prefecture_id=pref,status='terminal-confirmed'))
     result.setdefault('terminal_review_history',[]).append({'provenance':provenance,'results':out,'checked_at':report['checked_at']})
     result.pop('next_terminal_review',None)
     return result,out

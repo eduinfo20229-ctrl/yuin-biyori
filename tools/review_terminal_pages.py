@@ -1,4 +1,4 @@
-"""Review evidence for short landscape index pages, not a completion assertion.
+"""Review evidence for short or explicitly empty-followed landscape index pages, not a completion assertion.
 
 A short page can be an intermediate result. Recheck the first and last known
 pages and capture the next page, without requesting any stamp detail pages.
@@ -36,6 +36,18 @@ def detail_ids(url,body):
     parser=Links();parser.feed(body)
     return sorted({int(m.group(1)) for link in parser.links if (m:=DETAIL.fullmatch(urljoin(url,link)))})
 
+def terminal_eligible(progress,pref,n):
+    """Only a short page or a full page followed by an exact zero-link hold."""
+    pages=progress['verified_pages'].get(pref,{})
+    if pref not in PREFS or type(n)!=int or not 2<=n<50 or sorted(map(int,pages))!=list(range(2,n+1)):
+        return False
+    last=pages[str(n)]
+    if not 1<=len(last)<=40 or len(set(last))!=len(last) or any(type(i)!=int or i<=0 for i in last):
+        return False
+    holds=[p for p in progress.get('held_pages',[]) if p['prefecture_id']==pref]
+    if not holds:return len(last)<40
+    return len(holds)==1 and len(last)==40 and holds[0].get('page')==n+1 and holds[0].get('status')=='empty-or-overlap-review' and holds[0].get('source')==page_url(pref,n+1) and holds[0].get('count')==0 and holds[0].get('overlap')==0
+
 def review(queue,baseline,progress,out,get=fetch_html,sleep=time.sleep):
     tasks=queue['tasks'];require(1<=len(tasks)<=2 and len({t['prefecture_id'] for t in tasks})==len(tasks),'Probe at most two distinct prefectures')
     require('public' not in out.resolve().parts,'Review outside public only')
@@ -54,9 +66,8 @@ def review(queue,baseline,progress,out,get=fetch_html,sleep=time.sleep):
         report['minimum_delay_seconds']=delay
         for t in tasks:
             pref=t['prefecture_id'];n=t['last_verified_page'];pages=progress['verified_pages'].get(pref,{})
-            require(pref in PREFS and type(n)==int and 2<=n<50 and sorted(map(int,pages))==list(range(2,n+1)),'Not the last verified page')
-            require(not any(p['prefecture_id']==pref for p in progress.get('held_pages',[])),'Held page requires other review')
-            last=pages[str(n)];require(1<=len(last)<40,'Expected a short verified page')
+            require(terminal_eligible(progress,pref,n),'Not an eligible terminal candidate')
+            last=pages[str(n)]
             f,fi=capture(pref+'-first',index_url(pref));current=analyze_index(pref,f,baseline['prefecture_ids'][pref])
             item={'prefecture_id':pref,'last_verified_page':n,'first':fi,'terminal_confirmed':False}
             report['tasks'].append(item)

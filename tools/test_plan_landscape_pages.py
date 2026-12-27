@@ -1,6 +1,7 @@
 import unittest
 from copy import deepcopy
 from plan_landscape_pages import plan
+from review_terminal_pages import page_url
 
 def fixture():
     base={'prefecture_ids':{str(i):list(range(i*1000,i*1000+40)) for i in range(1,48)}}
@@ -34,6 +35,14 @@ class PlanTests(unittest.TestCase):
         q,r=plan(b,p);self.assertEqual(len(r['confirmed_terminal_pages']),1);self.assertFalse(r['short_page_candidates'])
         b['prefecture_ids']['1'][0]=999
         q,r=plan(b,p);self.assertEqual(len(r['confirmed_terminal_pages']),0);self.assertEqual(len(r['short_page_candidates']),1)
+    def test_full_page_hold_can_be_probed_and_confirmed(self):
+        b,p=fixture();last=list(range(1040,1080));p['verified_pages']['1']={'2':last}
+        p['held_pages']=[{'prefecture_id':'1','page':3,'status':'empty-or-overlap-review','source':page_url('1',3),'count':0,'overlap':0}]
+        q,r=plan(b,p);self.assertEqual(r['held_terminal_candidates'][0]['prefecture_id'],'1')
+        p['held_pages'][0]['overlap']=1
+        q,r=plan(b,p);self.assertEqual(r['held_terminal_candidates'],[])
+        p['held_pages']=[];p['confirmed_terminal_pages']={'1':{'last_verified_page':2,'first_ids':b['prefecture_ids']['1'],'last_ids':last,'next_page':3,'provenance':{'run':1}}}
+        q,r=plan(b,p);self.assertEqual(len(r['confirmed_terminal_pages']),1);self.assertFalse(any(t['prefecture_id']=='1' for t in q['tasks']))
     def test_limit(self):
         b,p=fixture()
         for x in (0,5,True):
