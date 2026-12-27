@@ -66,6 +66,36 @@ class PairTests(unittest.TestCase):
         self.assertEqual(result['marks'][1]['start'],'2020-02-03')
         self.assertEqual(len(report),1)
         self.assertEqual(nextp['pending_review'],[])
+    def date_only(self):
+        c,p,o,n=setup()
+        o['fields'].pop('備考');o['fields'].pop('意匠図案説明')
+        n['fields']['使用開始日']='2020年2月1日'; n['fields'].pop('備考')
+        from stage_landscape import facts
+        c={'marks':[dict(facts(n)[0],owned=True,memo='keep',photo='keep',tags='keep')]}
+        p['pending_review']=[{'source':o['source'],'reason':'end-of-use or period requires review'}]
+        return c,p,o,n
+    def test_date_only_retired_predecessor(self):
+        c,p,o,n=self.date_only();a,b,r=stage_pairs(c,p,[o,n])
+        self.assertEqual(a['marks'][0],c['marks'][0]);self.assertEqual(len(r),1)
+        self.assertEqual(a['marks'][1]['abolished'],'2020-01-31')
+        self.assertEqual(a['marks'][1]['start'],'');self.assertEqual(a['marks'][1]['end'],'')
+        self.assertEqual(a['marks'][1]['status'],'使用終了');self.assertEqual(b['pending_review'],[])
+    def test_date_only_refuses_ambiguity(self):
+        for case in ('same_image','missing_image','conflict','different_address','different_start','unknown_image','unverified','extra_version','wrong_catalog_date','future'):
+            with self.subTest(case=case):
+                c,p,o,n=self.date_only()
+                if case=='same_image':o['image_urls']=n['image_urls']
+                if case=='missing_image':o['image_urls']=[]
+                if case=='conflict':o['fields']['使用開始日']='2020年1月31日'
+                if case=='different_address':o['fields']['開設場所']='東京都千代田区2-3'
+                if case=='different_start':o['fields']['廃止年月日']='2020年1月30日'
+                if case=='unknown_image':n['fields'].pop('意匠図案説明')
+                if case=='unverified':p['verified_pages']['13']['2']=[1]
+                if case=='extra_version':c['marks'].append(dict(c['marks'][0],id='other',source=ROOT+'detail.php?id=8'))
+                if case=='wrong_catalog_date':c['marks'][0]['start']='2020-02-02'
+                if case=='future':o['fields']['廃止年月日']='2099年1月1日'
+                a,b,r=stage_pairs(c,p,[o,n])
+                self.assertEqual(a,c);self.assertEqual(b['pending_review'],p['pending_review']);self.assertEqual(r,[])
     def test_explicit_refuses_unconfirmed(self):
         for case in ('different_old_date','no_old_start','wrong_old_start','no_new_announcement','new_retired','extra_cancellation','same_image','different_address'):
             with self.subTest(case=case):

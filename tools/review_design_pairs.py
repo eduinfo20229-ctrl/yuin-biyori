@@ -48,6 +48,37 @@ def distinct_images(a,b):
     ia=set(a.get('image_urls',[])); ib=set(b.get('image_urls',[]))
     return len(ia)==len(ib)==1 and ia.isdisjoint(ib) and all(IMAGE.fullmatch(i) for i in ia|ib)
 
+def explicit_retired_predecessor(rec, rows, by_source, verified, duplicates):
+    """Accept a date-only retirement page only with a distinct, verified next-day successor.
+
+    No start or last-use date is inferred from the abolition date.
+    """
+    source=rec['source']; fields=rec['fields']
+    # No other date fields, notes or descriptions: do not reinterpret conflicting
+    # evidence or infer a historical design from a similarly named record.
+    allowed={'郵便局名','開設場所','郵便局住所','住所','所在地','廃止年月日','廃止日'}
+    if not set(fields)<=allowed or rec.get('prefecture_ids')!=[verified[source]]:
+        raise ValueError('retirement page requires separate review')
+    dates={parse_date(fields[k]) for k in ('廃止年月日','廃止日') if fields.get(k)}
+    if len(dates)!=1:raise ValueError('unconfirmed abolition date')
+    abolition=dates.pop()
+    if not abolition or abolition>=date.today().isoformat():raise ValueError('abolition not historical')
+    clean=deepcopy(rec)
+    for k in ('廃止年月日','廃止日'):clean['fields'].pop(k,None)
+    old,_=facts(clean)
+    if any(m.get('id')==old['id'] or m.get('source')==source for m in rows):raise ValueError('existing identity')
+    office=[m for m in rows if m.get('kind')=='風景印' and normalized(m.get('name'))==old['name'] and m.get('pref')==old['pref']]
+    if len(office)!=1:raise ValueError('ambiguous office versions')
+    current=office[0]; successor=current.get('source')
+    if successor not in verified or verified[successor]!=verified[source] or successor in duplicates or successor not in by_source:raise ValueError('unverified successor')
+    newrec=by_source[successor];new,_=facts(newrec)
+    if newrec.get('prefecture_ids')!=[verified[successor]] or (current.get('id'),current.get('start'),normalized(current.get('name')))!=(new['id'],new['start'],new['name']) or new['end'] or current.get('end') or current.get('abolished') or current.get('status')=='使用終了':raise ValueError('successor differs')
+    if new['name']!=old['name'] or new['pref']!=old['pref'] or not new['start'] or (date.fromisoformat(new['start'])-date.fromisoformat(abolition)).days!=1:raise ValueError('successor not next-day same office')
+    if comparable(new['address'])!=comparable(old['address']) or comparable(current.get('address'))!=comparable(new['address']):raise ValueError('address differs')
+    if not distinct_images(rec,newrec) or not normalized(newrec['fields'].get('意匠図案説明')):raise ValueError('distinct official designs not evidenced')
+    old.update(abolished=abolition,status='使用終了',tags='',owned=False)
+    return old,{'source':source,'id':old['id'],'successor_source':successor,'successor_id':new['id'],'abolished':abolition,'successor_start':new['start'],'evidence':'explicit official abolition field, exact office/address, distinct image URLs and verified successor starting next day'}
+
 def stage_pairs(catalog, progress, records):
     result=deepcopy(catalog); updated_progress=deepcopy(progress)
     rows=result['marks']; by_source={}; duplicates=set()
@@ -62,6 +93,9 @@ def stage_pairs(catalog, progress, records):
             continue
         try:
             rec=by_source[s]; explicit=pending['reason']=='end-of-use or period requires review'
+            if explicit and any(rec.get('fields',{}).get(k) for k in ('廃止年月日','廃止日')):
+                predecessor,evidence=explicit_retired_predecessor(rec,rows,by_source,verified,duplicates)
+                rows.append(predecessor);accepted.append(evidence);continue
             if explicit:
                 new,claimed_abolition=explicit_transition(rec)
             else:
