@@ -50,12 +50,39 @@ class LandscapeTests(unittest.TestCase):
         fixture=test_reconcile_postal_index.ReconcileTests();fixture.setUp()
         try:
             r=plan(fixture.catalog,fixture.base,fixture.progress,fixture.report,fixture.raw)
-            self.assertEqual([x['source'] for x in r['tasks']],[URL])
-            # The previously published first-page addition has a near-term date.
+            # The already published detail moving to the first page warrants
+            # review even when the recorded dates are not recent. The previously
+            # indexed, unpublished ID 4 remains held.
+            self.assertEqual([x['source'] for x in r['tasks']],[URL,ROOT+'detail.php?id=3'])
+            self.assertEqual([x['reason'] for x in r['tasks']],
+                ['unseen-first-page-detail','published-detail-new-to-first-page'])
             fixture.catalog['marks'][0]['end']='2027-01-01'
             r=plan(fixture.catalog,fixture.base,fixture.progress,fixture.report,fixture.raw)
             self.assertEqual([x['source'] for x in r['tasks']],[URL,ROOT+'detail.php?id=3'])
             self.assertLessEqual(len(r['tasks']),MAX_DETAILS)
+            # An ambiguous catalog source is not a safe recheck target.
+            fixture.catalog['marks'].append(dict(fixture.catalog['marks'][0],id='duplicate-source'))
+            r=plan(fixture.catalog,fixture.base,fixture.progress,fixture.report,fixture.raw)
+            self.assertEqual([x['source'] for x in r['tasks']],[URL])
+        finally:fixture.tearDown()
+
+    def test_plan_prioritizes_new_details_and_preserves_limit(self):
+        fixture=test_reconcile_postal_index.ReconcileTests();fixture.setUp()
+        try:
+            # Eight unknown details plus a long-known published detail.
+            html=''.join(f'<a href="detail.php?id={i}">x</a>' for i in [3,*range(10,18)])
+            fixture.report['prefectures']=[dict(analyze_index('1',html,[1,2]),
+                html_sha256=fixture.save('pref-1.html',html))]
+            r=plan(fixture.catalog,fixture.base,fixture.progress,fixture.report,fixture.raw)
+            self.assertEqual(len(r['tasks']),MAX_DETAILS)
+            self.assertTrue(all(x['reason']=='unseen-first-page-detail' for x in r['tasks']))
+            self.assertEqual(len(r['deferred']),3)
+            self.assertEqual(r['deferred'][-1]['reason'],'published-detail-new-to-first-page')
+            self.assertEqual(r['deferred'][-1]['source'],ROOT+'detail.php?id=3')
+            fixture.catalog['marks'][0]['status']='使用終了'
+            r=plan(fixture.catalog,fixture.base,fixture.progress,fixture.report,fixture.raw)
+            self.assertEqual(len(r['tasks']),MAX_DETAILS)
+            self.assertEqual(len(r['deferred']),2)
         finally:fixture.tearDown()
 
 if __name__=='__main__':unittest.main()

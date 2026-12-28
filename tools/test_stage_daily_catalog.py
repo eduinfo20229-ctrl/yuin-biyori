@@ -50,6 +50,22 @@ class DailyProposalTests(unittest.TestCase):
         self.assertEqual(d['marks'][0]['abolished'],'2026-12-20')
         self.assertEqual(d['marks'][0]['memo'],'keep');self.assertTrue(d['marks'][0]['owned'])
         self.assertEqual(self.catalog,before)
+    def test_long_established_mark_resurfacing_with_explicit_retirement(self):
+        self.catalog=deepcopy(CAT)
+        self.catalog['marks'][0]['start']='1975-01-01'
+        self.catalog['marks'][0]['end']=''
+        before=deepcopy(self.catalog)
+        artifact=self.fixture(RETIRED)
+        self.assertEqual(artifact['plan']['tasks'][0]['reason'],'published-detail-new-to-first-page')
+        d,r=self.run_stage(artifact)
+        self.assertEqual(r['eligible_changes'],1)
+        self.assertEqual(d['marks'][0]['id'],before['marks'][0]['id'])
+        self.assertEqual(d['marks'][0]['start'],'1975-01-01')
+        self.assertEqual(d['marks'][0]['end'],'2026-12-19')
+        self.assertEqual(d['marks'][0]['abolished'],'2026-12-20')
+        self.assertTrue(d['marks'][0]['owned'])
+        self.assertEqual(d['marks'][0]['memo'],'keep')
+        self.assertEqual(self.catalog,before)
     def test_conflicting_date_hold(self):
         self.catalog=deepcopy(CAT);self.catalog['marks'][0]['end']='2027-01-02'
         d,r=self.run_stage(self.fixture(RETIRED))

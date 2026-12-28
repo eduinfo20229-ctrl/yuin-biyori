@@ -78,6 +78,16 @@ def plan(catalog,baseline,progress,report,raw):
     for m in catalog['marks']:
         if m['kind']=='風景印' and DETAIL.fullmatch(m.get('source','')):
             known.setdefault(m['source'],[]).append(m)
+    # A known detail moving onto the first page can indicate a revised
+    # announcement (including a retirement of a long-established mark).
+    # Its stored start date may be decades old. Never infer the change just
+    # from list movement, and don't automatically revisit unresolved old IDs.
+    for p in audit['landscape']:
+        for i in p['already_published']:
+            source=ROOT+'detail.php?id='+str(i)
+            rows=known.get(source,[])
+            if len(rows)==1 and rows[0].get('status')!='使用終了':
+                add(i,p['prefecture_id'],'published-detail-new-to-first-page')
     recent=[]
     for p in report['prefectures']:
         pref=p['prefecture_id']
@@ -91,7 +101,7 @@ def plan(catalog,baseline,progress,report,raw):
                 except (ValueError,TypeError):continue
                 if day-timedelta(days=30)<=d<=day+timedelta(days=60):days.append(abs((d-day).days))
             if days:recent.append((min(days),int(pref),i))
-    # Newly indexed URLs first; then near-term known use dates. Stable ordering.
+    # Newly indexed URLs first, then resurfaced known details, then near-term dates.
     for _,pref,i in sorted(recent):add(i,str(pref),'near-term-published-use-date')
     return dict(checked_date_jst=day.isoformat(),tasks=tasks[:MAX_DETAILS],
                 deferred=tasks[MAX_DETAILS:],max_details=MAX_DETAILS,review_only=True)
