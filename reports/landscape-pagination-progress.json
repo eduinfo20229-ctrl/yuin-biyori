@@ -11445,7 +11445,7 @@
     "unchanged": 0,
     "review": 0
   },
-  "published_total_if_deploy_succeeds": 11977,
+  "published_total_if_deploy_succeeds": 11980,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -33469,6 +33469,48 @@
         "address": "大阪府大阪市港区弁天1丁目2-4-100"
       },
       "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20190117170504_thum.png"
+    }
+  ],
+  "resolved_explicit_successor_notices": [
+    {
+      "id": "jp-fuke-1303",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1303",
+      "start": "2020-10-19",
+      "name": "京都上賀茂郵便局",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20201012105414_thum.jpg",
+      "notice_type": "design",
+      "old_notice_sentence": "現在使用している風景印は10月16日(金)で使用を終了します。",
+      "legacy_updated": false
+    },
+    {
+      "id": "jp-fuke-1310",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1310",
+      "start": "2020-11-16",
+      "name": "酒田東泉町郵便局",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/2_20201014154057_thum.jpg",
+      "notice_type": "label",
+      "old_notice_sentence": "局名の変更に伴い、酒田千日町郵便局として使用している風景印は2020年11月13日(金)をもって廃止します。",
+      "legacy_updated": false
+    },
+    {
+      "id": "jp-fuke-1487",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1487",
+      "start": "2021-10-11",
+      "name": "大館南町郵便局",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/2_20210916141638_thum.jpg",
+      "notice_type": "label_explicit",
+      "old_notice_sentence": "旧局名(大館常盤木町郵便局)の風景印は2021年10月8日(金)をもって廃止します。",
+      "legacy_updated": false
+    },
+    {
+      "id": "osaka-list-0b151d0c4411e6f31c",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1916",
+      "start": "2024-05-27",
+      "name": "阿倍野文の里駅前郵便局",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20240515151305_thum.jpg",
+      "notice_type": "renamed",
+      "old_notice_sentence": "意匠の変更に伴い、「阿倍野文ノ里郵便局」として使用している風景印は2024年5月24日(金)をもって廃止します。",
+      "legacy_updated": true
     }
   ]
 }

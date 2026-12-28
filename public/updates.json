@@ -2537,8 +2537,8 @@
       "end": "",
       "status": "不明",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "address": "大阪府大阪市阿倍野区文の里1-7-41",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1916",
       "owned": false
     },
     {
@@ -156073,6 +156073,45 @@
       "end": "",
       "status": "不明",
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1247",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1303",
+      "name": "京都上賀茂郵便局",
+      "kind": "風景印",
+      "pref": "京都府",
+      "address": "京都府京都市北区上賀茂薮田町25-4",
+      "start": "2020-10-19",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1303",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1310",
+      "name": "酒田東泉町郵便局",
+      "kind": "風景印",
+      "pref": "山形県",
+      "address": "山形県酒田市東泉町3丁目18-11",
+      "start": "2020-11-16",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1310",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1487",
+      "name": "大館南町郵便局",
+      "kind": "風景印",
+      "pref": "秋田県",
+      "address": "秋田県大館市常盤木町4-8",
+      "start": "2021-10-11",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1487",
       "tags": "",
       "owned": false
     }
