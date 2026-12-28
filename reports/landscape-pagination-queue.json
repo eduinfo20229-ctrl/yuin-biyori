@@ -2,8 +2,8 @@
   "tasks": [
     {
       "prefecture_id": "1",
-      "page": 20
+      "page": 21
     }
   ],
-  "max_details": 120
+  "max_details": 40
 }
