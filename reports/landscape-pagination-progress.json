@@ -11477,7 +11477,7 @@
     "unchanged": 0,
     "review": 0
   },
-  "published_total_if_deploy_succeeds": 11958,
+  "published_total_if_deploy_succeeds": 11969,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -32989,6 +32989,118 @@
       "predecessor_abolished": "2024-10-18",
       "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20240925150018_thum.png",
       "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20240925145706_thum.png"
+    }
+  ],
+  "resolved_same_office_successors": [
+    {
+      "id": "jp-fuke-1177",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1177",
+      "predecessor_id": "jp-fuke-1178",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1178",
+      "start": "2020-03-07",
+      "predecessor_abolished": "2020-03-06",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200225102239_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200225104926_thum.png"
+    },
+    {
+      "id": "jp-fuke-1184",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1184",
+      "predecessor_id": "jp-fuke-1185",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1185",
+      "start": "2020-03-10",
+      "predecessor_abolished": "2020-03-09",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/7_20200227100021_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/7_20200227101527_thum.png"
+    },
+    {
+      "id": "jp-fuke-12302",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12302",
+      "predecessor_id": "jp-fuke-12299",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12299",
+      "start": "2025-02-14",
+      "predecessor_abolished": "2025-02-13",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20250129165002_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20250124164028_thum.png"
+    },
+    {
+      "id": "jp-fuke-12421",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12421",
+      "predecessor_id": "jp-fuke-12422",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12422",
+      "start": "2025-12-12",
+      "predecessor_abolished": "2025-12-11",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20251128171706_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20251128174745_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-12509",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12509",
+      "predecessor_id": "jp-fuke-12508",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12508",
+      "start": "2026-09-10",
+      "predecessor_abolished": "2026-09-09",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20260819154818_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20260819154744_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-1261",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1261",
+      "predecessor_id": "jp-fuke-1262",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1262",
+      "start": "2020-08-03",
+      "predecessor_abolished": "2020-07-31",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200722190606_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200722191303_thum.png"
+    },
+    {
+      "id": "jp-fuke-1286",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1286",
+      "predecessor_id": "jp-fuke-1285",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1285",
+      "start": "2020-09-09",
+      "predecessor_abolished": "2020-09-08",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200828161706_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200828161114_thum.png"
+    },
+    {
+      "id": "jp-fuke-1296",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1296",
+      "predecessor_id": "jp-fuke-1297",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1297",
+      "start": "2020-10-01",
+      "predecessor_abolished": "2020-09-30",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200918115617_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200918120029_thum.png"
+    },
+    {
+      "id": "jp-fuke-1350",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1350",
+      "predecessor_id": "jp-fuke-1351",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1351",
+      "start": "2021-03-03",
+      "predecessor_abolished": "2021-03-02",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210205101154_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210205101454_thum.png"
+    },
+    {
+      "id": "jp-fuke-1352",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1352",
+      "predecessor_id": "jp-fuke-1353",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1353",
+      "start": "2021-03-03",
+      "predecessor_abolished": "2021-03-02",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210205103514_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210205103823_thum.png"
+    },
+    {
+      "id": "jp-fuke-1408",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1408",
+      "predecessor_id": "jp-fuke-1407",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1407",
+      "start": "2021-05-24",
+      "predecessor_abolished": "2021-05-21",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210510185756_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210510185352_thum.png"
     }
   ]
 }
