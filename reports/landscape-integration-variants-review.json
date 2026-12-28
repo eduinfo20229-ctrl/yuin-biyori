@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-29",
+  "base_catalog_commit": "2f793fbb726346957bc26105e9e4330c2cec7873",
+  "pairs": [
+    [
+      394,
+      395
+    ],
+    [
+      370,
+      371
+    ]
+  ],
+  "accepted": [
+    {
+      "id": "jp-fuke-394",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=394",
+      "name": "白子郵便局(旧白子支店)",
+      "year_underline": "なし",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120924113712_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-395",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=395",
+      "name": "白子郵便局(旧白子郵便局)",
+      "year_underline": "あり",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120924114012_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-370",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=370",
+      "name": "豊田郵便局(旧豊田支店)",
+      "year_underline": "なし",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120921183350_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-371",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=371",
+      "name": "豊田郵便局(旧豊田郵便局)",
+      "year_underline": "あり",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120921183548_thum.jpg"
+    }
+  ],
+  "exact_label_approvals": [
+    {
+      "row": {
+        "id": "jp-fuke-966",
+        "name": "恵庭漁町",
+        "kind": "風景印",
+        "pref": "北海道",
+        "address": "北海道恵庭市漁町22",
+        "start": "2018-12-17",
+        "end": "",
+        "status": "不明",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=966"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20181126200104_thum.jpg"
+    },
+    {
+      "row": {
+        "id": "jp-fuke-1247",
+        "name": "常滑郵便局セントレア分室",
+        "kind": "風景印",
+        "pref": "愛知県",
+        "address": "愛知県常滑市セントレア1-1",
+        "start": "2020-07-01",
+        "end": "",
+        "status": "不明",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1247"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20200608102921_thum.jpg"
+    }
+  ],
+  "accepted_exact_labels": [
+    {
+      "id": "jp-fuke-966",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=966",
+      "name": "恵庭漁町",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20181126200104_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-1247",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1247",
+      "name": "常滑郵便局セントレア分室",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20200608102921_thum.jpg"
+    }
+  ],
+  "evidence_provenance_reference": "Same authenticated evidence corpus as reports/landscape-exact-label-review.json at 9587e49c511b9d8ff45ff172fa787cb8cdee7ff8",
+  "evidence_provenance_sha256": "1b57ac1161d283df728c141dfab385a833efc4285002910779d01a254615b5a2",
+  "policy": "Two paired historical variants explicitly differentiated by year underline and unique official images; two additional exact labels independently verified. Current availability remains unknown and all existing records preserved."
+}

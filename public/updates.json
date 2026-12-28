@@ -155971,6 +155971,84 @@
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=911",
       "tags": "",
       "owned": false
+    },
+    {
+      "id": "jp-fuke-394",
+      "name": "白子郵便局(旧白子支店)",
+      "kind": "風景印",
+      "pref": "三重県",
+      "address": "三重県鈴鹿市白子町2796-1",
+      "start": "2012-10-01",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=394",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-395",
+      "name": "白子郵便局(旧白子郵便局)",
+      "kind": "風景印",
+      "pref": "三重県",
+      "address": "三重県鈴鹿市白子町2796-1",
+      "start": "2012-10-01",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=395",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-370",
+      "name": "豊田郵便局(旧豊田支店)",
+      "kind": "風景印",
+      "pref": "愛知県",
+      "address": "愛知県豊田市十塚町2-16-1",
+      "start": "2012-10-01",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=370",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-371",
+      "name": "豊田郵便局(旧豊田郵便局)",
+      "kind": "風景印",
+      "pref": "愛知県",
+      "address": "愛知県豊田市十塚町2-16-1",
+      "start": "2012-10-01",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=371",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-966",
+      "name": "恵庭漁町",
+      "kind": "風景印",
+      "pref": "北海道",
+      "address": "北海道恵庭市漁町22",
+      "start": "2018-12-17",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=966",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1247",
+      "name": "常滑郵便局セントレア分室",
+      "kind": "風景印",
+      "pref": "愛知県",
+      "address": "愛知県常滑市セントレア1-1",
+      "start": "2020-07-01",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1247",
+      "tags": "",
+      "owned": false
     }
   ]
 }

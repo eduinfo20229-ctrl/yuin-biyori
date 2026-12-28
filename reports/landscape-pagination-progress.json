@@ -11035,14 +11035,6 @@
       "reason": "office name and heading differ"
     },
     {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=394",
-      "reason": "office name and heading differ"
-    },
-    {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=395",
-      "reason": "office name and heading differ"
-    },
-    {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=594",
       "reason": "end-of-use or period requires review"
     },
@@ -11089,10 +11081,6 @@
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1152",
       "reason": "possible duplicate or unconfirmed office version"
-    },
-    {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1247",
-      "reason": "office name and heading differ"
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=129",
@@ -11155,10 +11143,6 @@
       "reason": "possible duplicate or unconfirmed office version"
     },
     {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=966",
-      "reason": "office name and heading differ"
-    },
-    {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=3612",
       "reason": "possible duplicate or unconfirmed office version"
     },
@@ -11204,14 +11188,6 @@
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=364",
-      "reason": "office name and heading differ"
-    },
-    {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=370",
-      "reason": "office name and heading differ"
-    },
-    {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=371",
       "reason": "office name and heading differ"
     },
     {
@@ -11469,7 +11445,7 @@
     "unchanged": 0,
     "review": 0
   },
-  "published_total_if_deploy_succeeds": 11971,
+  "published_total_if_deploy_succeeds": 11977,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -32914,6 +32890,18 @@
           "sha256": "86088c46c64ea3a82e3157d5219acdf13bb0a07c98a3b81a36384092019ce82c"
         }
       ]
+    },
+    {
+      "id": "jp-fuke-966",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=966",
+      "name": "恵庭漁町",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20181126200104_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-1247",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1247",
+      "name": "常滑郵便局セントレア分室",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20200608102921_thum.jpg"
     }
   ],
   "exact_label_review": {
@@ -33131,6 +33119,36 @@
       "start": "2001-05-25",
       "address": "神奈川県横浜市港北区大豆戸町1180-1",
       "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/4_20250203180615_thum.jpg"
+    }
+  ],
+  "resolved_integration_variants": [
+    {
+      "id": "jp-fuke-394",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=394",
+      "name": "白子郵便局(旧白子支店)",
+      "year_underline": "なし",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120924113712_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-395",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=395",
+      "name": "白子郵便局(旧白子郵便局)",
+      "year_underline": "あり",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120924114012_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-370",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=370",
+      "name": "豊田郵便局(旧豊田支店)",
+      "year_underline": "なし",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120921183350_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-371",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=371",
+      "name": "豊田郵便局(旧豊田郵便局)",
+      "year_underline": "あり",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120921183548_thum.jpg"
     }
   ]
 }
