@@ -1,24 +1,24 @@
 {
   "official_index_traversal_complete": false,
   "terminal_confirmed_prefectures": 46,
-  "indexed_unique_detail_urls": 12009,
-  "indexed_published_detail_urls": 11708,
-  "indexed_held_detail_urls": 301,
+  "indexed_unique_detail_urls": 12049,
+  "indexed_published_detail_urls": 11761,
+  "indexed_held_detail_urls": 288,
   "indexed_unaccounted_detail_urls": 0,
   "held_reasons": {
     "conflicting dates": 1,
     "end-of-use or period requires review": 31,
-    "office name and heading differ": 71,
+    "office name and heading differ": 62,
     "official start field is not first-use date": 6,
-    "possible duplicate or unconfirmed office version": 158,
+    "possible duplicate or unconfirmed office version": 154,
     "possible same-office version": 34
   },
   "held_not_in_current_verified_index": 0,
   "all_indexed_details_accounted_for": true,
-  "catalog_total": 11818,
+  "catalog_total": 11871,
   "catalog_by_kind": {
     "小型印": 20,
-    "風景印": 11798
+    "風景印": 11851
   },
   "policy": "Index coverage is not a claim that all historical designs exist in the official list; held or unaccounted details are not safe to publish.",
   "unaccounted_sources": []
