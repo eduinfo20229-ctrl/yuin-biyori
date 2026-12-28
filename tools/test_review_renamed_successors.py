@@ -1,0 +1,33 @@
+import unittest
+from copy import deepcopy
+from review_renamed_successors import stage
+from stage_landscape import ROOT
+from stage_retired import retired_fact
+S=ROOT+'detail.php?id=1'; O=ROOT+'detail.php?id=2'
+IMG='https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/'
+class RenameTests(unittest.TestCase):
+    def setUp(self):
+        self.old={'source':O,'headings':['旧町郵便局'],'prefecture_ids':['13'],'image_urls':[IMG+'old.png'],'fields':{'郵便局名':'旧町郵便局','開設場所':'東京都千代田区1-2-3','備考':'※この風景印は2020年1月1日をもって廃止いたしました※'}}
+        self.new={'source':S,'headings':['新町郵便局'],'prefecture_ids':['13'],'image_urls':[IMG+'new.png'],'fields':{'郵便局名':'新町郵便局','開設場所':'東京都千代田区2-3-4','使用開始日':'2020年1月2日','備考':'2020年1月2日に旧町郵便局から新町郵便局への局名変更及び住所移転に伴い、新意匠の風景印を使用します。 意匠の変更に伴い、旧町郵便局として使用している風景印は2020年1月1日をもって廃止します。'}}
+        self.cat={'marks':[dict(retired_fact(self.old,as_of='2026-12-28'),owned=True,memo='keep')]}
+        self.baseline={'prefecture_ids':{'13':[1,2]}}
+        self.progress={'verified_pages':{},'pending_review':[{'source':S,'reason':'end-of-use or period requires review'}]}
+    def apply(self):
+        return stage(self.cat,self.baseline,self.progress,{'pending_review':[]},[self.old,self.new],[(1,2)],'2026-12-28')
+    def test_positive(self):
+        c,p,r=self.apply();self.assertEqual(c['marks'][0],self.cat['marks'][0]);self.assertEqual(c['marks'][1]['start'],'2020-01-02');self.assertEqual(c['marks'][1]['status'],'不明');self.assertEqual(p['pending_review'],[])
+    def test_refuse_wrong_start_or_abolition(self):
+        original=deepcopy(self.new)
+        for key,val in [('使用開始日','2020年1月3日'),('備考',original['fields']['備考'].replace('1月1日','1月2日'))]:
+            self.new=deepcopy(original);self.new['fields'][key]=val
+            with self.assertRaises(ValueError):self.apply()
+    def test_refuse_same_image(self):
+        self.new['image_urls']=self.old['image_urls']
+        with self.assertRaises(ValueError):self.apply()
+    def test_refuse_current_duplicate(self):
+        self.cat['marks'].append(dict(id='existing',kind='風景印',name='新町郵便局',pref='東京都',address='東京都千代田区3-4-5'))
+        with self.assertRaises(ValueError):self.apply()
+    def test_refuse_unverified_predecessor(self):
+        self.baseline['prefecture_ids']['13']=[1]
+        with self.assertRaises((ValueError,KeyError)):self.apply()
+if __name__=='__main__':unittest.main()

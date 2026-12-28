@@ -155720,6 +155720,84 @@
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1464",
       "tags": "",
       "owned": false
+    },
+    {
+      "id": "jp-fuke-1186",
+      "name": "富山総曲輪通り郵便局",
+      "kind": "風景印",
+      "pref": "富山県",
+      "address": "富山県富山市総曲輪3-4-1",
+      "start": "2020-03-09",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1186",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1189",
+      "name": "国府宮ノ下郵便局",
+      "kind": "風景印",
+      "pref": "鳥取県",
+      "address": "鳥取県鳥取市国府町奥谷3丁目310-2",
+      "start": "2020-03-23",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1189",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1224",
+      "name": "因幡万葉の郷郵便局",
+      "kind": "風景印",
+      "pref": "鳥取県",
+      "address": "鳥取県鳥取市国府町町屋255-6",
+      "start": "2020-06-15",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1224",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-12444",
+      "name": "宇治中ノ田郵便局",
+      "kind": "風景印",
+      "pref": "京都府",
+      "address": "京都府宇治市伊勢田町中ノ田55-3",
+      "start": "2026-02-24",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12444",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1586",
+      "name": "赤郷郵便局",
+      "kind": "風景印",
+      "pref": "山口県",
+      "address": "山口県美祢市美東町赤425",
+      "start": "2022-03-22",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1586",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1958",
+      "name": "京田辺駅前郵便局",
+      "kind": "風景印",
+      "pref": "京都府",
+      "address": "京都府京田辺市田辺中央5-2-1 アル・プラザ京田辺1階",
+      "start": "2024-10-21",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1958",
+      "tags": "",
+      "owned": false
     }
   ]
 }

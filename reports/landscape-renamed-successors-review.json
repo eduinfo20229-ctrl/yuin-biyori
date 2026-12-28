@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-28",
+  "base_catalog_commit": "9587e49c511b9d8ff45ff172fa787cb8cdee7ff8",
+  "pairs": [
+    [
+      1186,
+      1187
+    ],
+    [
+      1189,
+      1190
+    ],
+    [
+      1224,
+      1225
+    ],
+    [
+      12444,
+      11881
+    ],
+    [
+      1586,
+      1585
+    ],
+    [
+      1958,
+      1957
+    ]
+  ],
+  "accepted": [
+    {
+      "id": "jp-fuke-1186",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1186",
+      "predecessor_id": "jp-fuke-1187",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1187",
+      "start": "2020-03-09",
+      "predecessor_abolished": "2020-03-06",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/7_20200228141737_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/7_20200228143913_thum.png"
+    },
+    {
+      "id": "jp-fuke-1189",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1189",
+      "predecessor_id": "jp-fuke-1190",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1190",
+      "start": "2020-03-23",
+      "predecessor_abolished": "2020-03-19",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200302170625_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200310142219_thum.png"
+    },
+    {
+      "id": "jp-fuke-1224",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1224",
+      "predecessor_id": "jp-fuke-1225",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1225",
+      "start": "2020-06-15",
+      "predecessor_abolished": "2020-06-12",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200525163123_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20200525163626_thum.png"
+    },
+    {
+      "id": "jp-fuke-12444",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12444",
+      "predecessor_id": "jp-fuke-11881",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=11881",
+      "start": "2026-02-24",
+      "predecessor_abolished": "2026-02-20",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20260129173315_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_2024444310_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-1586",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1586",
+      "predecessor_id": "jp-fuke-1585",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1585",
+      "start": "2022-03-22",
+      "predecessor_abolished": "2022-03-18",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20220303164211_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20220303163918_thum.png"
+    },
+    {
+      "id": "jp-fuke-1958",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1958",
+      "predecessor_id": "jp-fuke-1957",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1957",
+      "start": "2024-10-21",
+      "predecessor_abolished": "2024-10-18",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20240925150018_thum.png",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20240925145706_thum.png"
+    }
+  ],
+  "policy": "Exact official change and predecessor cancellation independently corroborated; unique image URLs, no existing IDs or records altered. Current availability remains unknown.",
+  "evidence_provenance_reference": "Same authenticated evidence corpus as reports/landscape-exact-label-review.json at 9587e49c511b9d8ff45ff172fa787cb8cdee7ff8",
+  "evidence_provenance_sha256": "1b57ac1161d283df728c141dfab385a833efc4285002910779d01a254615b5a2"
+}
