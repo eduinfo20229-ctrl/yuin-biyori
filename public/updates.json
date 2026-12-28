@@ -1923,8 +1923,10 @@
       "kind": "風景印",
       "pref": "神奈川県",
       "status": "不明",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?page=1&pref_id=14",
-      "owned": false
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12301",
+      "owned": false,
+      "address": "神奈川県横浜市港北区大豆戸町1180-1",
+      "start": "2001-05-25"
     },
     {
       "id": "kanagawa-list-たまプラーザ駅南口",
@@ -1932,8 +1934,10 @@
       "kind": "風景印",
       "pref": "神奈川県",
       "status": "不明",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?page=1&pref_id=14",
-      "owned": false
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12300",
+      "owned": false,
+      "address": "神奈川県横浜市青葉区新石川3-24-18",
+      "start": "1999-11-11"
     },
     {
       "id": "kanagawa-list-鵠沼桜が岡",

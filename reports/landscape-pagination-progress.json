@@ -33114,5 +33114,23 @@
       "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622094411_thum.jpg",
       "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622093332_thum.jpg"
     }
+  ],
+  "resolved_reposted_legacy": [
+    {
+      "id": "kanagawa-list-たまプラーザ駅南口",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12300",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?page=1&pref_id=14",
+      "start": "1999-11-11",
+      "address": "神奈川県横浜市青葉区新石川3-24-18",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/4_20250203180556_thum.jpg"
+    },
+    {
+      "id": "kanagawa-list-横浜篠原",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12301",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?page=1&pref_id=14",
+      "start": "2001-05-25",
+      "address": "神奈川県横浜市港北区大豆戸町1180-1",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/4_20250203180615_thum.jpg"
+    }
   ]
 }

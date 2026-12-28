@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-28",
+  "base_catalog_commit": "82555ecd56a2cda1e9461c049b71352806e4f51a",
+  "pairs": [
+    [
+      12300,
+      "kanagawa-list-たまプラーザ駅南口"
+    ],
+    [
+      12301,
+      "kanagawa-list-横浜篠原"
+    ]
+  ],
+  "accepted": [
+    {
+      "id": "kanagawa-list-たまプラーザ駅南口",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12300",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?page=1&pref_id=14",
+      "start": "1999-11-11",
+      "address": "神奈川県横浜市青葉区新石川3-24-18",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/4_20250203180556_thum.jpg"
+    },
+    {
+      "id": "kanagawa-list-横浜篠原",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12301",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/item.php?page=1&pref_id=14",
+      "start": "2001-05-25",
+      "address": "神奈川県横浜市港北区大豆戸町1180-1",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/4_20250203180615_thum.jpg"
+    }
+  ],
+  "evidence_provenance_reference": "Same authenticated evidence corpus as reports/landscape-exact-label-review.json at 9587e49c511b9d8ff45ff172fa787cb8cdee7ff8",
+  "evidence_provenance_sha256": "1b57ac1161d283df728c141dfab385a833efc4285002910779d01a254615b5a2",
+  "policy": "Exact explicit repost and unique office match to an unversioned legacy list placeholder. Do not add a second identity; enrich only source/address/start. Preserve all existing IDs and personal fields."
+}
