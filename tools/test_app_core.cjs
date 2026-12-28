@@ -82,3 +82,18 @@ const lastSaved=run('localStorage.getItem(key)');
 run("db.photos.push({id:'too-big',image:'A'.repeat(3000000)})");
 assert.equal(run('save()'),false);assert.equal(run('localStorage.getItem(key)'),lastSaved);
 console.log('Version 2 storage + 10 photos and quota rollback passed.');
+
+// An unreadable saved record must never be silently replaced with the seed.
+for (const bad of ['{broken','null','{"marks":[],"stamps":[],"photos":null}']){
+ const recovery=new Map([['yuin-biyori-v1',bad]]);
+ const cache={...c,localStorage:{getItem:k=>recovery.get(k),setItem:(k,v)=>recovery.set(k,v)}};
+ vm.createContext(cache);vm.runInContext(s,cache);
+ assert.equal(vm.runInContext('storageReadError',cache),true);
+ assert.equal(vm.runInContext('recoveryRaw',cache),bad);
+ assert.equal(vm.runInContext('save()',cache),false);
+ assert.equal(recovery.get('yuin-biyori-v1'),bad);
+ assert.equal(vm.runInContext('db={marks:[],stamps:[],photos:[]};save({restore:true})',cache),true);
+ assert.equal(vm.runInContext('storageReadError',cache),false);
+ assert.deepEqual(JSON.parse(recovery.get('yuin-biyori-v1')),{marks:[],stamps:[],photos:[]});
+}
+console.log('Unreadable local storage protected; explicit restore passed.');

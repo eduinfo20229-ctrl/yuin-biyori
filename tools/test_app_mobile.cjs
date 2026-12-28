@@ -152,6 +152,27 @@ const server=http.createServer((req,res)=>{
     await page.evaluate(()=>{for(let i=0;i<1800;i++)db.marks.push({id:'test-'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',end:'',status:'不明',owned:false});render()});
     assert.equal(await page.locator('#results article').count(),50);
     assert.equal(await page.evaluate(()=>db.marks.find(x=>x.id==='test-0').status),'不明');
+    // Corrupt local storage must remain untouched, even if a collection action
+    // or an official update is attempted. Export the original bytes for recovery.
+    const corrupt='{"yuinStorage":999,"unreadable":"original raw data"}';
+    await page.evaluate(raw=>localStorage.setItem(key,raw),corrupt);
+    await page.reload();
+    assert.match(await page.locator('#catalogSummary').textContent(),/保存を停止/);
+    const writeWarning=new Promise(resolve=>page.once('dialog',async d=>{const msg=d.message();await d.accept();resolve(msg)}));
+    await page.locator('#results [data-owned]').first().click();
+    assert.match(await writeWarning,/上書きを防止/);
+    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),corrupt);
+    await page.getByRole('button',{name:'設定',exact:true}).click();
+    const recoveryDownload=page.waitForEvent('download');
+    await page.locator('#export').click();
+    const recoveryFile=await recoveryDownload;
+    assert.equal(recoveryFile.suggestedFilename(),'yuin-recovery.json');
+    assert.equal(fs.readFileSync(await recoveryFile.path(),'utf8'),corrupt);
+    const recoveryConfirm=new Promise(resolve=>page.once('dialog',async d=>{const msg=d.message();await d.accept();resolve(msg)}));
+    await page.locator('#import').setInputFiles({name:'restore.json',mimeType:'application/json',buffer:exported});
+    assert.match(await recoveryConfirm,/元のデータを保存済み/);
+    await page.waitForFunction(expected=>!storageReadError&&JSON.stringify(db)===expected,backup);
+    assert.equal(await page.evaluate(()=>JSON.stringify(unpackStorage(localStorage.getItem(key)))),backup);
     assert.deepEqual(errors,[]);
     console.log('Mobile browser ('+engine+'): all 23+ assertions passed (updates, pagination, search, photos, map, reload, backup download/cancel/recovery, large catalog, no errors).');
   }finally{await browser.close();server.close()}

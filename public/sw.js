@@ -1,4 +1,4 @@
-const CACHE='yuin-shell-v35';
+const CACHE='yuin-shell-v36';
 const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX='./index.html';
 const shellUrls=new Set(['./',INDEX].map(a=>new URL(a,self.location.href).href));
