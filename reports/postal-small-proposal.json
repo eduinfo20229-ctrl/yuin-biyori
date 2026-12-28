@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-28T04:20:40.407434+00:00",
+  "checked_date_jst": "2026-12-28",
+  "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/small/index.php",
+  "html_sha256": "4470890212c678ee638da26c7128791fced4d87c1aa10dff51f7d885285da3d9",
+  "review_only": true,
+  "catalog_before": 11945,
+  "catalog_candidate": 11945,
+  "indexed": 10,
+  "already_matched": 10,
+  "eligible_additions": [],
+  "held": [],
+  "policy": "Additive candidate only; publish after independent catalog and app tests. No changed or absent records are modified.",
+  "source_artifact": {
+    "run": 52223427458,
+    "artifact": 18020732563,
+    "sha256": "edd3ab51df9a3da0ba95e7c1ff30e699e0ca5b965de0bfa827a0edfea7f70e31"
+  },
+  "reconciled_catalog_commit": "f77d8f95d77e4e32e2c67327d33b191ada55abb1"
+}

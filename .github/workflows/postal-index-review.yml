@@ -16,6 +16,8 @@ jobs:
   review:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      eligible: ${{ steps.propose.outputs.eligible }}
     steps:
       - uses: actions/checkout@v4
       - name: Test safe official index review
@@ -26,6 +28,7 @@ jobs:
         run: |
           python -m unittest discover -s tools -p test_stage_small_index.py -v
           python -m unittest discover -s tools -p test_reconcile_postal_index.py -v
+          python -m unittest discover -s tools -p test_stage_auto_small_index.py -v
       - name: Prepare bounded review queue
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -40,6 +43,17 @@ jobs:
         run: python tools/review_index_changes.py --queue review/index/index-queue.json --baseline reports/landscape-first-pages-current.json --output-dir review/index
       - name: Reconcile captured evidence with published catalog (offline)
         run: python tools/reconcile_postal_index.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output review/index/reconciliation.json
+      - name: Stage strictly verified new small marks (offline)
+        id: propose
+        run: |
+          if [ -f review/index/small-index.html ]; then
+            python tools/stage_auto_small_index.py --catalog public/updates.json --raw review/index --output-dir review/index/small-proposal
+          fi
+          if [ -f review/index/small-proposal/candidate-feed.json ]; then
+            echo 'eligible=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'eligible=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Summarize review (never publish)
         if: success()
         run: |
@@ -67,3 +81,71 @@ jobs:
           name: postal-index-change-review
           path: review/index/
           retention-days: 90
+  publish-verified-small:
+    # Only a scheduled, successful official snapshot with an additive proposal
+    # can write. Manual review runs never publish; all ambiguous rows stay held.
+    needs: review
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && needs.review.outputs.eligible == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: postal-index-change-review
+          path: review/index
+      - name: Independently regenerate and compare the candidate
+        run: |
+          set -euo pipefail
+          python tools/stage_auto_small_index.py --catalog public/updates.json --raw review/index --output-dir review/rechecked
+          cmp review/index/small-proposal/candidate-feed.json review/rechecked/candidate-feed.json
+          cmp review/index/small-proposal/proposal.json review/rechecked/proposal.json
+          python tools/verify_catalog.py public/updates.json review/rechecked/candidate-feed.json
+          cp review/rechecked/candidate-feed.json public/updates.json
+          python -m unittest discover -s tools -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test full candidate catalog and existing collection data
+        run: node tools/test_app_core.cjs
+      - name: Test iPhone-compatible WebKit browser
+        env:
+          YUIN_BROWSER: webkit
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps webkit
+          node tools/test_app_mobile.cjs
+      - name: Commit exclusively verified catalog additions with no force push
+        id: commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          # Refuse to overwrite any concurrent commit. The following run can retry.
+          remote_sha=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$remote_sha" != "$EXPECTED_SHA" ]; then
+            echo 'main advanced; safe to defer this proposal to next review.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'published=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          test "$(git diff --name-only)" = public/updates.json
+          git add -- public/updates.json
+          test "$(git diff --cached --name-only)" = public/updates.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish verified new small marks from official daily index"
+          git push origin HEAD:refs/heads/main
+          echo 'published=true' >> "$GITHUB_OUTPUT"
+      - name: Trigger tested Pages publication explicitly
+        if: steps.commit.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GITHUB_TOKEN pushes do not trigger the normal Pages workflow.
+          gh workflow run pages.yml --ref main
+          echo 'Catalog committed; Pages publication requested (check deployment result).' >> "$GITHUB_STEP_SUMMARY"
