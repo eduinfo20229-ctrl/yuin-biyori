@@ -27823,16 +27823,15 @@
     }
   ],
   "next_plan": {
-    "short_page_candidates": [
+    "short_page_candidates": [],
+    "held_terminal_candidates": [],
+    "confirmed_terminal_pages": [
       {
         "prefecture_id": "1",
         "last_verified_page": 25,
         "count": 34,
-        "terminal_not_confirmed": true
-      }
-    ],
-    "held_terminal_candidates": [],
-    "confirmed_terminal_pages": [
+        "confirmed_at": "2026-12-28T05:45:21.500814+00:00"
+      },
       {
         "prefecture_id": "2",
         "last_verified_page": 6,
@@ -32008,6 +32007,101 @@
         "last": "d78e011af26b1889f548fa1b6002979561553db07e7073addc3d1511d86113b8",
         "next": "7a21e7c8d902d70381d4b2fc0cd4a2d2a63ce2651b91e34bdaa95e88a5f6bea4"
       }
+    },
+    "1": {
+      "prefecture_id": "1",
+      "last_verified_page": 25,
+      "first_ids": [
+        382,
+        2099,
+        12364,
+        12365,
+        12366,
+        12367,
+        12368,
+        12377,
+        12378,
+        12379,
+        12380,
+        12381,
+        12382,
+        12383,
+        12384,
+        12385,
+        12386,
+        12387,
+        12418,
+        12420,
+        12452,
+        12457,
+        12458,
+        12459,
+        12491,
+        12502,
+        12504,
+        12513,
+        12514,
+        12515,
+        12516,
+        12517,
+        12518,
+        12519,
+        12520,
+        12521,
+        12522,
+        12531,
+        12532,
+        12533
+      ],
+      "last_ids": [
+        1992,
+        2006,
+        2016,
+        2033,
+        2041,
+        2047,
+        2053,
+        2066,
+        2070,
+        2074,
+        2077,
+        2080,
+        2091,
+        2109,
+        2114,
+        2177,
+        2179,
+        2477,
+        2481,
+        2532,
+        2575,
+        2594,
+        2605,
+        2607,
+        2611,
+        2617,
+        2648,
+        2650,
+        2674,
+        2692,
+        2733,
+        2753,
+        2769,
+        2776
+      ],
+      "next_page": 26,
+      "confirmed_at": "2026-12-28T05:45:21.500814+00:00",
+      "evidence": "matching first and last IDs; HTTP 200 exact empty stampBlock template",
+      "provenance": {
+        "run": 52234012805,
+        "artifact": 18025526356,
+        "sha256": "33fd2f471dd02985d83df548d8b7424f3de1cb724aa449e45a6373fa2b827a2f"
+      },
+      "html_sha256": {
+        "first": "f2a44de194047355ec5e83cba2df66dd88d23cc5c01cad9a53343863f9b662b6",
+        "last": "61dffe410e8b431623867e59519de51c8a4291433c40d541e3efe6a715a4a366",
+        "next": "7a21e7c8d902d70381d4b2fc0cd4a2d2a63ce2651b91e34bdaa95e88a5f6bea4"
+      }
     }
   },
   "terminal_review_history": [
@@ -32496,6 +32590,20 @@
         }
       ],
       "checked_at": "2026-12-27T23:49:55.391633+00:00"
+    },
+    {
+      "provenance": {
+        "run": 52234012805,
+        "artifact": 18025526356,
+        "sha256": "33fd2f471dd02985d83df548d8b7424f3de1cb724aa449e45a6373fa2b827a2f"
+      },
+      "results": [
+        {
+          "prefecture_id": "1",
+          "status": "terminal-confirmed"
+        }
+      ],
+      "checked_at": "2026-12-28T05:45:21.500814+00:00"
     }
   ],
   "last_cross_batch_review": {
@@ -32707,13 +32815,5 @@
         }
       }
     }
-  ],
-  "next_terminal_review": {
-    "tasks": [
-      {
-        "prefecture_id": "1",
-        "last_verified_page": 25
-      }
-    ]
-  }
+  ]
 }
