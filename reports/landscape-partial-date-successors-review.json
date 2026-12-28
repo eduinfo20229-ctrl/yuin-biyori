@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-28",
+  "base_catalog_commit": "6c45f2389687096d4e01ca3f2fe708cc4a6f29d0",
+  "pairs": [
+    [
+      910,
+      908
+    ],
+    [
+      911,
+      909
+    ]
+  ],
+  "accepted": [
+    {
+      "id": "jp-fuke-910",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=910",
+      "predecessor_id": "jp-fuke-908",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=908",
+      "start": "2018-07-13",
+      "predecessor_abolished": "2018-07-12",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622093935_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622092907_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-911",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=911",
+      "predecessor_id": "jp-fuke-909",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=909",
+      "start": "2018-07-13",
+      "predecessor_abolished": "2018-07-12",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622094411_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622093332_thum.jpg"
+    }
+  ],
+  "evidence_provenance_reference": "Same authenticated evidence corpus as reports/landscape-exact-label-review.json at 9587e49c511b9d8ff45ff172fa787cb8cdee7ff8",
+  "evidence_provenance_sha256": "1b57ac1161d283df728c141dfab385a833efc4285002910779d01a254615b5a2",
+  "policy": "Month/day-only old design retirement notice corroborated by independently indexed old design full retirement and last-use date, exact office/address, distinct unique images, and explicit next-day successor start. Malformed years not corrected; no existing records changed."
+}

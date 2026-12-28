@@ -43,12 +43,24 @@ def stage(catalog, baseline, progress, initial_report, records, pairs, as_of):
         announcement=re.compile(r'新規で使用する風景印のデザインを掲載します。|図案改正に伴い、新意匠の風景印を使用します。|('+DATE+')'+DAY+r'から新意匠の風景印を使用します。')
         cancel=re.compile(r'(?:図案改正に伴い、旧デザインの風景印\(現在使用している風景印\)|意匠の変更に伴い、現在使用している(?:旧意匠の)?風景印)は('+DATE+')'+DAY+r'(?:で|をもって)廃止します。')
         a=list(announcement.finditer(note)); b=list(cancel.finditer(note))
+        # A month/day only in the old-design notice is not a full date.
+        # Accept it only with an independently confirmed full retirement
+        # date AND explicit next-day successor start. Do not infer a year
+        # for any other partial date or repair a malformed year.
+        partial=False
+        if not b:
+            short=re.compile(r'それに伴い、現在使用している風景印は(\d{1,2})月(\d{1,2})日'+DAY+r'で廃止します。')
+            b=list(short.finditer(note)); partial=True
         require(len(a)==len(b)==1,'Explicit successor / predecessor wording missing')
         clean=deepcopy(rec);match=b[0];clean['fields']['備考']=note[:match.start()]+note[match.end():]
         new,_=facts(clean)
         require(new['name']==name and new['pref']==old['pref'] and new['start'] and not new['end'] and (not a[0].group(1) or new['start']==parse_date(a[0].group(1))),'Start or identity differs')
         require(address_key(new['address'])==address_key(old['address']),'Different office address')
-        require(parse_date(b[0].group(1))==old['abolished'] and 1<=(date.fromisoformat(new['start'])-date.fromisoformat(old['abolished'])).days<=7,'Transition dates conflict')
+        abolition=date.fromisoformat(old['abolished']); gap=(date.fromisoformat(new['start'])-abolition).days
+        if partial:
+            require(old['end']==old['abolished'] and gap==1 and (int(b[0].group(1)),int(b[0].group(2)))==(abolition.month,abolition.day),'Partial-date transition not corroborated')
+        else:
+            require(parse_date(b[0].group(1))==old['abolished'] and 1<=gap<=7,'Transition dates conflict')
         require(OLD_DESIGN_CHANGE.search(normalized(oldrec['fields'].get('備考'))),'Old page does not confirm design replacement')
         newdesc=normalized(rec['fields'].get('意匠図案説明'))
         olddesc=normalized(oldrec['fields'].get('意匠図案説明'))

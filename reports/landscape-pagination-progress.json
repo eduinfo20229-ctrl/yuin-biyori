@@ -11155,14 +11155,6 @@
       "reason": "possible duplicate or unconfirmed office version"
     },
     {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=910",
-      "reason": "end-of-use or period requires review"
-    },
-    {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=911",
-      "reason": "end-of-use or period requires review"
-    },
-    {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=966",
       "reason": "office name and heading differ"
     },
@@ -11477,7 +11469,7 @@
     "unchanged": 0,
     "review": 0
   },
-  "published_total_if_deploy_succeeds": 11969,
+  "published_total_if_deploy_succeeds": 11971,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -33101,6 +33093,26 @@
       "predecessor_abolished": "2021-05-21",
       "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210510185756_thum.png",
       "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/10_20210510185352_thum.png"
+    },
+    {
+      "id": "jp-fuke-910",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=910",
+      "predecessor_id": "jp-fuke-908",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=908",
+      "start": "2018-07-13",
+      "predecessor_abolished": "2018-07-12",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622093935_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622092907_thum.jpg"
+    },
+    {
+      "id": "jp-fuke-911",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=911",
+      "predecessor_id": "jp-fuke-909",
+      "predecessor_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=909",
+      "start": "2018-07-13",
+      "predecessor_abolished": "2018-07-12",
+      "new_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622094411_thum.jpg",
+      "old_image": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/1_20180622093332_thum.jpg"
     }
   ]
 }

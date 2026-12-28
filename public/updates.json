@@ -155941,6 +155941,32 @@
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1408",
       "tags": "",
       "owned": false
+    },
+    {
+      "id": "jp-fuke-910",
+      "name": "北見郵便局",
+      "kind": "風景印",
+      "pref": "北海道",
+      "address": "北海道北見市北6条東1丁目1-1",
+      "start": "2018-07-13",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=910",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-911",
+      "name": "常呂郵便局",
+      "kind": "風景印",
+      "pref": "北海道",
+      "address": "北海道北見市常呂町字常呂338番地2",
+      "start": "2018-07-13",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=911",
+      "tags": "",
+      "owned": false
     }
   ]
 }

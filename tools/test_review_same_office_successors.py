@@ -27,6 +27,32 @@ class SameOfficeTests(unittest.TestCase):
     def test_refuse_old_page_without_change(self):
         self.old['fields']['備考']='※この風景印は2020年1月1日をもって廃止いたしました※'
         with self.assertRaises(ValueError):self.apply()
+    def partial_notice(self):
+        self.old['fields']['備考']+=' 最終押印日は2020年1月1日です。'
+        self.cat['marks'][0].update(retired_fact(self.old,as_of='2026-12-28'))
+        self.new['fields']['備考']='新規で使用する風景印のデザインを掲載します。 それに伴い、現在使用している風景印は1月1日(水)で廃止します。'
+    def test_partial_date_with_confirmed_next_day(self):
+        self.partial_notice()
+        c,p,r=self.apply()
+        self.assertEqual(c['marks'][1]['start'],'2020-01-02')
+        self.assertEqual(c['marks'][0],self.cat['marks'][0])
+    def test_partial_date_refuses_conflict(self):
+        self.partial_notice()
+        self.new['fields']['備考']=self.new['fields']['備考'].replace('1月1日','1月2日')
+        with self.assertRaises(ValueError):self.apply()
+    def test_partial_date_refuses_gap(self):
+        self.partial_notice()
+        self.new['fields']['使用開始日']='2020年1月3日'
+        with self.assertRaises(ValueError):self.apply()
+    def test_partial_date_refuses_unconfirmed_end(self):
+        self.partial_notice()
+        self.old['fields']['備考']=self.old['fields']['備考'].replace(' 最終押印日は2020年1月1日です。','')
+        self.cat['marks'][0].update(retired_fact(self.old,as_of='2026-12-28'))
+        with self.assertRaises(ValueError):self.apply()
+    def test_malformed_year_not_corrected(self):
+        self.partial_notice()
+        self.new['fields']['備考']=self.new['fields']['備考'].replace('1月1日','220年1月1日')
+        with self.assertRaises(ValueError):self.apply()
     def test_refuse_same_image(self):
         self.new['image_urls']=self.old['image_urls']
         with self.assertRaises(ValueError):self.apply()
