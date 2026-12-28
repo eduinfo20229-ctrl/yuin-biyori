@@ -9,11 +9,15 @@ const path=require('path');
 const dir=path.join(__dirname,'../public');
 const feed=JSON.parse(fs.readFileSync(path.join(dir,'updates.json'),'utf8'));
 feed.marks.push({id:'test-only-not-published',name:'テスト郵便局',kind:'風景印',pref:'東京都',status:'不明',start:'',end:'',address:'東京都',owned:false});
+let shellRevision='';
+const mime={'index.html':'text/html; charset=utf-8','updates.json':'application/json; charset=utf-8','sw.js':'application/javascript; charset=utf-8','manifest.webmanifest':'application/manifest+json','icon-192.png':'image/png','icon-512.png':'image/png'};
 const server=http.createServer((req,res)=>{
   const name=req.url.split('?')[0]==='/'?'index.html':req.url.split('?')[0].slice(1);
-  if(!['index.html','updates.json'].includes(name)){res.writeHead(404);return res.end()}
-  res.setHeader('Content-Type',name.endsWith('.html')?'text/html; charset=utf-8':'application/json; charset=utf-8');
-  res.end(name==='updates.json'?JSON.stringify(feed):fs.readFileSync(path.join(dir,name)));
+  if(!Object.hasOwn(mime,name)){res.writeHead(404);return res.end()}
+  res.setHeader('Content-Type',mime[name]);
+  res.setHeader('Cache-Control','no-store');
+  const body=name==='updates.json'?JSON.stringify(feed):name==='index.html'?fs.readFileSync(path.join(dir,name),'utf8').replace('</html>',shellRevision+'</html>'):fs.readFileSync(path.join(dir,name));
+  res.end(body);
 });
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -113,6 +117,36 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(await goodDialog,['confirm','現在の記録を上書きしますか？']);
     await page.waitForFunction(expected=>JSON.stringify(db)===expected&&JSON.stringify(db)===JSON.stringify(unpackStorage(localStorage.getItem(key))),backup);
     assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify(db))),JSON.parse(backup));
+    // Playwright Chromium supports real service workers. WebKit exercises the
+    // iPhone-size app and storage flow above; real iOS offline testing remains manual.
+    if(engine==='chromium'){
+      // Loopback HTTP is a secure context, but the app intentionally registers
+      // only on HTTPS in production. Register the unmodified worker explicitly.
+      await page.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
+      await page.reload();
+      await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+      shellRevision='<div hidden id="shell-revision-test">current</div>';
+      await page.reload();
+      assert.equal(await page.locator('#shell-revision-test').count(),1);
+      await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
+      assert.equal(await page.evaluate(async()=>!!(await caches.match('./updates.json'))),false);
+      // A later offline reload must use the refreshed shell, not the original
+      // installed version, and restore the full catalog and private collection.
+      await ctx.setOffline(true);
+      await page.reload();
+      assert.equal(await page.locator('#shell-revision-test').count(),1);
+      assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify(db))),JSON.parse(backup));
+      await page.locator('#q').fill('世田谷 若林');
+      await page.locator(`[data-owned="${id}"]`).click();
+      assert.equal(await page.evaluate(id=>db.marks.find(m=>m.id===id).owned,id),false);
+      await page.reload();
+      assert.equal(await page.evaluate(id=>db.marks.find(m=>m.id===id).owned,id),false);
+      assert.equal(await page.evaluate(()=>db.photos[0].note),'既存作品');
+      await ctx.setOffline(false);
+      await page.reload();
+      await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
+      console.log('Offline service worker: fresh shell, full saved data, offline collection edit, online recovery passed.');
+    }
     await page.getByRole('button',{name:'郵印',exact:true}).click();
     // Large catalog stress: no more than 50 cards per page; date display does not mutate persisted catalog.
     await page.evaluate(()=>{for(let i=0;i<1800;i++)db.marks.push({id:'test-'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',end:'',status:'不明',owned:false});render()});
