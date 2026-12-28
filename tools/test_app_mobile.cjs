@@ -85,15 +85,33 @@ const server=http.createServer((req,res)=>{
     // Malformed backup must not display a replacement confirmation or mutate saved data.
     await page.getByRole('button',{name:'設定',exact:true}).click();
     const saved=await page.evaluate(()=>localStorage.getItem(key));
+    // Export the actual backup through the UI; it must contain the complete catalog,
+    // private notes and photographs, not the compact internal storage format.
     const backup=await page.evaluate(()=>JSON.stringify(db));
+    const downloadEvent=page.waitForEvent('download');
+    await page.locator('#export').click();
+    const downloaded=await downloadEvent;
+    assert.equal(downloaded.suggestedFilename(),'yuin-backup.json');
+    assert.equal(await downloaded.failure(),null);
+    const exported=fs.readFileSync(await downloaded.path());
+    assert.deepEqual(JSON.parse(exported.toString('utf8')),JSON.parse(backup));
     const badDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
     await page.locator('#import').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({marks:[null],stamps:[],photos:[]}))});
     assert.deepEqual(await badDialog,['alert','バックアップ形式が正しくありません']);
     assert.equal(await page.evaluate(()=>localStorage.getItem(key)),saved);
+    // Mutate private data, decline an import, then recover from the exported file.
+    await page.evaluate(id=>{const mark=db.marks.find(x=>x.id===id);mark.owned=false;mark.memo='復元前';db.photos[0].note='復元前';if(!save())throw Error('save failed')},id);
+    const changed=await page.evaluate(()=>localStorage.getItem(key));
+    assert.notEqual(changed,saved);
+    const declineDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.dismiss();resolve(info)}));
+    await page.locator('#import').setInputFiles({name:'cancelled.json',mimeType:'application/json',buffer:exported});
+    assert.deepEqual(await declineDialog,['confirm','現在の記録を上書きしますか？']);
+    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),changed);
+    assert.deepEqual(await page.evaluate(id=>[db.marks.find(x=>x.id===id).owned,db.photos[0].note],id),[false,'復元前']);
     const goodDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
-    await page.locator('#import').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(backup)});
+    await page.locator('#import').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:exported});
     assert.deepEqual(await goodDialog,['confirm','現在の記録を上書きしますか？']);
-    await page.waitForFunction(()=>JSON.stringify(db)===JSON.stringify(unpackStorage(localStorage.getItem(key))));
+    await page.waitForFunction(expected=>JSON.stringify(db)===expected&&JSON.stringify(db)===JSON.stringify(unpackStorage(localStorage.getItem(key))),backup);
     assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify(db))),JSON.parse(backup));
     await page.getByRole('button',{name:'郵印',exact:true}).click();
     // Large catalog stress: no more than 50 cards per page; date display does not mutate persisted catalog.
@@ -101,6 +119,6 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#results article').count(),50);
     assert.equal(await page.evaluate(()=>db.marks.find(x=>x.id==='test-0').status),'不明');
     assert.deepEqual(errors,[]);
-    console.log('Mobile browser ('+engine+'): all 23+ assertions passed (updates, pagination, search, photos, map, reload, large catalog, no errors).');
+    console.log('Mobile browser ('+engine+'): all 23+ assertions passed (updates, pagination, search, photos, map, reload, backup download/cancel/recovery, large catalog, no errors).');
   }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1})
