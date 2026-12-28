@@ -156114,6 +156114,45 @@
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1487",
       "tags": "",
       "owned": false
+    },
+    {
+      "id": "jp-fuke-1942",
+      "name": "名古屋振甫郵便局",
+      "kind": "風景印",
+      "pref": "愛知県",
+      "address": "愛知県名古屋市千種区振甫町2-25-8",
+      "start": "2024-08-01",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1942",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-1304",
+      "name": "戸畑郵便局",
+      "kind": "風景印",
+      "pref": "福岡県",
+      "address": "福岡県北九州市戸畑区新池1-2-2",
+      "start": "2020-11-11",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1304",
+      "tags": "",
+      "owned": false
+    },
+    {
+      "id": "jp-fuke-12419",
+      "name": "口山郵便局",
+      "kind": "風景印",
+      "pref": "徳島県",
+      "address": "徳島県美馬市穴吹町口山宮内123-6",
+      "start": "2025-12-01",
+      "end": "",
+      "status": "不明",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12419",
+      "tags": "",
+      "owned": false
     }
   ]
 }

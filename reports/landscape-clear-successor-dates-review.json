@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-29",
+  "base_catalog_commit": "58f81ff7fe144b4d48165e5765743c0509b18478",
+  "approvals": [
+    {
+      "detail": 1942,
+      "prior": 1943,
+      "type": "paired_dates",
+      "other_held": [
+        9447
+      ]
+    },
+    {
+      "detail": 1304,
+      "prior": 1309,
+      "type": "old_retired"
+    },
+    {
+      "detail": 12419,
+      "prior": 8275,
+      "type": "old_different"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "jp-fuke-1942",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1942",
+      "start": "2024-08-01",
+      "prior_id": "jp-fuke-1943",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1943",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20240719183315_thum.png",
+      "type": "paired_dates"
+    },
+    {
+      "id": "jp-fuke-1304",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1304",
+      "start": "2020-11-11",
+      "prior_id": "jp-fuke-1309",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1309",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/12_20201020141003_thum.png",
+      "type": "old_retired"
+    },
+    {
+      "id": "jp-fuke-12419",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12419",
+      "start": "2025-12-01",
+      "prior_id": "jp-fuke-8275",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=8275",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/11_20251120180758_thum.jpg",
+      "type": "old_different"
+    }
+  ],
+  "evidence_provenance_reference": "Same authenticated evidence corpus as reports/landscape-exact-label-review.json at 9587e49c511b9d8ff45ff172fa787cb8cdee7ff8",
+  "evidence_provenance_sha256": "1b57ac1161d283df728c141dfab385a833efc4285002910779d01a254615b5a2",
+  "policy": "New dates explicitly and independently stated in official notes and start field; distinguish old design notices and mail-order joint dates. New unique images, exact office/address, all old records unchanged; other unresolved versions remain held."
+}

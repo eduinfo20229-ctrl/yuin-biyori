@@ -11027,10 +11027,6 @@
       "reason": "possible duplicate or unconfirmed office version"
     },
     {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1942",
-      "reason": "official start field is not first-use date"
-    },
-    {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=365",
       "reason": "office name and heading differ"
     },
@@ -11153,10 +11149,6 @@
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=392",
       "reason": "office name and heading differ"
-    },
-    {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1304",
-      "reason": "end-of-use or period requires review"
     },
     {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1704",
@@ -11445,7 +11437,7 @@
     "unchanged": 0,
     "review": 0
   },
-  "published_total_if_deploy_succeeds": 11980,
+  "published_total_if_deploy_succeeds": 11983,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -33511,6 +33503,38 @@
       "notice_type": "renamed",
       "old_notice_sentence": "意匠の変更に伴い、「阿倍野文ノ里郵便局」として使用している風景印は2024年5月24日(金)をもって廃止します。",
       "legacy_updated": true
+    }
+  ],
+  "resolved_clear_successor_dates": [
+    {
+      "id": "jp-fuke-1942",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1942",
+      "start": "2024-08-01",
+      "prior_id": "jp-fuke-1943",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1943",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20240719183315_thum.png",
+      "type": "paired_dates"
+    },
+    {
+      "id": "jp-fuke-1304",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1304",
+      "start": "2020-11-11",
+      "prior_id": "jp-fuke-1309",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1309",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/12_20201020141003_thum.png",
+      "type": "old_retired"
+    },
+    {
+      "id": "jp-fuke-12419",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12419",
+      "start": "2025-12-01",
+      "prior_id": "jp-fuke-8275",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=8275",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/11_20251120180758_thum.jpg",
+      "type": "old_different"
     }
   ]
 }
