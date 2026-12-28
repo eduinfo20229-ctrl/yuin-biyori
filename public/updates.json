@@ -364,11 +364,12 @@
       "pref": "千葉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "千葉県習志野市藤崎6-15-10",
       "start": "",
       "end": "2026-09-16",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=12"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12512",
+      "abolished": "2026-09-16"
     },
     {
       "id": "pref12-蓮沼-1994-06-01",
@@ -884,11 +885,12 @@
       "pref": "埼玉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "埼玉県川越市清水町13-17",
       "start": "",
       "end": "2026-09-11",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12510",
+      "abolished": "2026-09-11"
     },
     {
       "id": "pref11-小川腰越-2026-04-20",
@@ -936,11 +938,11 @@
       "pref": "埼玉県",
       "status": "使用中",
       "tags": "",
-      "address": "",
+      "address": "埼玉県秩父市荒川贄川644-11",
       "start": "2025-07-07",
       "end": "",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12360"
     },
     {
       "id": "pref11-荒川-!2025-07-04",
@@ -949,11 +951,12 @@
       "pref": "埼玉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "埼玉県秩父市荒川白久1789-1",
       "start": "",
       "end": "2025-07-04",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12359",
+      "abolished": "2025-07-04"
     },
     {
       "id": "pref11-川越大東-!2025-03-14",
@@ -962,11 +965,12 @@
       "pref": "埼玉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "埼玉県川越市かし野台1-13-7",
       "start": "",
       "end": "2025-03-14",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12320",
+      "abolished": "2025-03-14"
     },
     {
       "id": "pref11-川越問屋町簡易-1999-08-05",
@@ -1118,11 +1122,12 @@
       "pref": "埼玉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "埼玉県桶川市若宮1-6-30",
       "start": "",
       "end": "2024-04-30",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1908",
+      "abolished": "2024-04-30"
     },
     {
       "id": "pref11-水深-!2024-02-29",
@@ -1131,11 +1136,12 @@
       "pref": "埼玉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "埼玉県加須市大室212-2",
       "start": "",
       "end": "2024-02-29",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1874",
+      "abolished": "2024-02-29"
     },
     {
       "id": "pref11-西武-2024-02-22",
@@ -1313,11 +1319,12 @@
       "pref": "埼玉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "埼玉県富士見市勝瀬728-1",
       "start": "",
       "end": "2022-03-31",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1588",
+      "abolished": "2022-03-31"
     },
     {
       "id": "pref11-岩槻本町-2022-02-01",
@@ -1352,11 +1359,12 @@
       "pref": "埼玉県",
       "status": "使用終了",
       "tags": "",
-      "address": "",
+      "address": "埼玉県ふじみ野市霞ケ丘1-2-12",
       "start": "",
       "end": "2021-12-30",
       "owned": false,
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11"
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1535",
+      "abolished": "2021-12-30"
     },
     {
       "id": "small-江見駅-2026-12-21",
@@ -1714,8 +1722,10 @@
       "start": "1988-09-01",
       "end": "2026-03-19",
       "status": "使用終了",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
-      "owned": false
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12445",
+      "owned": false,
+      "address": "東京都千代田区神田小川町3-22",
+      "abolished": "2026-03-19"
     },
     {
       "id": "list-上恩方-1980-09-18",
@@ -1773,8 +1783,10 @@
       "start": "1999-09-01",
       "end": "2026-01-30",
       "status": "使用終了",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
-      "owned": false
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12433",
+      "owned": false,
+      "address": "東京都町田市忠生3-7-24",
+      "abolished": "2026-01-30"
     },
     {
       "id": "list-京橋通-1978-11-01",
@@ -1844,8 +1856,10 @@
       "start": "",
       "end": "2025-03-21",
       "status": "使用終了",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
-      "owned": false
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12326",
+      "owned": false,
+      "address": "東京都台東区谷中2-5-23",
+      "abolished": "2025-03-21"
     },
     {
       "id": "list-豊島-2025-03-14",
@@ -1855,8 +1869,9 @@
       "start": "2025-03-14",
       "end": "",
       "status": "使用中",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
-      "owned": false
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12319",
+      "owned": false,
+      "address": "東京都豊島区東池袋3-18-1"
     },
     {
       "id": "list-豊島-end-2025-03-13",
@@ -1866,8 +1881,10 @@
       "start": "",
       "end": "2025-03-13",
       "status": "使用終了",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
-      "owned": false
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12318",
+      "owned": false,
+      "address": "東京都豊島区東池袋3-18-1",
+      "abolished": "2025-03-13"
     },
     {
       "id": "list-江東牡丹一-1985-04-20",
@@ -2296,9 +2313,10 @@
       "end": "2026-03-13",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府大阪市阿倍野区阪南町1-12-31",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12455",
+      "owned": false,
+      "abolished": "2026-03-13"
     },
     {
       "id": "osaka-list-bf4fe727a1015981fd",
@@ -2478,9 +2496,10 @@
       "end": "2024-10-31",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府大阪市北区天満橋1-8-30(OAPタワー2階)",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1960",
+      "owned": false,
+      "abolished": "2024-10-31"
     },
     {
       "id": "osaka-list-721d881280de7fe488",
@@ -2504,9 +2523,10 @@
       "end": "2024-06-28",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府八尾市安中町3-8-13",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1931",
+      "owned": false,
+      "abolished": "2024-06-28"
     },
     {
       "id": "osaka-list-0b151d0c4411e6f31c",
@@ -2544,9 +2564,10 @@
       "end": "2024-03-29",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府大阪市鶴見区放出東3-20-30",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1895",
+      "owned": false,
+      "abolished": "2024-03-29"
     },
     {
       "id": "osaka-list-966c5d8f6f99277c30",
@@ -2557,9 +2578,10 @@
       "end": "2023-03-31",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府大阪市中央区内平野町2-3-13",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1775",
+      "owned": false,
+      "abolished": "2023-03-31"
     },
     {
       "id": "osaka-list-8e525da496d10ecd6b",
@@ -2596,8 +2618,8 @@
       "end": "",
       "status": "不明",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "address": "大阪府大阪市北区大淀中1-1-90-B100(梅田スカイビル地下1階)",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1736",
       "owned": false
     },
     {
@@ -2609,8 +2631,8 @@
       "end": "",
       "status": "不明",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "address": "大阪府岸和田市野田町1-8-9",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1600",
       "owned": false
     },
     {
@@ -2649,9 +2671,10 @@
       "end": "2021-03-19",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府泉南郡田尻町泉州空港中1",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1344",
+      "owned": false,
+      "abolished": "2021-03-19"
     },
     {
       "id": "osaka-list-ab90e25184e09de7d5",
@@ -2714,8 +2737,8 @@
       "end": "",
       "status": "不明",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "address": "大阪府大阪市港区弁天1丁目2-4-100",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=980",
       "owned": false
     },
     {
@@ -2740,9 +2763,10 @@
       "end": "2013-03-29",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府堺市堺区緑町4-152",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=434",
+      "owned": false,
+      "abolished": "2013-03-29"
     },
     {
       "id": "osaka-list-84e612af7b30041663",
@@ -2753,9 +2777,10 @@
       "end": "2015-03-06",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府大阪市住之江区南港北1-14-16",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=651",
+      "owned": false,
+      "abolished": "2015-03-06"
     },
     {
       "id": "osaka-list-4ea196d2f0e94c381d",
@@ -2766,8 +2791,8 @@
       "end": "",
       "status": "不明",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "address": "大阪府泉南市泉州空港南1番地",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=611",
       "owned": false
     },
     {
@@ -2779,9 +2804,10 @@
       "end": "2014-09-30",
       "status": "使用終了",
       "tags": "",
-      "address": "",
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
-      "owned": false
+      "address": "大阪府泉南市泉州空港南1番地",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=610",
+      "owned": false,
+      "abolished": "2014-09-30"
     },
     {
       "id": "osaka-list-fcef8e39f958f23a49",

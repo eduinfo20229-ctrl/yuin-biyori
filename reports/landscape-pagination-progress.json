@@ -33150,5 +33150,325 @@
       "year_underline": "あり",
       "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120921183548_thum.jpg"
     }
+  ],
+  "resolved_dated_legacy": [
+    {
+      "id": "list-豊島-end-2025-03-13",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12318",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
+      "matched_date": "2025-03-13",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12318",
+        "address": "東京都豊島区東池袋3-18-1",
+        "abolished": "2025-03-13"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/5_20250214142704_thum.jpg"
+    },
+    {
+      "id": "list-台東谷中-end-2025-03-21",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12326",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
+      "matched_date": "2025-03-21",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12326",
+        "address": "東京都台東区谷中2-5-23",
+        "abolished": "2025-03-21"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/5_20250304114400_thum.jpg"
+    },
+    {
+      "id": "osaka-list-06b916d37b6566bc59",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12455",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2026-03-13",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12455",
+        "address": "大阪府大阪市阿倍野区阪南町1-12-31",
+        "abolished": "2026-03-13"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20260213151326_thum.png"
+    },
+    {
+      "id": "pref11-川越清水-!2026-09-11",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12510",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2026-09-11",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12510",
+        "address": "埼玉県川越市清水町13-17",
+        "abolished": "2026-09-11"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20260824162301_thum.png"
+    },
+    {
+      "id": "pref12-習志野藤崎-!2026-09-16",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12512",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=12",
+      "matched_date": "2026-09-16",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12512",
+        "address": "千葉県習志野市藤崎6-15-10",
+        "abolished": "2026-09-16"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20260824163810_thum.png"
+    },
+    {
+      "id": "osaka-list-b166d774a2fc7623f3",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1344",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2021-03-19",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1344",
+        "address": "大阪府泉南郡田尻町泉州空港中1",
+        "abolished": "2021-03-19"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20210201145727_thum.jpg"
+    },
+    {
+      "id": "pref11-富士見勝瀬-!2022-03-31",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1588",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2022-03-31",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1588",
+        "address": "埼玉県富士見市勝瀬728-1",
+        "abolished": "2022-03-31"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20220307150915_thum.png"
+    },
+    {
+      "id": "osaka-list-966c5d8f6f99277c30",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1775",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2023-03-31",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1775",
+        "address": "大阪府大阪市中央区内平野町2-3-13",
+        "abolished": "2023-03-31"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20230322145343_thum.png"
+    },
+    {
+      "id": "osaka-list-70041bd9868ec028de",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1895",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2024-03-29",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1895",
+        "address": "大阪府大阪市鶴見区放出東3-20-30",
+        "abolished": "2024-03-29"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20240315141628_thum.png"
+    },
+    {
+      "id": "osaka-list-34df415b04464ee14c",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1931",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2024-06-28",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1931",
+        "address": "大阪府八尾市安中町3-8-13",
+        "abolished": "2024-06-28"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20240611211619_thum.png"
+    },
+    {
+      "id": "osaka-list-49e28aa81219491d54",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1960",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2024-10-31",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1960",
+        "address": "大阪府大阪市北区天満橋1-8-30(OAPタワー2階)",
+        "abolished": "2024-10-31"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20241015204911_thum.png"
+    },
+    {
+      "id": "list-豊島-2025-03-14",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12319",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
+      "matched_date": "2025-03-14",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12319",
+        "address": "東京都豊島区東池袋3-18-1"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/5_20250214144705_thum.jpg"
+    },
+    {
+      "id": "pref11-川越大東-!2025-03-14",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12320",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2025-03-14",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12320",
+        "address": "埼玉県川越市かし野台1-13-7",
+        "abolished": "2025-03-14"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20250220112017_thum.png"
+    },
+    {
+      "id": "pref11-荒川-!2025-07-04",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12359",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2025-07-04",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12359",
+        "address": "埼玉県秩父市荒川白久1789-1",
+        "abolished": "2025-07-04"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20250612142949_thum.png"
+    },
+    {
+      "id": "pref11-荒川-2025-07-07",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12360",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2025-07-07",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12360",
+        "address": "埼玉県秩父市荒川贄川644-11"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20250612143401_thum.png"
+    },
+    {
+      "id": "list-忠生-1999-09-01",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12433",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
+      "matched_date": "2026-01-30",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12433",
+        "address": "東京都町田市忠生3-7-24",
+        "abolished": "2026-01-30"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/5_20260121112515_thum.jpg"
+    },
+    {
+      "id": "list-小川町-1988-09-01",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12445",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=13",
+      "matched_date": "2026-03-19",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12445",
+        "address": "東京都千代田区神田小川町3-22",
+        "abolished": "2026-03-19"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/5_20260220155003_thum.jpg"
+    },
+    {
+      "id": "pref11-上福岡駅前-!2021-12-30",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1535",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2021-12-30",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1535",
+        "address": "埼玉県ふじみ野市霞ケ丘1-2-12",
+        "abolished": "2021-12-30"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20211222162336_thum.jpg"
+    },
+    {
+      "id": "osaka-list-e88d6f2a6050d56d48",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1600",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2022-04-14",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1600",
+        "address": "大阪府岸和田市野田町1-8-9"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20220323161858_thum.jpg"
+    },
+    {
+      "id": "osaka-list-0e82cb962ac51460ed",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1736",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2022-12-05",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1736",
+        "address": "大阪府大阪市北区大淀中1-1-90-B100(梅田スカイビル地下1階)"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20221117093058_thum.jpg"
+    },
+    {
+      "id": "pref11-水深-!2024-02-29",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1874",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2024-02-29",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1874",
+        "address": "埼玉県加須市大室212-2",
+        "abolished": "2024-02-29"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20240208104947_thum.png"
+    },
+    {
+      "id": "pref11-桶川-!2024-04-30",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1908",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=11",
+      "matched_date": "2024-04-30",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1908",
+        "address": "埼玉県桶川市若宮1-6-30",
+        "abolished": "2024-04-30"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/3_20240411132746_thum.png"
+    },
+    {
+      "id": "osaka-list-e59962452b7c4118ab",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=434",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2013-03-29",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=434",
+        "address": "大阪府堺市堺区緑町4-152",
+        "abolished": "2013-03-29"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20130312160208_thum.JPG"
+    },
+    {
+      "id": "osaka-list-335d0dc6c60fe580fa",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=610",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2014-09-30",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=610",
+        "address": "大阪府泉南市泉州空港南1番地",
+        "abolished": "2014-09-30"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20140828175118_thum.JPG"
+    },
+    {
+      "id": "osaka-list-4ea196d2f0e94c381d",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=611",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2014-10-01",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=611",
+        "address": "大阪府泉南市泉州空港南1番地"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20140828181544_thum.JPG"
+    },
+    {
+      "id": "osaka-list-84e612af7b30041663",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=651",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2015-03-06",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=651",
+        "address": "大阪府大阪市住之江区南港北1-14-16",
+        "abolished": "2015-03-06"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20150225112709_thum.png"
+    },
+    {
+      "id": "osaka-list-bd97b6dcaffd6bda08",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=980",
+      "previous_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/result_pre.php?pref_id=27",
+      "matched_date": "2019-03-04",
+      "fields": {
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=980",
+        "address": "大阪府大阪市港区弁天1丁目2-4-100"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20190117170504_thum.png"
+    }
   ]
 }
