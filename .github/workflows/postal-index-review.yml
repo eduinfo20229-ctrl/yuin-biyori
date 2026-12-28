@@ -22,6 +22,10 @@ jobs:
         run: python -m unittest discover -s tools -p test_review_index_changes.py -v
       - name: Test daily review rotation
         run: python -m unittest discover -s tools -p test_plan_index_monitor.py -v
+      - name: Test small-mark reconciliation
+        run: |
+          python -m unittest discover -s tools -p test_stage_small_index.py -v
+          python -m unittest discover -s tools -p test_reconcile_postal_index.py -v
       - name: Prepare bounded review queue
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -34,6 +38,8 @@ jobs:
           fi
       - name: Capture official index changes for review only
         run: python tools/review_index_changes.py --queue review/index/index-queue.json --baseline reports/landscape-first-pages-current.json --output-dir review/index
+      - name: Reconcile captured evidence with published catalog (offline)
+        run: python tools/reconcile_postal_index.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output review/index/reconciliation.json
       - name: Summarize review (never publish)
         if: success()
         run: |
@@ -47,6 +53,13 @@ jobs:
               for p in report['prefectures']:
                   f.write(f"- Prefecture {p['prefecture_id']}: {len(p['new_to_first_page'])} first-page additions, {len(p['removed_from_first_page'])} removals; not proof of abolition.\n")
               f.write(f"\nSmall-mark index captured: {bool(report['small'])}. Details and catalog approval still required.\n")
+              audit=json.loads(Path('review/index/reconciliation.json').read_text())
+              unknown=sum(len(p['unknown_detail_ids']) for p in audit['landscape'])
+              small=audit['small'] or {}
+              items=small.get('items',[])
+              pending=sum(x['status']!='matched' or x.get('published_address_not_contiguous_in_evidence') or bool(x.get('published_deadline_not_found_in_notes')) for x in items)
+              f.write(f"\nUnseen landscape details: {unknown}; small-mark index rows: {len(items)}; identity/date/address/deadline review signals: {pending}.\n")
+              f.write(f"Active or upcoming catalog small marks not listed: {len(small.get('not_listed_active_or_upcoming',[]))}. No abolition inferred.\n")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
