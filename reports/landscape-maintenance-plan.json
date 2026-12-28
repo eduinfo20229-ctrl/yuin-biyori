@@ -1,0 +1,20 @@
+{
+  "checked_date_jst": "2026-12-28",
+  "tasks": [
+    {
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=12531",
+      "prefecture_id": "1",
+      "reason": "near-term-published-use-date"
+    }
+  ],
+  "deferred": [],
+  "max_details": 6,
+  "review_only": true,
+  "source_artifact": {
+    "run": 52223427458,
+    "artifact": 18020732563,
+    "sha256": "edd3ab51df9a3da0ba95e7c1ff30e699e0ca5b965de0bfa827a0edfea7f70e31"
+  },
+  "plan_only": true,
+  "note": "No extra network requests from this historical snapshot; the daily workflow will capture fresh index evidence before following any detail links."
+}

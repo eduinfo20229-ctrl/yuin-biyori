@@ -34,8 +34,8 @@ def index_url(pref):
 def allowed_url(url):
     return url in (ROBOTS,SMALL) or any(url==index_url(p) for p in PREFS)
 
-def read_page(url):
-    if not allowed_url(url): raise PermissionError('Unexpected request URL')
+def read_page(url, *, include_detail=False):
+    if not (allowed_url(url) or (include_detail and DETAIL.fullmatch(url))): raise PermissionError('Unexpected request URL')
     opener=build_opener(NoRedirect())
     req=Request(url,headers={'User-Agent':AGENT})
     with opener.open(req,timeout=30) as r:

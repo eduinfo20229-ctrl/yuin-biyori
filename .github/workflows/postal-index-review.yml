@@ -29,6 +29,7 @@ jobs:
           python -m unittest discover -s tools -p test_stage_small_index.py -v
           python -m unittest discover -s tools -p test_reconcile_postal_index.py -v
           python -m unittest discover -s tools -p test_stage_auto_small_index.py -v
+          python -m unittest discover -s tools -p test_review_landscape_updates.py -v
       - name: Prepare bounded review queue
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -43,6 +44,8 @@ jobs:
         run: python tools/review_index_changes.py --queue review/index/index-queue.json --baseline reports/landscape-first-pages-current.json --output-dir review/index
       - name: Reconcile captured evidence with published catalog (offline)
         run: python tools/reconcile_postal_index.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output review/index/reconciliation.json
+      - name: Collect bounded official landscape detail evidence for review
+        run: python tools/review_landscape_updates.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output-dir review/index/landscape-detail
       - name: Stage strictly verified new small marks (offline)
         id: propose
         run: |
@@ -69,6 +72,9 @@ jobs:
               f.write(f"\nSmall-mark index captured: {bool(report['small'])}. Details and catalog approval still required.\n")
               audit=json.loads(Path('review/index/reconciliation.json').read_text())
               unknown=sum(len(p['unknown_detail_ids']) for p in audit['landscape'])
+              detail=json.loads(Path('review/index/landscape-detail/landscape-detail-review.json').read_text())
+              assert detail['complete'] and not detail['errors']
+              f.write(f"\nLandscape detail evidence: {len(detail['details'])} checked, {len(detail['plan']['deferred'])} deferred; review only.\n")
               small=audit['small'] or {}
               items=small.get('items',[])
               pending=sum(x['status']!='matched' or x.get('published_address_not_contiguous_in_evidence') or bool(x.get('published_deadline_not_found_in_notes')) for x in items)
