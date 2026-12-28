@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-28",
+  "base_catalog_commit": "be66417ea14ecf4a7bbfe3624dd88dd5122e487c",
+  "approved": [
+    {
+      "row": {
+        "id": "jp-fuke-1147",
+        "name": "五明",
+        "kind": "風景印",
+        "pref": "愛媛県",
+        "address": "愛媛県松山市菅沢町甲967-17",
+        "start": "2019-12-25",
+        "end": "",
+        "status": "不明",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1147"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/11_20191216174735_thum.jpg"
+    },
+    {
+      "row": {
+        "id": "jp-fuke-1873",
+        "name": "小禄宇栄原",
+        "kind": "風景印",
+        "pref": "沖縄県",
+        "address": "沖縄県那覇市宇栄原4-2-7",
+        "start": "2024-02-19",
+        "end": "",
+        "status": "不明",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1873"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/13_20240201172126_thum.png"
+    },
+    {
+      "row": {
+        "id": "jp-fuke-342",
+        "name": "富士宮万野簡易局",
+        "kind": "風景印",
+        "pref": "静岡県",
+        "address": "静岡県富士宮市万野原新田3364-9",
+        "start": "2012-07-02",
+        "end": "",
+        "status": "不明",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=342"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120528185541_thum.jpg"
+    },
+    {
+      "row": {
+        "id": "jp-fuke-1482",
+        "name": "千ヶ滝",
+        "kind": "風景印",
+        "pref": "長野県",
+        "address": "長野県北佐久郡軽井沢町長倉2146",
+        "start": "",
+        "end": "",
+        "abolished": "2021-09-30",
+        "status": "使用終了",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1482"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210902142735_thum.jpg"
+    },
+    {
+      "row": {
+        "id": "jp-fuke-831",
+        "name": "京都下立売堀川",
+        "kind": "風景印",
+        "pref": "京都府",
+        "address": "京都府京都市上京区下立売通堀川東入東橋詰町172-1",
+        "start": "",
+        "end": "2017-03-17",
+        "abolished": "2017-03-17",
+        "status": "使用終了",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=831"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20170228151644_thum.JPG"
+    },
+    {
+      "row": {
+        "id": "jp-fuke-1411",
+        "name": "三箇",
+        "kind": "風景印",
+        "pref": "新潟県",
+        "address": "新潟県中魚沼郡津南町三箇乙1224-4",
+        "start": "",
+        "end": "",
+        "abolished": "2021-05-31",
+        "status": "使用終了",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1411"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210517171703_thum.PNG"
+    },
+    {
+      "row": {
+        "id": "jp-fuke-1464",
+        "name": "長岡中島",
+        "kind": "風景印",
+        "pref": "新潟県",
+        "address": "新潟県長岡市水道町1-1-30",
+        "start": "",
+        "end": "",
+        "abolished": "2021-07-30",
+        "status": "使用終了",
+        "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1464"
+      },
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210720104359_thum.jpg"
+    }
+  ],
+  "resolved": [
+    {
+      "id": "jp-fuke-1147",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1147",
+      "name": "五明",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/11_20191216174735_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1873",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1873",
+      "name": "小禄宇栄原",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/13_20240201172126_thum.png",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-342",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=342",
+      "name": "富士宮万野簡易局",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120528185541_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1482",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1482",
+      "name": "千ヶ滝",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210902142735_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-831",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=831",
+      "name": "京都下立売堀川",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20170228151644_thum.JPG",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1411",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1411",
+      "name": "三箇",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210517171703_thum.PNG",
+      "artifact_evidence": [
+        {
+          "run": 51636964998,
+          "artifact": 17791092165,
+          "sha256": "86088c46c64ea3a82e3157d5219acdf13bb0a07c98a3b81a36384092019ce82c"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1464",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1464",
+      "name": "長岡中島",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210720104359_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51636964998,
+          "artifact": 17791092165,
+          "sha256": "86088c46c64ea3a82e3157d5219acdf13bb0a07c98a3b81a36384092019ce82c"
+        }
+      ]
+    }
+  ],
+  "complete_paged_detail_evidence_count": 10189,
+  "additional_authenticated_artifacts": [
+    {
+      "run": 51617522775,
+      "artifact": 17782944719,
+      "sha256": "9b9f46a6329008c48e6ecccd7811a150e27b13534d3a00825ff6e04508afeef2",
+      "expired": false
+    },
+    {
+      "run": 51626792361,
+      "artifact": 17787211769,
+      "sha256": "e29474dfc520bd5dda0bbf4f26f08451cfee515d22cd490aad3d7efef7590d7c",
+      "expired": false
+    },
+    {
+      "run": 51636964998,
+      "artifact": 17791092165,
+      "sha256": "86088c46c64ea3a82e3157d5219acdf13bb0a07c98a3b81a36384092019ce82c",
+      "expired": false
+    },
+    {
+      "run": 51645457339,
+      "artifact": 17794966042,
+      "sha256": "a38626dc3c97049a66d5b78e1c7512e578e829c980dad2085f987c00d18807fa",
+      "expired": false
+    },
+    {
+      "run": 51695965219,
+      "artifact": 17813317776,
+      "sha256": "0a35b09b3cc189fc6a5baa25c7fc32726b96b7915feb7ddf29a68b2ae9d94377",
+      "expired": false
+    },
+    {
+      "run": 51703395617,
+      "artifact": 17817003890,
+      "sha256": "655a407a7de4e885dd1b26b700e1bb3ccd773ac80a58a91fdff71798436970a7",
+      "expired": false
+    },
+    {
+      "run": 51711306010,
+      "artifact": 17820641263,
+      "sha256": "a0aec22ed2d89c128604812b479826158a02a649d2d1bd413e4166bbd937307e",
+      "expired": false
+    },
+    {
+      "run": 51719019006,
+      "artifact": 17823876065,
+      "sha256": "e25b3e34eee65136ea6152733c9c3728e015719e2f1ba1a82301d12eedb63cb9",
+      "expired": false
+    },
+    {
+      "run": 51726624602,
+      "artifact": 17827715026,
+      "sha256": "1b723101f9a321b1255ff8e4c75f94821f9e5f74959e4b9ec58eea74ee09f97d",
+      "expired": false
+    },
+    {
+      "run": 51733597508,
+      "artifact": 17830030233,
+      "sha256": "477c4505113e9b2d2720fb7fddcc4c6898d4a6f63da5f8312e6ced942ba24709",
+      "expired": false
+    },
+    {
+      "run": 51653980186,
+      "artifact": 17795033568,
+      "sha256": "8bc02b299b7263702167a4b66bf6ea00f7ca21cb50a472982ed28efdbcc46cb6"
+    },
+    {
+      "run": 51671447812,
+      "artifact": 17802742896,
+      "sha256": "0655e41bec3571257b1089c19685a416cdadc07df9c1930194f3fcf91eb887ad"
+    },
+    {
+      "run": 51679508749,
+      "artifact": 17807261132,
+      "sha256": "8525c11fad71f085df70b7d162da57f4ca7c5cadb4d3a5b7b1a1a70f123a080d"
+    },
+    {
+      "run": 51687440412,
+      "artifact": 17809704081,
+      "sha256": "eb7107347d54272fbfa23f122e14b7cd276a90bbb80e9c876b78723721578dd1"
+    },
+    {
+      "run": 51749097742,
+      "artifact": 17835205069,
+      "sha256": "d0ba3074dca15b583b1719766462be4fab5b4285d562d596e30ba9e10324dec8"
+    },
+    {
+      "run": 51885763809,
+      "artifact": 17887946829,
+      "sha256": "954189f71639acf53ecd65430a9c768baba5f5612fe3a3f2b5c520fba1a41046"
+    },
+    {
+      "run": 51892307818,
+      "artifact": 17890801044,
+      "sha256": "f030903210b79ef770b2cff34fb7669ebc4194c0ace9ba7b82774cfebd379dac"
+    },
+    {
+      "run": 51898493340,
+      "artifact": 17893155341,
+      "sha256": "c22f98f07ad7c7446c0281fc6c3bc6d9feb34d0586eee30fcd377d8306914ccd"
+    }
+  ],
+  "policy": "All prior records preserved; official abbreviated labels retained without invented suffix; no inferred status or date."
+}

@@ -10927,14 +10927,6 @@
       "reason": "possible duplicate or unconfirmed office version"
     },
     {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1411",
-      "reason": "office name and heading differ"
-    },
-    {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1464",
-      "reason": "office name and heading differ"
-    },
-    {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=246",
       "reason": "office name and heading differ"
     },
@@ -11485,7 +11477,7 @@
     "unchanged": 0,
     "review": 0
   },
-  "published_total_if_deploy_succeeds": 11945,
+  "published_total_if_deploy_succeeds": 11952,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -32607,10 +32599,25 @@
     }
   ],
   "last_cross_batch_review": {
-    "detail_records": 7936,
+    "detail_records": 10189,
     "resolved": 0,
-    "pending": 145,
+    "pending": 143,
     "source_runs": [
+      51617522775,
+      51626792361,
+      51636964998,
+      51645457339,
+      51653980186,
+      51671447812,
+      51679508749,
+      51687440412,
+      51695965219,
+      51703395617,
+      51711306010,
+      51719019006,
+      51726624602,
+      51733597508,
+      51749097742,
       51757548671,
       51764183120,
       51772623553,
@@ -32628,6 +32635,9 @@
       51865670764,
       51872500813,
       51879288257,
+      51885763809,
+      51892307818,
+      51898493340,
       51904620296,
       51910310018,
       51916801754,
@@ -32676,7 +32686,7 @@
       52218802114,
       52226121449
     ],
-    "method": "Offline verified artifact digests; conservative existing pair/variant gates; no network requests."
+    "method": "Offline verified artifact digests, including previously omitted early and completed-resume evidence; original pair/variant gates unchanged."
   },
   "initial_hold_review_history": [
     {
@@ -32815,5 +32825,108 @@
         }
       }
     }
-  ]
+  ],
+  "resolved_exact_official_labels": [
+    {
+      "id": "jp-fuke-1147",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1147",
+      "name": "五明",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/11_20191216174735_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1873",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1873",
+      "name": "小禄宇栄原",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/13_20240201172126_thum.png",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-342",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=342",
+      "name": "富士宮万野簡易局",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/8_20120528185541_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1482",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1482",
+      "name": "千ヶ滝",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210902142735_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-831",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=831",
+      "name": "京都下立売堀川",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/9_20170228151644_thum.JPG",
+      "artifact_evidence": [
+        {
+          "run": 51547123397,
+          "artifact": 17764946182,
+          "sha256": "9b262e5acaec75b3f672a2c34a55fe8304ec48a265b63d0d613d458e75cdd08c",
+          "head_sha": "c7f4d9846c224caa73bc460689a8f9e57dc92f16"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1411",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1411",
+      "name": "三箇",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210517171703_thum.PNG",
+      "artifact_evidence": [
+        {
+          "run": 51636964998,
+          "artifact": 17791092165,
+          "sha256": "86088c46c64ea3a82e3157d5219acdf13bb0a07c98a3b81a36384092019ce82c"
+        }
+      ]
+    },
+    {
+      "id": "jp-fuke-1464",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1464",
+      "name": "長岡中島",
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/6_20210720104359_thum.jpg",
+      "artifact_evidence": [
+        {
+          "run": 51636964998,
+          "artifact": 17791092165,
+          "sha256": "86088c46c64ea3a82e3157d5219acdf13bb0a07c98a3b81a36384092019ce82c"
+        }
+      ]
+    }
+  ],
+  "exact_label_review": {
+    "date": "2026-12-28",
+    "resolved": 7,
+    "method": "Explicit approved exact official label, heading, unique image URL, prefecture, dates, and distinct address/name."
+  }
 }
