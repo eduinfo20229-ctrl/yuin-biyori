@@ -30,6 +30,7 @@ jobs:
           python -m unittest discover -s tools -p test_reconcile_postal_index.py -v
           python -m unittest discover -s tools -p test_stage_auto_small_index.py -v
           python -m unittest discover -s tools -p test_review_landscape_updates.py -v
+          python -m unittest discover -s tools -p test_stage_daily_catalog.py -v
       - name: Prepare bounded review queue
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -46,13 +47,11 @@ jobs:
         run: python tools/reconcile_postal_index.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output review/index/reconciliation.json
       - name: Collect bounded official landscape detail evidence for review
         run: python tools/review_landscape_updates.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output-dir review/index/landscape-detail
-      - name: Stage strictly verified new small marks (offline)
+      - name: Stage strictly verified daily catalog changes (offline)
         id: propose
         run: |
-          if [ -f review/index/small-index.html ]; then
-            python tools/stage_auto_small_index.py --catalog public/updates.json --raw review/index --output-dir review/index/small-proposal
-          fi
-          if [ -f review/index/small-proposal/candidate-feed.json ]; then
+          python tools/stage_daily_catalog.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output-dir review/index/daily-proposal
+          if [ -f review/index/daily-proposal/candidate-feed.json ]; then
             echo 'eligible=true' >> "$GITHUB_OUTPUT"
           else
             echo 'eligible=false' >> "$GITHUB_OUTPUT"
@@ -80,6 +79,8 @@ jobs:
               pending=sum(x['status']!='matched' or x.get('published_address_not_contiguous_in_evidence') or bool(x.get('published_deadline_not_found_in_notes')) for x in items)
               f.write(f"\nUnseen landscape details: {unknown}; small-mark index rows: {len(items)}; identity/date/address/deadline review signals: {pending}.\n")
               f.write(f"Active or upcoming catalog small marks not listed: {len(small.get('not_listed_active_or_upcoming',[]))}. No abolition inferred.\n")
+              proposal=json.loads(Path('review/index/daily-proposal/proposal.json').read_text())
+              f.write(f"Strictly verified catalog changes eligible for full publication tests: {proposal['eligible_changes']}.\n")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -87,8 +88,8 @@ jobs:
           name: postal-index-change-review
           path: review/index/
           retention-days: 90
-  publish-verified-small:
-    # Only a scheduled, successful official snapshot with an additive proposal
+  publish-verified-catalog:
+    # Only a scheduled, successful official snapshot with a verified proposal
     # can write. Manual review runs never publish; all ambiguous rows stay held.
     needs: review
     if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && needs.review.outputs.eligible == 'true'
@@ -108,9 +109,9 @@ jobs:
       - name: Independently regenerate and compare the candidate
         run: |
           set -euo pipefail
-          python tools/stage_auto_small_index.py --catalog public/updates.json --raw review/index --output-dir review/rechecked
-          cmp review/index/small-proposal/candidate-feed.json review/rechecked/candidate-feed.json
-          cmp review/index/small-proposal/proposal.json review/rechecked/proposal.json
+          python tools/stage_daily_catalog.py --catalog public/updates.json --baseline reports/landscape-first-pages-current.json --progress reports/landscape-pagination-progress.json --raw review/index --output-dir review/rechecked
+          cmp review/index/daily-proposal/candidate-feed.json review/rechecked/candidate-feed.json
+          cmp review/index/daily-proposal/proposal.json review/rechecked/proposal.json
           python tools/verify_catalog.py public/updates.json review/rechecked/candidate-feed.json
           cp review/rechecked/candidate-feed.json public/updates.json
           python -m unittest discover -s tools -v
@@ -126,7 +127,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps webkit
           node tools/test_app_mobile.cjs
-      - name: Commit exclusively verified catalog additions with no force push
+      - name: Commit exclusively verified catalog changes with no force push
         id: commit
         env:
           EXPECTED_SHA: ${{ github.sha }}
@@ -144,7 +145,7 @@ jobs:
           test "$(git diff --cached --name-only)" = public/updates.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Publish verified new small marks from official daily index"
+          git commit -m "Publish verified postal mark updates from official daily evidence"
           git push origin HEAD:refs/heads/main
           echo 'published=true' >> "$GITHUB_OUTPUT"
       - name: Trigger tested Pages publication explicitly
