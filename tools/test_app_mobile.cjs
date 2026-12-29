@@ -131,16 +131,19 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#photo label').textContent(),'写真登録');
     await page.locator('#photoSave').click();
     assert.match(await page.locator('#photoSaveStatus').textContent(),/写真を選択/);
-    await page.locator('#file').setInputFiles({name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('bad image')});
+    const imageBytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64');
+    assert.equal(await page.locator('#file').evaluate(el=>el.multiple),true);
+    await page.locator('#file').setInputFiles([{name:'valid.png',mimeType:'image/png',buffer:imageBytes},{name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('bad image')}]);
     await page.locator('#photoSave').click();
     await page.waitForFunction(()=>document.querySelector('#photoSaveStatus').textContent.includes('読み込めません'));
     assert.equal(await page.evaluate(()=>db.photos.length),2);
-    await page.locator('#file').setInputFiles({name:'photo-only.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64')});
+    assert.match(await page.locator('#photoSaveStatus').textContent(),/2\/2枚目/);
+    await page.locator('#file').setInputFiles([{name:'photo-only-1.png',mimeType:'image/png',buffer:imageBytes},{name:'photo-only-2.png',mimeType:'image/png',buffer:imageBytes}]);
     await page.locator('#photoSave').click();
-    await page.waitForFunction(()=>db.photos.length===3);
-    assert.equal(await page.evaluate(()=>db.photos[2].mark),'');
-    assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),3);
-    assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を保存しました。');
+    await page.waitForFunction(()=>db.photos.length===4);
+    assert.deepEqual(await page.evaluate(()=>db.photos.slice(2).map(p=>p.mark)),['','']);
+    assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),4);
+    assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を2枚保存しました。');
 
     await page.getByRole('button',{name:'地図 新着',exact:true}).click();
     assert.equal(await page.locator('#mapList article').count(),0);
@@ -149,7 +152,7 @@ const server=http.createServer((req,res)=>{
     await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
     await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
     await page.reload();await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
-    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,3,'','2026-12-01']);
+    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,4,'','2026-12-01']);
     // Malformed backup must not display a replacement confirmation or mutate saved data.
     await page.getByRole('button',{name:'設定',exact:true}).click();
     const saved=await page.evaluate(()=>localStorage.getItem(key));
