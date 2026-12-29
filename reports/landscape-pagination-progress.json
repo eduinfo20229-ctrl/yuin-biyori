@@ -10931,10 +10931,6 @@
       "reason": "office name and heading differ"
     },
     {
-      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1203",
-      "reason": "end-of-use or period requires review"
-    },
-    {
       "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1301",
       "reason": "official start field is not first-use date"
     },
@@ -11437,7 +11433,7 @@
     "unchanged": 0,
     "review": 0
   },
-  "published_total_if_deploy_succeeds": 11983,
+  "published_total_if_deploy_succeeds": 11984,
   "scope": "Verified initial pages and successive paginated batches; incomplete or ambiguous records retained for review.",
   "batch_history": [
     {
@@ -33535,6 +33531,20 @@
       "prior_unchanged": true,
       "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/11_20251120180758_thum.jpg",
       "type": "old_different"
+    },
+    {
+      "id": "jp-fuke-1203",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1203",
+      "start": "2020-04-01",
+      "prior_id": "jp-fuke-1208",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1208",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/7_20200319093634_thum.png",
+      "type": "separate_new_start",
+      "prior_date_discrepancy_held": {
+        "announcement_date": "2020-03-31",
+        "existing_abolished": "2020-04-01"
+      }
     }
   ]
 }

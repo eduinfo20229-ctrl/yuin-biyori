@@ -44,6 +44,17 @@ def stage(catalog, baseline, progress, initial_report, records, approvals, as_of
             start=parse_date(m[0].group(1));old_date=parse_date(m[0].group(2))
             require(start==parse_date(aa[0].group(1))==parse_date(bb[0].group(1)),'New start dates differ')
             require(len(START_METADATA.findall(note))==1,'Multiple metadata signals')
+        elif kind=='separate_new_start':
+            # A distinct successor is explicitly stated on both pages. Only its
+            # own repeated start is published. A one-day legacy abolition-date
+            # discrepancy is recorded without changing that legacy record.
+            start_line=re.compile(r'('+DATE+')'+DAY+r'から新意匠の風景印を使用します。')
+            remove=re.compile(r'意匠の変更に伴い、現在使用している旧意匠の風景印は('+DATE+')'+DAY+r'をもって廃止します。')
+            starts=list(start_line.finditer(note));m=list(remove.finditer(note))
+            require(len(starts)==len(m)==1,'Exact new/old design notices absent')
+            start=parse_date(f.get('使用開始日'));old_date=parse_date(m[0].group(1))
+            repeated=re.compile(r'使用開始日の('+DATE+')'+DAY+r'.{0,24}の日付での押印')
+            require(start and start==parse_date(starts[0].group(1)) and start in [parse_date(x) for x in repeated.findall(note)],'New start not independently repeated')
         else:
             require(kind in ('old_retired','old_different'),'Unsupported approval')
             require('新規で使用する風景印のデザインを掲載します。' in note,'No explicit new design')
@@ -63,13 +74,20 @@ def stage(catalog, baseline, progress, initial_report, records, approvals, as_of
             old,_=facts(oldrec)
             require(old['start'] and old['start']<start and normalized(oldrec['fields'].get('意匠図案説明')) and normalized(oldrec['fields'].get('意匠図案説明'))!=normalized(f['意匠図案説明']),'No distinct earlier design')
             require(prior['start']==old['start'],'Existing prior date differs')
+        elif kind=='separate_new_start':
+            old=retired_fact(oldrec,as_of=as_of)
+            oldnote=normalized(oldrec['fields'].get('備考'))
+            pair=re.compile(r'('+DATE+')'+DAY+r'からに?意匠図案を変更するため、現在使用 *している風景印は('+DATE+')'+DAY+r'をもって廃止します。')
+            pairs=list(pair.finditer(oldnote))
+            require(len(pairs)==1 and parse_date(pairs[0].group(1))==start and parse_date(pairs[0].group(2))==old_date,'Different or absent predecessor notice')
+            require(old['abolished']==start and prior.get('abolished')==start and prior['status']=='使用終了' and not prior.get('end') and (date.fromisoformat(start)-date.fromisoformat(old_date)).days==1,'Older retirement discrepancy is not the exact adjacent-date case')
         else:
             old=retired_fact(oldrec,as_of=as_of)
             require(old['abolished']==old_date and prior.get('abolished')==old_date and prior['status']=='使用終了','Old retirement not confirmed')
         require(old['name']==new['name']==prior['name'] and old['pref']==new['pref']==prior['pref'] and address_key(old['address'])==address_key(new['address'])==address_key(prior['address']),'Office/address differs')
         img=rec.get('image_urls',[])
         require(len(img)==1 and IMAGE.fullmatch(img[0]) and images[img[0].lower()]==1,'New image not uniquely identified')
-        if kind=='old_different':
+        if kind in ('old_different','separate_new_start'):
             oldimg=oldrec.get('image_urls',[])
             require(len(oldimg)==1 and IMAGE.fullmatch(oldimg[0]) and images[oldimg[0].lower()]==1,'Previous image not unique')
         # A missing image on an independently retired page is not proof of
@@ -84,6 +102,7 @@ def stage(catalog, baseline, progress, initial_report, records, approvals, as_of
         require(not any(x['id']==new['id'] or x.get('source')==s or (x.get('kind')=='風景印' and x.get('pref')==new['pref'] and x.get('source')!=os and (name_key(x['name'])==name_key(new['name']) or address_key(x.get('address'))==address_key(new['address']))) for x in rows),'Other existing identity')
         rows.append(dict(new,tags='',owned=False));pub.add(s)
         accepted.append({'id':new['id'],'source':s,'start':start,'prior_id':prior['id'],'prior_source':os,'prior_unchanged':True,'image_url':img[0],'type':kind})
+        if kind=='separate_new_start':accepted[-1]['prior_date_discrepancy_held']={'announcement_date':old_date,'existing_abolished':prior['abolished']}
     verify(catalog,out);require(rows[:len(catalog['marks'])]==catalog['marks'],'Existing records changed')
     prog['pending_review']=[x for x in prog['pending_review'] if x['source'] not in {a['source'] for a in accepted}]
     prog.setdefault('resolved_clear_successor_dates',[]).extend(accepted);prog['published_total_if_deploy_succeeds']=len(rows)

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-29",
+  "base_catalog_commit": "8007cf6d763710b5e9af29cb8517796f6fa81631",
+  "approvals": [
+    {
+      "detail": 1203,
+      "prior": 1208,
+      "type": "separate_new_start"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "jp-fuke-1203",
+      "source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1203",
+      "start": "2020-04-01",
+      "prior_id": "jp-fuke-1208",
+      "prior_source": "https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=1208",
+      "prior_unchanged": true,
+      "image_url": "https://www.post.japanpost.jp/kitte_hagaki/stamp/preview/img/fuke/7_20200319093634_thum.png",
+      "type": "separate_new_start",
+      "prior_date_discrepancy_held": {
+        "announcement_date": "2020-03-31",
+        "existing_abolished": "2020-04-01"
+      }
+    }
+  ],
+  "evidence_provenance_reference": "Same authenticated evidence corpus as reports/landscape-exact-label-review.json at 9587e49c511b9d8ff45ff172fa787cb8cdee7ff8",
+  "evidence_provenance_sha256": "1b57ac1161d283df728c141dfab385a833efc4285002910779d01a254615b5a2",
+  "policy": "New start stated independently in official start field, new-design notice, mail-order note and old-design notice. Previous date discrepancy remains explicitly held; prior record unchanged."
+}

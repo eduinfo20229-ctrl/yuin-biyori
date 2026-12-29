@@ -38,4 +38,27 @@ class ClearDateTests(unittest.TestCase):
         c,p,r=self.apply();self.assertEqual(c['marks'][1]['start'],'2020-01-02')
         self.new['fields']['備考']+=' 使用開始日が最終押印日です。'
         with self.assertRaises(ValueError):self.apply()
+    def separate_new_start(self):
+        self.approval['type']='separate_new_start'
+        self.old['fields'].pop('使用開始日')
+        self.old['fields']['廃止年月日']='2020年1月2日'
+        self.old['fields']['備考']='※この風景印は2020年1月2日をもって廃止いたしました※ 2020年1月2日(木)からに意匠図案を変更するため、現在使用 している風景印は2020年1月1日(水)をもって廃止します。'
+        self.cat['marks'][0]=dict(retired_fact(self.old,as_of='2026-12-29'),owned=True,memo='keep')
+        self.new['fields']['備考']='2020年1月2日(木)から新意匠の風景印を使用します。 意匠の変更に伴い、現在使用している旧意匠の風景印は2020年1月1日(水)をもって廃止します。 使用開始日の2020年1月2日(木)「2.1.2」の日付での押印。'
+    def test_separate_new_start_holds_prior_discrepancy(self):
+        self.separate_new_start()
+        c,p,r=self.apply();self.assertEqual(c['marks'][0],self.cat['marks'][0])
+        self.assertEqual(c['marks'][1]['start'],'2020-01-02')
+        self.assertEqual(r[0]['prior_date_discrepancy_held'],{'announcement_date':'2020-01-01','existing_abolished':'2020-01-02'})
+    def test_separate_new_start_requires_both_notices(self):
+        self.separate_new_start()
+        self.old['fields']['備考']=self.old['fields']['備考'].replace('2020年1月1日(水)','2019年12月31日(火)')
+        with self.assertRaises(ValueError):self.apply()
+    def test_separate_new_start_refuses_shared_image(self):
+        self.separate_new_start();self.old['image_urls']=self.new['image_urls']
+        with self.assertRaises(ValueError):self.apply()
+    def test_separate_new_start_requires_own_date_repeated(self):
+        self.separate_new_start()
+        self.new['fields']['備考']=self.new['fields']['備考'].replace('使用開始日の2020年1月2日(木)','使用開始日の2020年1月3日(金)')
+        with self.assertRaises(ValueError):self.apply()
 if __name__=='__main__':unittest.main()
