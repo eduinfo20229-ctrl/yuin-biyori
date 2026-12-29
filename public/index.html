@@ -4,7 +4,6 @@
 *{box-sizing:border-box}
 body{font:16px/1.55 Yomogi,"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}
 header{background:var(--deep);color:#fffdf5;padding:12px max(16px,calc((100% - 728px)/2));letter-spacing:.045em;display:flex;align-items:center;gap:12px}
-header .header-logo{display:block;width:44px;height:auto;aspect-ratio:402 / 647;object-fit:contain;border-radius:10% / 6%;flex:none}
 header .brand-text{min-width:0}
 header h1{margin:0;font-size:clamp(22px,6.4vw,27px);font-weight:700;line-height:1.25}
 header .subtitle{font-size:13px;color:#e5f2e9;margin-top:4px}
@@ -85,7 +84,7 @@ nav button:not(.collection-stamp){
 /* The update action is a normal button, not a postage stamp. */
 #autoOpen{border:1px solid var(--teal);border-radius:10px;box-shadow:none;-webkit-mask:none;mask:none;padding:10px 12px}
 #autoOpen:focus-visible{outline:3px solid #a44d45;outline-offset:2px;box-shadow:none}
-</style><header><img class="header-logo" src="./header-logo.png" alt="" width="402" height="647"><div class="brand-text"><h1>ゆうびんあつめ</h1><div class="subtitle">風景印・小型印 × 切手</div></div></header><main><nav id="nav"></nav><div id="view"></div><p class="muted" id="catalogSummary">郵印図鑑の読み込み中</p><section class="panel" id="autoNotice" aria-live="polite"><span id="autoStatus">配信データの確認準備中</span> <button id="autoOpen" hidden>更新内容を見る</button></section></main><script>
+</style><header><div class="brand-text"><h1>ゆうびんあつめ</h1><div class="subtitle">風景印・小型印 × 切手</div></div></header><main><nav id="nav"></nav><div id="view"></div><p class="muted" id="catalogSummary">郵印図鑑の読み込み中</p><section class="panel" id="autoNotice" aria-live="polite"><span id="autoStatus">配信データの確認準備中</span> <button id="autoOpen" hidden>更新内容を見る</button></section></main><script>
 const key='yuin-biyori-v1';const seed={marks:[{id:'m1',name:'富士山郵便局（架空）',kind:'風景印',pref:'山梨県',status:'使用中',tags:'富士山,山',address:'',start:'',end:'',owned:false},{id:'m2',name:'富士山郵便局（架空・旧図柄）',kind:'風景印',pref:'山梨県',status:'使用終了',tags:'富士山,桜',address:'',start:'',end:'',owned:false},{id:'m3',name:'春の切手展（架空）',kind:'小型印',pref:'東京都',status:'使用予定',tags:'桜,切手',address:'',start:'',end:'',owned:false}],stamps:[{id:'s1',name:'富士山の切手（例）',tags:'富士山,山',date:'',value:''},{id:'s2',name:'桜の切手（例）',tags:'桜,花',date:'',value:''}],photos:[]};seed.marks=[];seed.stamps=[];// Compact only the catalog, preserving all fields, records and their order.
 // Version 2 also shortens two repeated official prefixes; user-entered strings
 // starting with the escape marker are escaped, never interpreted as an ID.

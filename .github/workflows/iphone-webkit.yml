@@ -25,4 +25,5 @@ jobs:
       - name: iPhone viewport and WebKit browser flow
         env:
           YUIN_BROWSER: webkit
+          YUIN_PREVIEW: '1'
         run: node tools/test_app_mobile.cjs

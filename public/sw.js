@@ -1,5 +1,5 @@
-const CACHE='yuin-shell-v45';
-const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./fonts/Yomogi-Regular.ttf','./header-logo.png'];
+const CACHE='yuin-shell-v46';
+const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./fonts/Yomogi-Regular.ttf'];
 const INDEX='./index.html';
 const shellUrls=new Set(['./',INDEX].map(a=>new URL(a,self.location.href).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(new URL(a,self.location.href),{cache:'reload'}))))));

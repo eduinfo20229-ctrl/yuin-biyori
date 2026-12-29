@@ -35,8 +35,14 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.evaluate(async()=>{const faces=await document.fonts.load('16px Yomogi','ゆうびんあつめ 郵便局');return faces.some(f=>f.family==='Yomogi'&&f.status==='loaded')}));
     assert.match(await page.locator('body').evaluate(b=>getComputedStyle(b).fontFamily),/^Yomogi/);
     assert.equal(await page.title(),'ゆうびんあつめ');
-    await page.waitForFunction(()=>{const im=document.querySelector('.header-logo');return im.complete&&im.naturalWidth>0});
-    assert.ok(await page.evaluate(()=>{const logo=document.querySelector('.header-logo').getBoundingClientRect(), title=document.querySelector('header h1').getBoundingClientRect();return logo.width>0&&logo.right<title.left&&Math.abs((logo.top+logo.bottom)/2-(title.top+title.bottom)/2)<32}));
+    assert.equal(await page.locator('header .header-logo').count(),0);
+    assert.equal(await page.locator('header h1').innerText(),'ゆうびんあつめ');
+    // Save the initial empty-collection screen for mobile visual review.
+    if(process.env.YUIN_PREVIEW==='1'){
+      const screenshot=await page.screenshot({type:'png',scale:'css'});
+      const encoded=screenshot.toString('base64');
+      for(let i=0;i<encoded.length;i+=4000)console.log('YUIN_PREVIEW:'+encoded.slice(i,i+4000));
+    }
     // Rectangular controls have stamp perforations; the collection seal stays circular.
     assert.equal(await page.locator('#nav button').first().evaluate(b=>getComputedStyle(b).borderRadius),'0px');
     assert.ok(await page.locator('#nav button').first().evaluate(b=>{const c=getComputedStyle(b);return (c.maskImage||c.webkitMaskImage)!=='none'}));
