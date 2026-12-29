@@ -30,16 +30,30 @@ const server=http.createServer((req,res)=>{
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto('http://127.0.0.1:'+server.address().port);
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('変更'));
+    assert.equal(await page.locator('#results article').count(),0);
+    assert.match(await page.locator('#results').textContent(),/都道府県を選ぶ/);
+    assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
+    assert.ok(await page.evaluate(()=>{const a=document.querySelector('.catalog-heading h2').getBoundingClientRect(),b=document.querySelector('.catalog-heading p').getBoundingClientRect();return a.left<b.left && Math.abs(a.top-b.top)<16 && document.documentElement.scrollWidth<=innerWidth}));
+    const busyPref=await page.evaluate(()=>prefs.find(p=>db.marks.some(m=>m.pref===p)));
+    assert.ok(busyPref);
+    await page.locator('#pref').selectOption(busyPref);
+    assert.equal(await page.locator('#results article').count(),await page.evaluate(p=>Math.min(50,db.marks.filter(m=>m.pref===p).length),busyPref));
+    await page.locator('#pref').selectOption('');
+    await page.locator('#filter').selectOption('未収集');
     assert.equal(await page.locator('#results article').count(),50);
     const initial=await page.evaluate(()=>db.marks.map(m=>m.id));const additions=feed.marks.filter(m=>!initial.includes(m.id)).length;const expected=initial.length+additions;assert.ok(additions>=1);
     const first=await page.locator('#results article').first().locator('b').textContent();
     await page.locator('#markNext').click();
     assert.notEqual(await page.locator('#results article').first().locator('b').textContent(),first);
+    await page.locator('#filter').selectOption('すべて');
     await page.locator('#q').fill('世田谷 若林'); 
     assert.ok(await page.locator('#results article').count()>=2);
     // Preserve one owned record + notes + photo through the published update.
     const id=await page.locator('#results [data-owned]').first().getAttribute('data-owned');
+    assert.equal(await page.locator('#results [data-owned]').first().getAttribute('aria-pressed'),'false');
     await page.locator('#results [data-owned]').first().click();
+    assert.equal(await page.locator('#results [data-owned]').first().getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#results [data-owned]').first().locator('.stamp-scene').count(),1);
     await page.evaluate(id=>{const m=db.marks.find(x=>x.id===id);m.memo='既存メモ';m.tags='私の図柄タグ';db.photos.push({id:'existing-photo',mark:id,stamp:'',date:'2026-12-01',note:'既存作品',image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII='});save()},id);
     await page.locator('#autoOpen').click();
     assert.ok((await page.locator('#feedResult').textContent()).includes('新規 '+additions+'件'));
@@ -79,7 +93,7 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(await page.evaluate(()=>({...db.photos[1]})),{...photoBefore,note:'修正した作品メモ',date:'2026-12-24'});
 
     await page.getByRole('button',{name:'地図・新着',exact:true}).click();
-    assert.equal(await page.locator('#mapList article').count(),50);
+    assert.equal(await page.locator('#mapList article').count(),0);
     await page.locator('#mapPref').selectOption('岐阜県');
     assert.equal(await page.locator('#mapList article').count(),await page.evaluate(()=>Math.min(50,db.marks.filter(m=>m.pref==='岐阜県').length)));
     await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
@@ -150,6 +164,7 @@ const server=http.createServer((req,res)=>{
     await page.getByRole('button',{name:'郵印',exact:true}).click();
     // Large catalog stress: no more than 50 cards per page; date display does not mutate persisted catalog.
     await page.evaluate(()=>{for(let i=0;i<1800;i++)db.marks.push({id:'test-'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',end:'',status:'不明',owned:false});render()});
+    await page.locator('#q').fill('試験');
     assert.equal(await page.locator('#results article').count(),50);
     assert.equal(await page.evaluate(()=>db.marks.find(x=>x.id==='test-0').status),'不明');
     // Corrupt local storage must remain untouched, even if a collection action
@@ -158,6 +173,7 @@ const server=http.createServer((req,res)=>{
     await page.evaluate(raw=>localStorage.setItem(key,raw),corrupt);
     await page.reload();
     assert.match(await page.locator('#catalogSummary').textContent(),/保存を停止/);
+    await page.locator('#q').fill('世田谷 若林');
     const writeWarning=new Promise(resolve=>page.once('dialog',async d=>{const msg=d.message();await d.accept();resolve(msg)}));
     await page.locator('#results [data-owned]').first().click();
     assert.match(await writeWarning,/上書きを防止/);

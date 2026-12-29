@@ -1,4 +1,4 @@
-const CACHE='yuin-shell-v36';
+const CACHE='yuin-shell-v37';
 const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX='./index.html';
 const shellUrls=new Set(['./',INDEX].map(a=>new URL(a,self.location.href).href));
@@ -30,3 +30,4 @@ self.addEventListener('fetch',e=>{
   if(!ASSETS.some(a=>new URL(a,self.location.href).href===u.href))return;
   e.respondWith((async()=>await (await caches.open(CACHE)).match(e.request)||fetch(e.request))());
 });
+
