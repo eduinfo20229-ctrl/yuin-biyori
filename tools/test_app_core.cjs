@@ -107,3 +107,7 @@ assert.equal(run("(()=>{const a=[{id:'a',start:'2020-01-01'},{id:'b',start:'2025
 // Keyword search includes location, kind and exact collection/status filters.
 assert.equal(run("markMatches({name:'試験局',pref:'東京都',kind:'風景印',owned:false,start:'2020-01-01'},'2026-12-29','東京 風景印 未収集 使用中','','すべて')"),true);
 assert.equal(run("markMatches({name:'試験局',pref:'東京都',kind:'風景印',owned:true,start:'2020-01-01'},'2026-12-29','東京 未収集','','すべて')"),false);
+
+// Exact design matching; general search entries must not masquerade as individual detail pages.
+assert.match(run("officialSourceLink({id:'list-浅草-2012-04-23',name:'浅草郵便局',pref:'東京都',kind:'風景印',start:'2012-04-23',source:'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/'})"), /detail\.php\?id=327/);
+assert.match(run("officialSourceLink({source:'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/'})"), /公式一覧を見る/);

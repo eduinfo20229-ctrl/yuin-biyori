@@ -91,6 +91,11 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
     assert.ok((await page.locator('#catalogSummary').textContent()).includes('風景印'));
     assert.deepEqual(await page.evaluate(id=>[db.marks.length,db.marks.find(x=>x.id===id).owned,db.marks.find(x=>x.id===id).memo,db.marks.find(x=>x.id===id).tags,db.photos[0].note],id),[expected,true,'既存メモ','私の図柄タグ','既存作品']);
+    // The Asakusa record keeps its existing ID and opens the verified official design.
+    await page.getByRole('button',{name:'郵印',exact:true}).click();
+    await page.locator('#q').fill('浅草郵便局');
+    const asakusa=page.locator('#results article').filter({has:page.locator('[data-owned="list-浅草-2012-04-23"]')});
+    assert.equal(await asakusa.getByRole('link',{name:'公式情報を見る'}).getAttribute('href'),'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=327');
     // A later foreground check detects a newly published row but never silently applies it.
     feed.marks.push({id:'test-periodic-only',name:'定期確認テスト郵便局',kind:'風景印',pref:'東京都',status:'不明',owned:false});
     await page.evaluate(()=>{lastAutoAttempt=Date.now()-CATALOG_CHECK_INTERVAL;return maybeCheckPublished()});
