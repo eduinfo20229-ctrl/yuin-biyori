@@ -95,9 +95,9 @@ nav button:not(.collection-stamp){
 #galleryDetail .gallery-close{display:block;margin:0 0 12px auto;border:1px solid var(--line);border-radius:10px;box-shadow:none;-webkit-mask:none;mask:none;padding:7px 12px}
 #galleryDetail p{overflow-wrap:anywhere}
 /* Update controls follow the rounded panel design rather than the stamp navigation. */
-#fetchFeed,#bundledFeed,#readFeed,#applyFeed{border:1px solid var(--line);border-radius:12px;box-shadow:none;-webkit-mask:none;mask:none;background:var(--paper);color:var(--ink);padding:10px 14px}
-#applyFeed{background:var(--teal);border-color:var(--teal);color:white}
-#fetchFeed:focus-visible,#bundledFeed:focus-visible,#readFeed:focus-visible,#applyFeed:focus-visible{outline:3px solid #a44d45;outline-offset:2px;box-shadow:none}
+#fetchFeed,#bundledFeed,#readFeed,#applyFeed,#export,#template,#bulkPreview,#bulkApply{border:1px solid var(--line);border-radius:12px;box-shadow:none;-webkit-mask:none;mask:none;background:var(--paper);color:var(--ink);padding:10px 14px}
+#applyFeed,#bulkApply{background:var(--teal);border-color:var(--teal);color:white}
+#fetchFeed:focus-visible,#bundledFeed:focus-visible,#readFeed:focus-visible,#applyFeed:focus-visible,#export:focus-visible,#template:focus-visible,#bulkPreview:focus-visible,#bulkApply:focus-visible{outline:3px solid #a44d45;outline-offset:2px;box-shadow:none}
 </style><header><div class="brand-text"><h1>ゆうびんあつめ</h1><div class="subtitle">風景印・小型印</div></div></header><main><nav id="nav"></nav><div id="view"></div><p class="muted" id="catalogSummary">郵印図鑑の読み込み中</p><section class="panel" id="autoNotice" aria-live="polite"><span id="autoStatus">配信データの確認準備中</span> <button id="autoOpen" hidden>更新内容を見る</button></section></main><script>
 const key='yuin-biyori-v1';const seed={marks:[{id:'m1',name:'富士山郵便局（架空）',kind:'風景印',pref:'山梨県',status:'使用中',tags:'富士山,山',address:'',start:'',end:'',owned:false},{id:'m2',name:'富士山郵便局（架空・旧図柄）',kind:'風景印',pref:'山梨県',status:'使用終了',tags:'富士山,桜',address:'',start:'',end:'',owned:false},{id:'m3',name:'春の切手展（架空）',kind:'小型印',pref:'東京都',status:'使用予定',tags:'桜,切手',address:'',start:'',end:'',owned:false}],stamps:[{id:'s1',name:'富士山の切手（例）',tags:'富士山,山',date:'',value:''},{id:'s2',name:'桜の切手（例）',tags:'桜,花',date:'',value:''}],photos:[]};seed.marks=[];seed.stamps=[];// Compact only the catalog, preserving all fields, records and their order.
 // Version 2 also shortens two repeated official prefixes; user-entered strings
