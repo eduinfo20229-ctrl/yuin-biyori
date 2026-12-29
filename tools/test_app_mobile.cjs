@@ -145,6 +145,22 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(await page.evaluate(()=>db.photos.slice(2).map(p=>p.mark)),['','']);
     assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),4);
     assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を2枚保存しました。');
+    // Cancelled deletion is harmless; confirmed deletion removes just that photo.
+    const beforeDelete=await page.evaluate(()=>JSON.stringify(db.photos));
+    await page.locator('[data-gallery-photo="2"]').click();
+    const cancelDelete=new Promise(resolve=>page.once('dialog',async d=>{const msg=d.message();await d.dismiss();resolve(msg)}));
+    await page.locator('#galleryDelete').click();
+    assert.match(await cancelDelete,/この写真を削除/);
+    assert.equal(await page.evaluate(()=>JSON.stringify(db.photos)),beforeDelete);
+    const expectedPhotos=await page.evaluate(()=>db.photos.filter((_,n)=>n!==2));
+    const confirmDelete=new Promise(resolve=>page.once('dialog',async d=>{const msg=d.message();await d.accept();resolve(msg)}));
+    await page.locator('#galleryDelete').click();
+    assert.match(await confirmDelete,/この写真を削除/);
+    await page.waitForFunction(()=>db.photos.length===3&&!storageBusy&&document.querySelector('#photoGalleryStatus').textContent.includes('削除しました'));
+    assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),3);
+    assert.deepEqual(await page.evaluate(()=>db.photos),expectedPhotos);
+    assert.deepEqual(await page.evaluate(async()=>unpackStorage(await readStored()).photos),expectedPhotos);
+
 
     await page.getByRole('button',{name:'地図 新着',exact:true}).click();
     assert.equal(await page.locator('#mapList article').count(),0);
@@ -156,7 +172,7 @@ const server=http.createServer((req,res)=>{
     await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
     await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
     await page.reload();await page.waitForFunction(()=>storageReady);await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
-    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,4,'','2026-12-01']);
+    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,3,'','2026-12-01']);
     // Malformed backup must not display a replacement confirmation or mutate saved data.
     await page.getByRole('button',{name:'設定',exact:true}).click();
     const saved=await page.evaluate(()=>readStored());

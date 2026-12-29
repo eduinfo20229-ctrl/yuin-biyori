@@ -90,6 +90,8 @@ nav button:not(.collection-stamp){
 #galleryDetail img{display:block;max-height:none;width:100%;height:auto;object-fit:contain;border-radius:8px}
 #galleryDetail .gallery-close{display:block;margin:0 0 12px auto;border:1px solid var(--line);border-radius:10px;box-shadow:none;-webkit-mask:none;mask:none;padding:7px 12px}
 #galleryDetail p{overflow-wrap:anywhere}
+#galleryDelete{display:block;margin:12px 0 0 auto;border:1px solid #b9736b;border-radius:10px;box-shadow:none;-webkit-mask:none;mask:none;background:#fff3ec;color:#963e36;padding:8px 14px}
+#galleryDelete:focus-visible{outline:3px solid #a44d45;outline-offset:2px;box-shadow:none}
 #photoSaveStatus:empty,#photoGalleryStatus:empty{display:none}
 #photoSaveStatus,#photoGalleryStatus{margin:8px 0;color:var(--deep);overflow-wrap:anywhere}
 #regions button.region{border:1px solid var(--line);border-radius:12px;box-shadow:none;-webkit-mask:none;mask:none;background:var(--paper);color:var(--ink);padding:10px 14px}
@@ -222,9 +224,10 @@ function connectPager(prefix,change){const prev=document.getElementById(prefix+'
 function galleryName(p){return db.marks.find(m=>m.id===p.mark)?.name||'登録した郵印作品'}
 function showPhotoDetail(i){
  const p=db.photos[i],root=$('#galleryDetail');if(!p)return;
- root.hidden=false;root.innerHTML=`<button type="button" class="gallery-close" id="galleryClose">閉じる</button><img src="${esc(p.image)}" alt="${esc(galleryName(p))}"><p><b>${esc(galleryName(p))}</b></p>`;
+ root.hidden=false;root.innerHTML=`<button type="button" class="gallery-close" id="galleryClose">閉じる</button><img src="${esc(p.image)}" alt="${esc(galleryName(p))}"><p><b>${esc(galleryName(p))}</b></p><button type="button" id="galleryDelete">写真を削除</button>`;
  $('#galleryClose').onclick=()=>{root.hidden=true;root.innerHTML='';const tile=document.querySelector('[data-gallery-photo="'+i+'"]');if(tile)tile.focus()};
 
+ $('#galleryDelete').onclick=async()=>{if(!canMutate())return;const index=db.photos.indexOf(p);if(index<0)return;if(!confirm('この写真を削除しますか？'))return;const button=$('#galleryDelete');button.disabled=true;const original=db.photos;db.photos=original.filter((_,n)=>n!==index);if(!await save()){db.photos=original;button.disabled=false;return}photoGalleryMessage='写真を削除しました。';if(tab==='作品'){render();$('#photoGalleryStatus').scrollIntoView({block:'nearest'})}};
  root.scrollIntoView({block:'nearest'});
 }
 function setupGallery(){
