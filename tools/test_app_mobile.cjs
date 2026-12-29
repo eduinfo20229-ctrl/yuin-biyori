@@ -31,6 +31,9 @@ const server=http.createServer((req,res)=>{
     await page.goto('http://127.0.0.1:'+server.address().port);
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('変更'));
     assert.equal(await page.locator('#results article').count(),0);
+    // Rectangular controls have stamp perforations; the collection seal stays circular.
+    assert.equal(await page.locator('#nav button').first().evaluate(b=>getComputedStyle(b).borderRadius),'0px');
+    assert.ok(await page.locator('#nav button').first().evaluate(b=>{const c=getComputedStyle(b);return (c.maskImage||c.webkitMaskImage)!=='none'}));
     assert.match(await page.locator('#results').textContent(),/都道府県を選ぶ/);
     assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
     assert.ok(await page.evaluate(()=>{const a=document.querySelector('.catalog-heading h2').getBoundingClientRect(),b=document.querySelector('.catalog-heading p').getBoundingClientRect();return a.left<b.left && Math.abs(a.top-b.top)<16 && document.documentElement.scrollWidth<=innerWidth}));
@@ -51,6 +54,7 @@ const server=http.createServer((req,res)=>{
     // Preserve one owned record + notes + photo through the published update.
     const id=await page.locator('#results [data-owned]').first().getAttribute('data-owned');
     assert.equal(await page.locator('#results [data-owned]').first().getAttribute('aria-pressed'),'false');
+    assert.equal(await page.locator('#results [data-owned]').first().evaluate(b=>getComputedStyle(b).borderRadius),'50%');
     await page.locator('#results [data-owned]').first().click();
     assert.equal(await page.locator('#results [data-owned]').first().getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('#results [data-owned]').first().locator('.stamp-scene').count(),1);
