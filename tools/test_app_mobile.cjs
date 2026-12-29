@@ -54,15 +54,15 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).locator('span').innerText(),'関連\n・\n検索');
     assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('span').innerText(),'地図\n・\n新着');
     assert.ok(await page.locator('#autoOpen').evaluate(b=>{const c=getComputedStyle(b);return c.borderRadius==='10px'&&(c.maskImage||c.webkitMaskImage)==='none'}));
-    assert.match(await page.locator('#results').textContent(),/都道府県を選ぶ/);
+    assert.match(await page.locator('#results').textContent(),/郵便局名・地域/);
     assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
     assert.ok(await page.evaluate(()=>{const a=document.querySelector('.catalog-heading h2').getBoundingClientRect(),b=document.querySelector('.catalog-heading p').getBoundingClientRect();return a.left<b.left && Math.abs(a.top-b.top)<16 && document.documentElement.scrollWidth<=innerWidth}));
     const busyPref=await page.evaluate(()=>prefs.find(p=>db.marks.some(m=>m.pref===p)));
     assert.ok(busyPref);
-    await page.locator('#pref').selectOption(busyPref);
+    assert.equal(await page.locator('.catalog-controls select').count(),0);
+    await page.locator('#q').fill(busyPref);
     assert.equal(await page.locator('#results article').count(),await page.evaluate(p=>Math.min(50,db.marks.filter(m=>m.pref===p).length),busyPref));
-    await page.locator('#pref').selectOption('');
-    await page.locator('#filter').selectOption('未収集');
+    await page.locator('#q').fill('未収集');
     assert.equal(await page.locator('#results article').count(),50);
     const ordered=await page.locator('#results [data-owned]').evaluateAll(bs=>bs.map(b=>b.dataset.owned));
     assert.deepEqual(ordered,await page.evaluate(()=>newestMarks(db.marks.filter(m=>!m.owned),new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})).slice(0,50).map(m=>m.id)));
@@ -70,7 +70,6 @@ const server=http.createServer((req,res)=>{
     const first=await page.locator('#results article').first().locator('b').textContent();
     await page.locator('#markNext').click();
     assert.notEqual(await page.locator('#results article').first().locator('b').textContent(),first);
-    await page.locator('#filter').selectOption('すべて');
     await page.locator('#q').fill('世田谷 若林'); 
     assert.ok(await page.locator('#results article').count()>=2);
     // Preserve one owned record + notes + photo through the published update.
@@ -110,13 +109,15 @@ const server=http.createServer((req,res)=>{
     await page.locator('#photo button').click();
     await page.waitForFunction(()=>db.photos.length===2);
     assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'新しい作品']);
-    // A photo's note and date can be corrected without replacing the image or links.
+    // A photo's note can be corrected; hidden legacy dates are preserved.
     const photoBefore=await page.evaluate(()=>({...db.photos[1]}));
     await page.locator('[data-photo-edit="1"]').locator('..').locator('summary').click();
     await page.locator('[data-photo-edit="1"] input[name=note]').fill('修正した作品メモ');
-    await page.locator('[data-photo-edit="1"] input[name=date]').fill('2026-12-24');
+    assert.equal(await page.locator('#photo input[name=date], [data-photo-edit] input[name=date]').count(),0);
+    assert.ok(!(await page.locator('#view').textContent()).includes('押印日'));
+    assert.equal(await page.evaluate(()=>db.photos[0].date),'2026-12-01');
     await page.locator('[data-photo-edit="1"] button').click();
-    assert.deepEqual(await page.evaluate(()=>({...db.photos[1]})),{...photoBefore,note:'修正した作品メモ',date:'2026-12-24'});
+    assert.deepEqual(await page.evaluate(()=>({...db.photos[1]})),{...photoBefore,note:'修正した作品メモ'});
 
     await page.getByRole('button',{name:'地図 新着',exact:true}).click();
     assert.equal(await page.locator('#mapList article').count(),0);
@@ -125,7 +126,7 @@ const server=http.createServer((req,res)=>{
     await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
     await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
     await page.reload();await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
-    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[1].date]),[expected,2,'修正した作品メモ','2026-12-24']);
+    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,2,'修正した作品メモ','2026-12-01']);
     // Malformed backup must not display a replacement confirmation or mutate saved data.
     await page.getByRole('button',{name:'設定',exact:true}).click();
     const saved=await page.evaluate(()=>localStorage.getItem(key));
