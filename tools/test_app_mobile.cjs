@@ -32,11 +32,11 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('変更'));
     assert.equal(await page.locator('#results article').count(),0);
     // Ensure the real, bundled Yomogi font is loaded (not merely a fallback name).
-    assert.ok(await page.evaluate(async()=>{const faces=await document.fonts.load('16px Yomogi','ゆういんあつめ 郵便局');return faces.some(f=>f.family==='Yomogi'&&f.status==='loaded')}));
+    assert.ok(await page.evaluate(async()=>{const faces=await document.fonts.load('16px Yomogi','風景印あつめ 郵便局');return faces.some(f=>f.family==='Yomogi'&&f.status==='loaded')}));
     assert.match(await page.locator('body').evaluate(b=>getComputedStyle(b).fontFamily),/^Yomogi/);
-    assert.equal(await page.title(),'ゆういんあつめ');
+    assert.equal(await page.title(),'風景印あつめ');
     assert.equal(await page.locator('header .header-logo').count(),0);
-    assert.equal(await page.locator('header h1').innerText(),'ゆういんあつめ');
+    assert.equal(await page.locator('header h1').innerText(),'風景印あつめ');
     // Save the initial empty-collection screen for mobile visual review.
     if(process.env.YUIN_PREVIEW==='1'){
       const screenshot=await page.screenshot({type:'png',scale:'css'});
