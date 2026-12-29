@@ -121,6 +121,12 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>db.photos.length===2);
     assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'新しい作品']);
     // A photo's note can be corrected; hidden legacy dates are preserved.
+    assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),2);
+    assert.equal(await page.locator('#galleryGrid .gallery-tile').first().getAttribute('data-gallery-photo'),'1');
+    assert.equal(await page.locator('#galleryDetail').isVisible(),false);
+    await page.locator('[data-gallery-photo="1"]').click();
+    assert.equal(await page.locator('#galleryDetail').isVisible(),true);
+    assert.equal(await page.locator('#galleryDetail img').count(),1);
     const photoBefore=await page.evaluate(()=>({...db.photos[1]}));
     await page.locator('[data-photo-edit="1"]').locator('..').locator('summary').click();
     await page.locator('[data-photo-edit="1"] input[name=note]').fill('修正した作品メモ');
