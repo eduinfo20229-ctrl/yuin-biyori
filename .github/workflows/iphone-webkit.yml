@@ -1,13 +1,13 @@
 name: 郵印日和 iPhone互換性確認
 on:
   push:
-    branches: [main]
+    branches: [main, storage-check-122]
     paths: ['public/**', 'tools/test_app_mobile.cjs', '.github/workflows/iphone-webkit.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: yuin-iphone-webkit
+  group: yuin-iphone-webkit-storage-check
   cancel-in-progress: true
 jobs:
   webkit:
