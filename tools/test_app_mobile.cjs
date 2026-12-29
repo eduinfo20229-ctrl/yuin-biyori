@@ -38,6 +38,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#nav button').first().evaluate(b=>getComputedStyle(b).borderRadius),'0px');
     assert.ok(await page.locator('#nav button').first().evaluate(b=>{const c=getComputedStyle(b);return (c.maskImage||c.webkitMaskImage)!=='none'}));
     assert.ok(await page.locator('#nav button').nth(1).evaluate(b=>{const c=getComputedStyle(b);return c.boxShadow.includes('rgb(50, 109, 98)')&&(c.maskImage||c.webkitMaskImage).includes('4.4px')&&b.getBoundingClientRect().height>=50}));
+    assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height/r.width>=1.25})));
     assert.match(await page.locator('#results').textContent(),/都道府県を選ぶ/);
     assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
     assert.ok(await page.evaluate(()=>{const a=document.querySelector('.catalog-heading h2').getBoundingClientRect(),b=document.querySelector('.catalog-heading p').getBoundingClientRect();return a.left<b.left && Math.abs(a.top-b.top)<16 && document.documentElement.scrollWidth<=innerWidth}));
