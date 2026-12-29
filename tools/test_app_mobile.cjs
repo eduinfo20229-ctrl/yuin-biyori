@@ -103,10 +103,19 @@ const server=http.createServer((req,res)=>{
     assert.match(await page.locator('#results').textContent(),/開始日不明/);
     const photoId=await page.locator('[data-photo-mark]').getAttribute('data-photo-mark');
     await page.locator('[data-photo-mark]').click();
-    assert.equal(await page.locator('#photo select[name=mark]').inputValue(),photoId);
+    assert.equal(await page.locator('#photo select[name=mark]').count(),0);
+    assert.equal(await page.locator('#photoMarkId').inputValue(),photoId);
+    await page.locator('#photoMarkQuery').fill('該当しないテスト文字列');
+    assert.equal(await page.locator('#photoMarkId').inputValue(),'');
+    assert.equal(await page.locator('#photoSave').isDisabled(),true);
+    await page.locator('#photoMarkQuery').fill('テスト郵便局');
+    assert.equal(await page.locator('[data-photo-choice]').count(),1);
+    await page.locator('[data-photo-choice]').click();
+    assert.equal(await page.locator('#photoMarkId').inputValue(),photoId);
+    assert.equal(await page.locator('#photoSave').isEnabled(),true);
     await page.locator('#photo input[name=note]').fill('新しい作品');
     await page.locator('#file').setInputFiles({name:'photo.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64')});
-    await page.locator('#photo button').click();
+    await page.locator('#photoSave').click();
     await page.waitForFunction(()=>db.photos.length===2);
     assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'新しい作品']);
     // A photo's note can be corrected; hidden legacy dates are preserved.
