@@ -10,7 +10,7 @@ const dir=path.join(__dirname,'../public');
 const feed=JSON.parse(fs.readFileSync(path.join(dir,'updates.json'),'utf8'));
 feed.marks.push({id:'test-only-not-published',name:'テスト郵便局',kind:'風景印',pref:'東京都',status:'不明',start:'',end:'',address:'東京都',owned:false});
 let shellRevision='';
-const mime={'index.html':'text/html; charset=utf-8','updates.json':'application/json; charset=utf-8','sw.js':'application/javascript; charset=utf-8','manifest.webmanifest':'application/manifest+json','icon-192.png':'image/png','icon-512.png':'image/png'};
+const mime={'index.html':'text/html; charset=utf-8','updates.json':'application/json; charset=utf-8','sw.js':'application/javascript; charset=utf-8','manifest.webmanifest':'application/manifest+json','icon-192.png':'image/png','icon-512.png':'image/png','fonts/Yomogi-Regular.ttf':'font/ttf'};
 const server=http.createServer((req,res)=>{
   const name=req.url.split('?')[0]==='/'?'index.html':req.url.split('?')[0].slice(1);
   if(!Object.hasOwn(mime,name)){res.writeHead(404);return res.end()}
@@ -31,6 +31,9 @@ const server=http.createServer((req,res)=>{
     await page.goto('http://127.0.0.1:'+server.address().port);
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('変更'));
     assert.equal(await page.locator('#results article').count(),0);
+    // Ensure the real, bundled Yomogi font is loaded (not merely a fallback name).
+    assert.ok(await page.evaluate(async()=>{const faces=await document.fonts.load('16px Yomogi','ゆういんあつめ 郵便局');return faces.some(f=>f.family==='Yomogi'&&f.status==='loaded')}));
+    assert.match(await page.locator('body').evaluate(b=>getComputedStyle(b).fontFamily),/^Yomogi/);
     // Rectangular controls have stamp perforations; the collection seal stays circular.
     assert.equal(await page.locator('#nav button').first().evaluate(b=>getComputedStyle(b).borderRadius),'0px');
     assert.ok(await page.locator('#nav button').first().evaluate(b=>{const c=getComputedStyle(b);return (c.maskImage||c.webkitMaskImage)!=='none'}));
@@ -148,6 +151,7 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('#shell-revision-test').count(),1);
       await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
       assert.equal(await page.evaluate(async()=>!!(await caches.match('./updates.json'))),false);
+      assert.equal(await page.evaluate(async()=>!!(await caches.match('./fonts/Yomogi-Regular.ttf'))),true);
       // A later offline reload must use the refreshed shell, not the original
       // installed version, and restore the full catalog and private collection.
       await ctx.setOffline(true);
