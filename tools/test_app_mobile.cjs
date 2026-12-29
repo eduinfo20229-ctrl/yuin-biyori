@@ -140,16 +140,25 @@ const server=http.createServer((req,res)=>{
     const imageBytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64');
     assert.equal(await page.locator('#file').evaluate(el=>el.multiple),true);
     await page.locator('#file').setInputFiles([{name:'valid.png',mimeType:'image/png',buffer:imageBytes},{name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('bad image')}]);
+    assert.match(await page.locator('#photoSelection').textContent(),/2枚選択済み/);
     await page.locator('#photoSave').click();
     await page.waitForFunction(()=>document.querySelector('#photoSaveStatus').textContent.includes('読み込めません'));
     assert.equal(await page.evaluate(()=>db.photos.length),2);
     assert.match(await page.locator('#photoSaveStatus').textContent(),/2\/2枚目/);
-    await page.locator('#file').setInputFiles([{name:'photo-only-1.png',mimeType:'image/png',buffer:imageBytes},{name:'photo-only-2.png',mimeType:'image/png',buffer:imageBytes}]);
+    assert.match(await page.locator('#photoSelection').textContent(),/2枚選択済み/);
+    await page.locator('#photoClear').click();
+    assert.match(await page.locator('#photoSelection').textContent(),/まだ選択されていません/);
+    // iPhone can select one image at a time; subsequent chooser selections must accumulate.
+    await page.locator('#file').setInputFiles({name:'photo-only-1.png',mimeType:'image/png',buffer:imageBytes});
+    assert.match(await page.locator('#photoSelection').textContent(),/1枚選択済み/);
+    await page.locator('#file').setInputFiles({name:'photo-only-2.png',mimeType:'image/png',buffer:imageBytes});
+    assert.match(await page.locator('#photoSelection').textContent(),/2枚選択済み/);
     await page.locator('#photoSave').click();
     await page.waitForFunction(()=>db.photos.length===4&&!storageBusy&&document.querySelector('#photoGalleryStatus').textContent.includes('保存しました'));
     assert.deepEqual(await page.evaluate(()=>db.photos.slice(2).map(p=>p.mark)),['','']);
     assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),4);
     assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を2枚保存しました。');
+    assert.match(await page.locator('#photoSelection').textContent(),/まだ選択されていません/);
     // Cancelled deletion is harmless; confirmed deletion removes just that photo.
     const beforeDelete=await page.evaluate(()=>JSON.stringify(db.photos));
     await page.locator('[data-gallery-photo="2"]').click();
