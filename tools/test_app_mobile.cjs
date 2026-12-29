@@ -163,6 +163,8 @@ const server=http.createServer((req,res)=>{
 
 
     await page.getByRole('button',{name:'地図 新着',exact:true}).click();
+    assert.equal(await page.getByRole('link',{name:'風景印（公式）',exact:true}).getAttribute('href'),'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/');
+    assert.equal(await page.getByRole('link',{name:'小型印（公式）',exact:true}).getAttribute('href'),'https://www.post.japanpost.jp/enjoy/culture/stamp/small/');
     assert.equal(await page.locator('#mapList article').count(),0);
     const region=page.locator('#regions button[data-region="岐阜県"]');
     assert.deepEqual(await region.evaluate(el=>{const c=getComputedStyle(el);return [c.borderRadius,c.boxShadow]}),['12px','none']);
