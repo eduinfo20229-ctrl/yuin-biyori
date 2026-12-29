@@ -121,3 +121,17 @@ assert.match(run("officialSourceLink(db.marks.find(m=>m.id==='jp-fuke-1001'))"),
 run("db.marks.find(m=>m.id==='jp-fuke-1001').owned=true;db.marks.find(m=>m.id==='jp-fuke-1001').memo='keep';addVerifiedMendaDesign()");
 assert.equal(run("db.marks.find(m=>m.id==='jp-fuke-1001').owned"),true);
 assert.equal(run("db.marks.find(m=>m.id==='jp-fuke-1001').memo"),'keep');
+
+// Only exact linked design IDs are marked as collected; old variants stay separate.
+assert.deepEqual(JSON.parse(run("JSON.stringify(marksOwnedByPhotos([{id:'a',owned:false,memo:'keep'},{id:'b',owned:false},{id:'c',owned:true}],[{mark:'a'},{mark:''},{mark:'missing'}]))")),[{id:'a',owned:true,memo:'keep'},{id:'b',owned:false},{id:'c',owned:true}]);
+
+const migrationData={marks:[{id:'legacy-linked',name:'以前の風景印',kind:'風景印',pref:'東京都',owned:false,memo:'既存記録'},{id:'legacy-other',name:'別の風景印',kind:'風景印',pref:'東京都',owned:false}],stamps:[],photos:[{id:'legacy-photo',mark:'legacy-linked',note:'既存写真',image:'data:image/jpeg;base64,AAAA'},{id:'unlinked-photo',mark:'',image:'data:image/jpeg;base64,BBBB'}]};
+const migrationStorage=new Map([['yuin-biyori-v1',JSON.stringify(migrationData)]]);
+const migrationVm={...c,localStorage:{getItem:k=>migrationStorage.get(k),setItem:(k,v)=>migrationStorage.set(k,v)}};
+vm.createContext(migrationVm);vm.runInContext(s,migrationVm);
+assert.equal(vm.runInContext("db.marks.find(m=>m.id==='legacy-linked').owned",migrationVm),true);
+assert.equal(vm.runInContext("db.marks.find(m=>m.id==='legacy-other').owned",migrationVm),false);
+assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(db.photos)',migrationVm)),migrationData.photos);
+assert.equal(vm.runInContext("unpackStorage(localStorage.getItem(key)).marks.find(m=>m.id==='legacy-linked').owned",migrationVm),true);
+vm.runInContext("db.marks.find(m=>m.id==='legacy-linked').owned=false;syncExistingPhotoOwnership()",migrationVm);
+assert.equal(vm.runInContext("db.marks.find(m=>m.id==='legacy-linked').owned",migrationVm),false);

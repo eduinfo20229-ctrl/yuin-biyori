@@ -92,7 +92,7 @@ const server=http.createServer((req,res)=>{
     assert.ok((await page.locator('#catalogSummary').textContent()).includes('風景印'));
     assert.deepEqual(await page.evaluate(id=>[db.marks.length,db.marks.find(x=>x.id===id).owned,db.marks.find(x=>x.id===id).memo,db.marks.find(x=>x.id===id).tags,db.photos[0].note],id),[expected,true,'既存メモ','私の図柄タグ','既存作品']);
     // The Asakusa record keeps its existing ID and opens the verified official design.
-    await page.getByRole('button',{name:'郵印',exact:true}).click();
+    await page.getByRole('button',{name:'風景印',exact:true}).click();
     await page.locator('#q').fill('浅草郵便局');
     const asakusa=page.locator('#results article').filter({has:page.locator('[data-owned="list-浅草-2012-04-23"]')});
     assert.equal(await asakusa.getByRole('link',{name:'公式情報を見る'}).getAttribute('href'),'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/detail.php?id=327');
@@ -105,7 +105,7 @@ const server=http.createServer((req,res)=>{
     feed.marks.pop();
     await page.evaluate(()=>{lastAutoAttempt=Date.now()-CATALOG_CHECK_INTERVAL;return maybeCheckPublished()});
     await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
-    await page.getByRole('button',{name:'郵印',exact:true}).click();
+    await page.getByRole('button',{name:'風景印',exact:true}).click();
     await page.locator('#q').fill('テスト郵便局');
     assert.equal(await page.locator('#results article').count(),1);
     assert.match(await page.locator('#results').textContent(),/開始日不明/);
@@ -118,6 +118,7 @@ const server=http.createServer((req,res)=>{
     await page.locator('#photoSave').click();
     await page.waitForFunction(()=>db.photos.length===2&&!storageBusy&&document.querySelector('#photoGalleryStatus').textContent.includes('保存しました'));
     assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'']);
+    assert.equal(await page.evaluate(id=>db.marks.find(m=>m.id===id).owned,photoId),true);
     assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を保存しました。');
     // Gallery detail remains usable; old notes and dates remain stored, but no memo field.
     assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),2);
@@ -159,6 +160,15 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),4);
     assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を2枚保存しました。');
     assert.match(await page.locator('#photoSelection').textContent(),/まだ選択されていません/);
+    // An unlinked photo can be associated with an exact design without changing other photos.
+    await page.locator('[data-gallery-photo="3"]').click();
+    await page.locator('#galleryAssociate').click();
+    await page.locator('#galleryMarkSearch').fill('免田 ハート');
+    await page.locator('[data-link-photo-mark="jp-fuke-1001"]').click();
+    await page.waitForFunction(()=>!storageBusy&&db.photos[3].mark==='jp-fuke-1001');
+    assert.equal(await page.evaluate(()=>db.marks.find(m=>m.id==='jp-fuke-1001').owned),true);
+    assert.equal(await page.evaluate(()=>db.photos[2].mark),'');
+    await page.locator('#galleryClose').click();
     // Cancelled deletion is harmless; confirmed deletion removes just that photo.
     const beforeDelete=await page.evaluate(()=>JSON.stringify(db.photos));
     await page.locator('[data-gallery-photo="2"]').click();
@@ -252,7 +262,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
       console.log('Offline service worker: fresh shell, full saved data, offline collection edit, online recovery passed.');
     }
-    await page.getByRole('button',{name:'郵印',exact:true}).click();
+    await page.getByRole('button',{name:'風景印',exact:true}).click();
     // Large catalog stress: no more than 50 cards per page; date display does not mutate persisted catalog.
     await page.evaluate(()=>{for(let i=0;i<1800;i++)db.marks.push({id:'test-'+i,name:'試験'+i+'郵便局',kind:'風景印',pref:'東京都',start:'2020-01-01',end:'',status:'不明',owned:false});render()});
     await page.locator('#q').fill('試験');
