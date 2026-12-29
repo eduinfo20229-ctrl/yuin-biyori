@@ -49,9 +49,10 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('#nav button').nth(1).evaluate(b=>{const c=getComputedStyle(b);return c.boxShadow.includes('rgb(50, 109, 98)')&&(c.maskImage||c.webkitMaskImage).includes('4.4px')&&b.getBoundingClientRect().height>=50}));
     assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height/r.width>=1.25})));
     assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().width<=56)));
-    assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('br').count(),1);
-    assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).locator('br').count(),1);
-    assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).locator('span').innerText(),'関連\n検索');
+    assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('br').count(),2);
+    assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).locator('br').count(),2);
+    assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).locator('span').innerText(),'関連\n・\n検索');
+    assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('span').innerText(),'地図\n・\n新着');
     assert.ok(await page.locator('#autoOpen').evaluate(b=>{const c=getComputedStyle(b);return c.borderRadius==='10px'&&(c.maskImage||c.webkitMaskImage)==='none'}));
     assert.match(await page.locator('#results').textContent(),/都道府県を選ぶ/);
     assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
