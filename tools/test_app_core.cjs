@@ -99,3 +99,7 @@ for (const bad of ['{broken','null','{"marks":[],"stamps":[],"photos":null}']){
  assert.deepEqual(JSON.parse(recovery.get('yuin-biyori-v1')),{marks:[],stamps:[],photos:[]});
 }
 console.log('Unreadable local storage protected; explicit restore passed.');
+
+// Recent catalog results are sorted without changing the underlying record order.
+assert.equal(run("newestMarks([{id:'old',start:'2010-01-01'},{id:'unknown'},{id:'ended',start:'2000-01-01',abolished:'2026-11-01'},{id:'new',start:'2026-10-01',end:'2027-01-01'}],'2026-12-29').map(m=>m.id).join(',')"),'ended,new,old,unknown');
+assert.equal(run("(()=>{const a=[{id:'a',start:'2020-01-01'},{id:'b',start:'2025-01-01'}];newestMarks(a,'2026-12-29');return a.map(x=>x.id).join(',')})()"),'a,b');

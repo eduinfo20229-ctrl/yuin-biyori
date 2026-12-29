@@ -44,6 +44,8 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height/r.width>=1.25})));
     assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().width<=68)));
     assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('br').count(),1);
+    assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).locator('br').count(),1);
+    assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).locator('span').innerText(),'関連\n検索');
     assert.ok(await page.locator('#autoOpen').evaluate(b=>{const c=getComputedStyle(b);return c.borderRadius==='10px'&&(c.maskImage||c.webkitMaskImage)==='none'}));
     assert.match(await page.locator('#results').textContent(),/都道府県を選ぶ/);
     assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
@@ -55,6 +57,8 @@ const server=http.createServer((req,res)=>{
     await page.locator('#pref').selectOption('');
     await page.locator('#filter').selectOption('未収集');
     assert.equal(await page.locator('#results article').count(),50);
+    const ordered=await page.locator('#results [data-owned]').evaluateAll(bs=>bs.map(b=>b.dataset.owned));
+    assert.deepEqual(ordered,await page.evaluate(()=>newestMarks(db.marks.filter(m=>!m.owned),new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})).slice(0,50).map(m=>m.id)));
     const initial=await page.evaluate(()=>db.marks.map(m=>m.id));const additions=feed.marks.filter(m=>!initial.includes(m.id)).length;const expected=initial.length+additions;assert.ok(additions>=1);
     const first=await page.locator('#results article').first().locator('b').textContent();
     await page.locator('#markNext').click();
