@@ -111,3 +111,13 @@ assert.equal(run("markMatches({name:'試験局',pref:'東京都',kind:'風景印
 // Exact design matching; general search entries must not masquerade as individual detail pages.
 assert.match(run("officialSourceLink({id:'list-浅草-2012-04-23',name:'浅草郵便局',pref:'東京都',kind:'風景印',start:'2012-04-23',source:'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/'})"), /detail\.php\?id=327/);
 assert.match(run("officialSourceLink({source:'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/'})"), /公式一覧を見る/);
+
+// The missing Menda heart design has its own stable identity, separate from the old round design.
+assert.equal(payload.marks.filter(m=>m.id==='jp-fuke-1001').length,1);
+assert.equal(payload.marks.find(m=>m.id==='jp-fuke-1002').end,'2019-03-29');
+assert.equal(run("db.marks.filter(m=>m.id==='jp-fuke-1001').length"),1);
+assert.equal(run("markMatches(db.marks.find(m=>m.id==='jp-fuke-1001'),'2026-12-29','免田 ハート','','すべて')"),true);
+assert.match(run("officialSourceLink(db.marks.find(m=>m.id==='jp-fuke-1001'))"),/id=1001/);
+run("db.marks.find(m=>m.id==='jp-fuke-1001').owned=true;db.marks.find(m=>m.id==='jp-fuke-1001').memo='keep';addVerifiedMendaDesign()");
+assert.equal(run("db.marks.find(m=>m.id==='jp-fuke-1001').owned"),true);
+assert.equal(run("db.marks.find(m=>m.id==='jp-fuke-1001').memo"),'keep');
