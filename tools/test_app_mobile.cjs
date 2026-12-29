@@ -147,7 +147,10 @@ const server=http.createServer((req,res)=>{
 
     await page.getByRole('button',{name:'地図 新着',exact:true}).click();
     assert.equal(await page.locator('#mapList article').count(),0);
-    await page.locator('#mapPref').selectOption('岐阜県');
+    const region=page.locator('#regions button[data-region="岐阜県"]');
+    assert.deepEqual(await region.evaluate(el=>{const c=getComputedStyle(el);return [c.borderRadius,c.boxShadow]}),['12px','none']);
+    await region.click();
+    assert.equal(await page.locator('#mapPref').inputValue(),'岐阜県');
     assert.equal(await page.locator('#mapList article').count(),await page.evaluate(()=>Math.min(50,db.marks.filter(m=>m.pref==='岐阜県').length)));
     await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
     await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
