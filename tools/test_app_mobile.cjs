@@ -79,9 +79,10 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#results [data-owned]').first().getAttribute('aria-pressed'),'false');
     assert.equal(await page.locator('#results [data-owned]').first().evaluate(b=>getComputedStyle(b).borderRadius),'50%');
     await page.locator('#results [data-owned]').first().click();
+    await page.waitForFunction(()=>!storageBusy&&document.querySelector('#results [data-owned]').getAttribute('aria-pressed')==='true');
     assert.equal(await page.locator('#results [data-owned]').first().getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('#results [data-owned]').first().locator('.stamp-scene').count(),1);
-    await page.evaluate(id=>{const m=db.marks.find(x=>x.id===id);m.memo='既存メモ';m.tags='私の図柄タグ';db.photos.push({id:'existing-photo',mark:id,stamp:'',date:'2026-12-01',note:'既存作品',image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII='});save()},id);
+    await page.evaluate(async id=>{const m=db.marks.find(x=>x.id===id);m.memo='既存メモ';m.tags='私の図柄タグ';db.photos.push({id:'existing-photo',mark:id,stamp:'',date:'2026-12-01',note:'既存作品',image:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII='});if(!await save())throw Error('save failed')},id);
     await page.locator('#autoOpen').click();
     assert.ok((await page.locator('#feedResult').textContent()).includes('新規 '+additions+'件'));
     const unexpectedDialogs=[];const onDialog=async d=>{unexpectedDialogs.push(d.message());await d.dismiss()};page.on('dialog',onDialog);
@@ -110,7 +111,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#photoSave').isEnabled(),true);
     await page.locator('#file').setInputFiles({name:'photo.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64')});
     await page.locator('#photoSave').click();
-    await page.waitForFunction(()=>db.photos.length===2);
+    await page.waitForFunction(()=>db.photos.length===2&&!storageBusy&&document.querySelector('#photoGalleryStatus').textContent.includes('保存しました'));
     assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'']);
     assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を保存しました。');
     // Gallery detail remains usable; old notes and dates remain stored, but no memo field.
@@ -140,7 +141,7 @@ const server=http.createServer((req,res)=>{
     assert.match(await page.locator('#photoSaveStatus').textContent(),/2\/2枚目/);
     await page.locator('#file').setInputFiles([{name:'photo-only-1.png',mimeType:'image/png',buffer:imageBytes},{name:'photo-only-2.png',mimeType:'image/png',buffer:imageBytes}]);
     await page.locator('#photoSave').click();
-    await page.waitForFunction(()=>db.photos.length===4);
+    await page.waitForFunction(()=>db.photos.length===4&&!storageBusy&&document.querySelector('#photoGalleryStatus').textContent.includes('保存しました'));
     assert.deepEqual(await page.evaluate(()=>db.photos.slice(2).map(p=>p.mark)),['','']);
     assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),4);
     assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を2枚保存しました。');
@@ -154,11 +155,11 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#mapList article').count(),await page.evaluate(()=>Math.min(50,db.marks.filter(m=>m.pref==='岐阜県').length)));
     await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
     await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
-    await page.reload();await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
+    await page.reload();await page.waitForFunction(()=>storageReady);await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
     assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,4,'','2026-12-01']);
     // Malformed backup must not display a replacement confirmation or mutate saved data.
     await page.getByRole('button',{name:'設定',exact:true}).click();
-    const saved=await page.evaluate(()=>localStorage.getItem(key));
+    const saved=await page.evaluate(()=>readStored());
     // Export the actual backup through the UI; it must contain the complete catalog,
     // private notes and photographs, not the compact internal storage format.
     const backup=await page.evaluate(()=>JSON.stringify(db));
@@ -172,20 +173,20 @@ const server=http.createServer((req,res)=>{
     const badDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
     await page.locator('#import').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({marks:[null],stamps:[],photos:[]}))});
     assert.deepEqual(await badDialog,['alert','バックアップ形式が正しくありません']);
-    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),saved);
+    assert.equal(await page.evaluate(()=>readStored()),saved);
     // Mutate private data, decline an import, then recover from the exported file.
-    await page.evaluate(id=>{const mark=db.marks.find(x=>x.id===id);mark.owned=false;mark.memo='復元前';db.photos[0].note='復元前';if(!save())throw Error('save failed')},id);
-    const changed=await page.evaluate(()=>localStorage.getItem(key));
+    await page.evaluate(async id=>{const mark=db.marks.find(x=>x.id===id);mark.owned=false;mark.memo='復元前';db.photos[0].note='復元前';if(!await save())throw Error('save failed')},id);
+    const changed=await page.evaluate(()=>readStored());
     assert.notEqual(changed,saved);
     const declineDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.dismiss();resolve(info)}));
     await page.locator('#import').setInputFiles({name:'cancelled.json',mimeType:'application/json',buffer:exported});
     assert.deepEqual(await declineDialog,['confirm','現在の記録を上書きしますか？']);
-    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),changed);
+    assert.equal(await page.evaluate(()=>readStored()),changed);
     assert.deepEqual(await page.evaluate(id=>[db.marks.find(x=>x.id===id).owned,db.photos[0].note],id),[false,'復元前']);
     const goodDialog=new Promise(resolve=>page.once('dialog',async d=>{const info=[d.type(),d.message()];await d.accept();resolve(info)}));
     await page.locator('#import').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:exported});
     assert.deepEqual(await goodDialog,['confirm','現在の記録を上書きしますか？']);
-    await page.waitForFunction(expected=>JSON.stringify(db)===expected&&JSON.stringify(db)===JSON.stringify(unpackStorage(localStorage.getItem(key))),backup);
+    await page.waitForFunction(async expected=>!storageBusy&&JSON.stringify(db)===expected&&JSON.stringify(db)===JSON.stringify(unpackStorage(await readStored())),backup);
     assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify(db))),JSON.parse(backup));
     // Playwright Chromium supports real service workers. WebKit exercises the
     // iPhone-size app and storage flow above; real iOS offline testing remains manual.
@@ -193,10 +194,10 @@ const server=http.createServer((req,res)=>{
       // Loopback HTTP is a secure context, but the app intentionally registers
       // only on HTTPS in production. Register the unmodified worker explicitly.
       await page.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
-      await page.reload();
+      await page.reload();await page.waitForFunction(()=>storageReady);
       await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
       shellRevision='<div hidden id="shell-revision-test">current</div>';
-      await page.reload();
+      await page.reload();await page.waitForFunction(()=>storageReady);
       assert.equal(await page.locator('#shell-revision-test').count(),1);
       await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
       assert.equal(await page.evaluate(async()=>!!(await caches.match('./updates.json'))),false);
@@ -204,17 +205,18 @@ const server=http.createServer((req,res)=>{
       // A later offline reload must use the refreshed shell, not the original
       // installed version, and restore the full catalog and private collection.
       await ctx.setOffline(true);
-      await page.reload();
+      await page.reload();await page.waitForFunction(()=>storageReady);
       assert.equal(await page.locator('#shell-revision-test').count(),1);
       assert.deepEqual(JSON.parse(await page.evaluate(()=>JSON.stringify(db))),JSON.parse(backup));
       await page.locator('#q').fill('世田谷 若林');
       await page.locator(`[data-owned="${id}"]`).click();
+      await page.waitForFunction(()=>!storageBusy);
       assert.equal(await page.evaluate(id=>db.marks.find(m=>m.id===id).owned,id),false);
-      await page.reload();
+      await page.reload();await page.waitForFunction(()=>storageReady);
       assert.equal(await page.evaluate(id=>db.marks.find(m=>m.id===id).owned,id),false);
       assert.equal(await page.evaluate(()=>db.photos[0].note),'既存作品');
       await ctx.setOffline(false);
-      await page.reload();
+      await page.reload();await page.waitForFunction(()=>storageReady);
       await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
       console.log('Offline service worker: fresh shell, full saved data, offline collection edit, online recovery passed.');
     }
@@ -227,14 +229,14 @@ const server=http.createServer((req,res)=>{
     // Corrupt local storage must remain untouched, even if a collection action
     // or an official update is attempted. Export the original bytes for recovery.
     const corrupt='{"yuinStorage":999,"unreadable":"original raw data"}';
-    await page.evaluate(raw=>localStorage.setItem(key,raw),corrupt);
-    await page.reload();
+    await page.evaluate(raw=>writeStored(raw),corrupt);
+    await page.reload();await page.waitForFunction(()=>storageReady);
     assert.match(await page.locator('#catalogSummary').textContent(),/保存を停止/);
     await page.locator('#q').fill('世田谷 若林');
     const writeWarning=new Promise(resolve=>page.once('dialog',async d=>{const msg=d.message();await d.accept();resolve(msg)}));
     await page.locator('#results [data-owned]').first().click();
     assert.match(await writeWarning,/上書きを防止/);
-    assert.equal(await page.evaluate(()=>localStorage.getItem(key)),corrupt);
+    assert.equal(await page.evaluate(()=>readStored()),corrupt);
     await page.getByRole('button',{name:'設定',exact:true}).click();
     const recoveryDownload=page.waitForEvent('download');
     await page.locator('#export').click();
@@ -244,8 +246,23 @@ const server=http.createServer((req,res)=>{
     const recoveryConfirm=new Promise(resolve=>page.once('dialog',async d=>{const msg=d.message();await d.accept();resolve(msg)}));
     await page.locator('#import').setInputFiles({name:'restore.json',mimeType:'application/json',buffer:exported});
     assert.match(await recoveryConfirm,/元のデータを保存済み/);
-    await page.waitForFunction(expected=>!storageReadError&&JSON.stringify(db)===expected,backup);
-    assert.equal(await page.evaluate(()=>JSON.stringify(unpackStorage(localStorage.getItem(key)))),backup);
+    await page.waitForFunction(expected=>!storageReadError&&!storageBusy&&JSON.stringify(db)===expected,backup);
+    assert.equal(await page.evaluate(async()=>JSON.stringify(unpackStorage(await readStored()))),backup);
+    const migrationCtx=await browser.newContext({...devices['iPhone 13'],isMobile:true,hasTouch:true});
+    const legacy=JSON.parse(backup);
+    const oldPhotos=legacy.photos.slice();
+    await migrationCtx.addInitScript(data=>{if(!localStorage.getItem('yuin-biyori-v1'))localStorage.setItem('yuin-biyori-v1',JSON.stringify(data))},{marks:legacy.marks.slice(0,2),stamps:[],photos:oldPhotos});
+    const migrated=await migrationCtx.newPage();
+    await migrated.goto('http://127.0.0.1:'+server.address().port);
+    await migrated.waitForFunction(()=>storageReady);
+    assert.equal(await migrated.evaluate(()=>!!storageDB&&!storageReadError),true);
+    assert.deepEqual(await migrated.evaluate(()=>db.photos),oldPhotos);
+    // Simulate 30 substantial photographs (over 5 MB) and verify persistence after restart.
+    assert.equal(await migrated.evaluate(async()=>{for(let i=0;i<30;i++)db.photos.push({id:'large-'+i,mark:'',note:'容量試験',image:'data:image/jpeg;base64,'+'A'.repeat(220000)});return await save()}),true);
+    await migrated.reload();await migrated.waitForFunction(()=>storageReady);
+    assert.equal(await migrated.evaluate(()=>db.photos.length),oldPhotos.length+30);
+    assert.deepEqual(await migrated.evaluate(n=>db.photos.slice(0,n),oldPhotos.length),oldPhotos);
+    await migrationCtx.close();
     assert.deepEqual(errors,[]);
     console.log('Mobile browser ('+engine+'): all 23+ assertions passed (updates, pagination, search, photos, map, reload, backup download/cancel/recovery, large catalog, no errors).');
   }finally{await browser.close();server.close()}
