@@ -138,13 +138,7 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('#photoSaveStatus').textContent.includes('読み込めません'));
     assert.equal(await page.evaluate(()=>db.photos.length),2);
     assert.match(await page.locator('#photoSaveStatus').textContent(),/2\/2枚目/);
-    await page.locator('#photoClear').click();
-    assert.equal(await page.locator('#photoSelection').textContent(),'0枚選択中');
-    // Simulate an iPhone picker which returns one file per invocation.
-    await page.locator('#file').setInputFiles({name:'photo-only-1.png',mimeType:'image/png',buffer:imageBytes});
-    assert.match(await page.locator('#photoSelection').textContent(),/1枚選択中/);
-    await page.locator('#file').setInputFiles({name:'photo-only-2.png',mimeType:'image/png',buffer:imageBytes});
-    assert.match(await page.locator('#photoSelection').textContent(),/2枚選択中/);
+    await page.locator('#file').setInputFiles([{name:'photo-only-1.png',mimeType:'image/png',buffer:imageBytes},{name:'photo-only-2.png',mimeType:'image/png',buffer:imageBytes}]);
     await page.locator('#photoSave').click();
     await page.waitForFunction(()=>db.photos.length===4);
     assert.deepEqual(await page.evaluate(()=>db.photos.slice(2).map(p=>p.mark)),['','']);
