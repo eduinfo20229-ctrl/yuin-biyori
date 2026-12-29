@@ -42,6 +42,9 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('#nav button').first().evaluate(b=>{const c=getComputedStyle(b);return (c.maskImage||c.webkitMaskImage)!=='none'}));
     assert.ok(await page.locator('#nav button').nth(1).evaluate(b=>{const c=getComputedStyle(b);return c.boxShadow.includes('rgb(50, 109, 98)')&&(c.maskImage||c.webkitMaskImage).includes('4.4px')&&b.getBoundingClientRect().height>=50}));
     assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height/r.width>=1.25})));
+    assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().width<=68)));
+    assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('br').count(),1);
+    assert.ok(await page.locator('#autoOpen').evaluate(b=>{const c=getComputedStyle(b);return c.borderRadius==='10px'&&(c.maskImage||c.webkitMaskImage)==='none'}));
     assert.match(await page.locator('#results').textContent(),/都道府県を選ぶ/);
     assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
     assert.ok(await page.evaluate(()=>{const a=document.querySelector('.catalog-heading h2').getBoundingClientRect(),b=document.querySelector('.catalog-heading p').getBoundingClientRect();return a.left<b.left && Math.abs(a.top-b.top)<16 && document.documentElement.scrollWidth<=innerWidth}));
@@ -104,7 +107,7 @@ const server=http.createServer((req,res)=>{
     await page.locator('[data-photo-edit="1"] button').click();
     assert.deepEqual(await page.evaluate(()=>({...db.photos[1]})),{...photoBefore,note:'修正した作品メモ',date:'2026-12-24'});
 
-    await page.getByRole('button',{name:'地図・新着',exact:true}).click();
+    await page.getByRole('button',{name:'地図 新着',exact:true}).click();
     assert.equal(await page.locator('#mapList article').count(),0);
     await page.locator('#mapPref').selectOption('岐阜県');
     assert.equal(await page.locator('#mapList article').count(),await page.evaluate(()=>Math.min(50,db.marks.filter(m=>m.pref==='岐阜県').length)));
