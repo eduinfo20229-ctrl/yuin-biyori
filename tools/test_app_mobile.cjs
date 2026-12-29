@@ -105,41 +105,30 @@ const server=http.createServer((req,res)=>{
     assert.match(await page.locator('#results').textContent(),/開始日不明/);
     const photoId=await page.locator('[data-photo-mark]').getAttribute('data-photo-mark');
     await page.locator('[data-photo-mark]').click();
-    assert.equal(await page.locator('#photo select[name=mark],#photo select[name=stamp]').count(),0);
-    assert.equal(await page.locator('#photoMarkId').inputValue(),photoId);
-    await page.locator('#photoMarkQuery').fill('該当しないテスト文字列');
-    assert.equal(await page.locator('#photoMarkId').inputValue(),'');
+    assert.equal(await page.locator('#photo input:not([type=hidden]):not([type=file]),#photo select,#photo textarea').count(),0);
+    assert.equal(await page.locator('#photo input[name=mark]').inputValue(),photoId);
     assert.equal(await page.locator('#photoSave').isEnabled(),true);
-    await page.locator('#photoMarkQuery').fill('テスト郵便局');
-    assert.equal(await page.locator('[data-photo-choice]').count(),1);
-    await page.locator('[data-photo-choice]').click();
-    assert.equal(await page.locator('#photoMarkId').inputValue(),photoId);
-    assert.equal(await page.locator('#photoSave').isEnabled(),true);
-    await page.locator('#photo input[name=note]').fill('新しい作品');
     await page.locator('#file').setInputFiles({name:'photo.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64')});
     await page.locator('#photoSave').click();
     await page.waitForFunction(()=>db.photos.length===2);
-    assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'新しい作品']);
+    assert.deepEqual(await page.evaluate(()=>[db.photos[1].mark,db.photos[1].note]),[photoId,'']);
     assert.equal(await page.locator('#photoGalleryStatus').textContent(),'写真を保存しました。');
-    // A photo's note can be corrected; hidden legacy dates are preserved.
+    // Gallery detail remains usable; old notes and dates remain stored, but no memo field.
     assert.equal(await page.locator('#galleryGrid .gallery-tile').count(),2);
     assert.equal(await page.locator('#galleryGrid .gallery-tile').first().getAttribute('data-gallery-photo'),'1');
     assert.equal(await page.locator('#galleryDetail').isVisible(),false);
     await page.locator('[data-gallery-photo="1"]').click();
     assert.equal(await page.locator('#galleryDetail').isVisible(),true);
     assert.equal(await page.locator('#galleryDetail img').count(),1);
-    const photoBefore=await page.evaluate(()=>({...db.photos[1]}));
-    await page.locator('[data-photo-edit="1"]').locator('..').locator('summary').click();
-    await page.locator('[data-photo-edit="1"] input[name=note]').fill('修正した作品メモ');
-    assert.equal(await page.locator('#photo input[name=date], [data-photo-edit] input[name=date]').count(),0);
+    assert.equal(await page.locator('#galleryDetail input,#galleryDetail textarea,#photo input[name=note]').count(),0);
     assert.ok(!(await page.locator('#view').textContent()).includes('押印日'));
     assert.equal(await page.evaluate(()=>db.photos[0].date),'2026-12-01');
-    await page.locator('[data-photo-edit="1"] button').click();
-    assert.deepEqual(await page.evaluate(()=>({...db.photos[1]})),{...photoBefore,note:'修正した作品メモ'});
+    assert.equal(await page.evaluate(()=>db.photos[0].note),'既存作品');
 
     // Photo-only registration, empty-file feedback and unsupported-image feedback.
     await page.locator('#galleryClose').click();
-    await page.locator('#photoMarkQuery').fill('');
+    assert.equal(await page.locator('#photo input[name=mark]').inputValue(),'');
+    assert.equal(await page.locator('#photo label').textContent(),'写真登録');
     await page.locator('#photoSave').click();
     assert.match(await page.locator('#photoSaveStatus').textContent(),/写真を選択/);
     await page.locator('#file').setInputFiles({name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('bad image')});
@@ -160,7 +149,7 @@ const server=http.createServer((req,res)=>{
     await page.getByRole('button',{name:'更新',exact:true}).click();await page.locator('#bundledFeed').click();
     await page.waitForFunction(()=>document.querySelector('#feedResult').textContent.includes('未反映の変更はありません'));
     await page.reload();await page.waitForFunction(()=>document.querySelector('#autoStatus').textContent.includes('未反映の変更はありません'));
-    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,3,'修正した作品メモ','2026-12-01']);
+    assert.deepEqual(await page.evaluate(()=>[db.marks.length,db.photos.length,db.photos[1].note,db.photos[0].date]),[expected,3,'','2026-12-01']);
     // Malformed backup must not display a replacement confirmation or mutate saved data.
     await page.getByRole('button',{name:'設定',exact:true}).click();
     const saved=await page.evaluate(()=>localStorage.getItem(key));
