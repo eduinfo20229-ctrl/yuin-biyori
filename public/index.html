@@ -1,12 +1,12 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>風景印あつめ</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#20574f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="風景印あつめ"><style> 
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>風景印あつめ</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#b8d7cf"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="風景印あつめ"><style> 
 @font-face{font-family:Yomogi;src:url("./fonts/Yomogi-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 :root{color-scheme:light;--bg:#b8d7cf;--ink:#244740;--teal:#28675d;--deep:#20574f;--paper:#fffdf5;--line:#b8cfc6;--muted:#4b6c64;--accent:#a44d45}
 *{box-sizing:border-box}
 body{font:16px/1.55 Yomogi,"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}
-header{background:var(--deep);color:#fffdf5;padding:12px max(16px,calc((100% - 728px)/2));letter-spacing:.045em;display:flex;align-items:center;gap:12px}
+header{background:transparent;color:var(--ink);padding:12px max(16px,calc((100% - 728px)/2));letter-spacing:.045em;display:flex;align-items:center;gap:12px}
 header .brand-text{min-width:0}
 header h1{margin:0;font-size:clamp(22px,6.4vw,27px);font-weight:700;line-height:1.25}
-header .subtitle{font-size:13px;color:#e5f2e9;margin-top:4px}
+header .subtitle{font-size:13px;color:var(--muted);margin-top:4px}
 main{max-width:760px;margin:0 auto;padding:14px 14px max(18px,env(safe-area-inset-bottom));min-height:calc(100vh - 95px);display:flex;flex-direction:column}
 #view{flex:1;min-width:0}
 button,input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);max-width:100%;box-sizing:border-box;min-height:44px}
@@ -32,9 +32,8 @@ h2,h3{line-height:1.35}h2{font-size:22px;margin:10px 0 16px}
 .catalog-add summary::before{content:"＋";font-weight:bold}.catalog-add[open] summary::before{content:"−"}
 .catalog-empty{padding:22px 12px;text-align:center;border:1px dashed #8db4a6;border-radius:14px;color:var(--ink);background:#e1eee5;font-size:15px}
 #results article{overflow-wrap:anywhere}#results article>b{font-size:17px}
-.collection-stamp{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:88px;height:88px;flex:0 0 88px;border-radius:50%;border:2px dashed #69847a;background:#fcfbf2;color:#506e63;padding:9px 3px;font-size:13px;font-weight:700;line-height:1.1}
-.collection-stamp::before{content:"";position:absolute;inset:5px;border:1px solid currentColor;border-radius:50%;pointer-events:none}
-.collection-stamp.owned{border-style:solid;border-color:var(--accent);color:#963e36;background:#fff0e8;transform:rotate(-3deg)}
+.collection-stamp{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:88px;height:88px;flex:0 0 88px;border-radius:14px;border:1px solid #69847a;background:#fcfbf2;color:#506e63;padding:9px 3px;font-size:13px;font-weight:700;line-height:1.1}
+.collection-stamp.owned{border-style:solid;border-color:var(--accent);color:#963e36;background:#fff0e8}
 .stamp-scene{display:block;position:relative;width:42px;height:24px;color:inherit}
 .stamp-scene::before{content:"";position:absolute;width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%;right:5px;top:0}
 .stamp-scene::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:20px;background:currentColor;clip-path:polygon(0 100%,28% 35%,40% 60%,62% 0,100% 100%,90% 100%,62% 19%,42% 78%,28% 54%,9% 100%)}
@@ -46,37 +45,24 @@ h2,h3{line-height:1.35}h2{font-size:22px;margin:10px 0 16px}
 @media(min-width:540px){nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{font-size:14px}}
 @media(max-width:340px){main{padding-left:10px;padding-right:10px}.catalog-heading{gap:4px}.catalog-heading p{font-size:11px}}
 
-/* Distinct perforated postage stamps: visible on both pale and white backgrounds. */
+/* Rounded controls: square primary navigation, comfortable text actions. */
 button:not(.collection-stamp){
-  border-radius:0;
-  border:0;
-  background:#fffdf5;
-  box-shadow:inset 0 0 0 6px #326d62,inset 0 0 0 7px #a7c9be;
-  --perforations:
-    radial-gradient(circle at 7px 0,transparent 4.4px,#000 4.8px) 0 0/14px 100% repeat-x,
-    radial-gradient(circle at 7px 100%,transparent 4.4px,#000 4.8px) 0 0/14px 100% repeat-x,
-    radial-gradient(circle at 0 7px,transparent 4.4px,#000 4.8px) 0 0/100% 14px repeat-y,
-    radial-gradient(circle at 100% 7px,transparent 4.4px,#000 4.8px) 0 0/100% 14px repeat-y;
-  -webkit-mask:var(--perforations);
-  -webkit-mask-composite:source-in;
-  mask:var(--perforations);
-  mask-composite:intersect;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  box-shadow:none;
   padding:10px 13px;
 }
-nav button:not(.collection-stamp){background:#fffdf5}
+nav button:not(.collection-stamp){background:#fffdf5;border-color:#8eb9ad}
 nav button:not(.collection-stamp).active,button:not(.collection-stamp).active,#autoOpen{
-  background:#20574f;
+  background:var(--teal);
   color:#fffdf5;
-  box-shadow:inset 0 0 0 6px #326d62,inset 0 0 0 7px #e7eddb;
-}
-button:not(.collection-stamp):focus-visible{
-  outline:none;
-  box-shadow:inset 0 0 0 6px #326d62,inset 0 0 0 8px #a44d45;
+  border-color:var(--teal);
 }
 nav{justify-items:center;column-gap:9px;row-gap:10px}
 nav button:not(.collection-stamp){
-  width:100%;max-width:56px;aspect-ratio:3 / 4;min-height:0;
-  padding:8px 5px;font-size:12px;line-height:1.35;
+  width:100%;max-width:56px;aspect-ratio:1;min-height:44px;
+  padding:4px 3px;font-size:12px;line-height:1.15;
   white-space:normal;overflow-wrap:anywhere;
   display:flex;align-items:center;justify-content:center;text-align:center;
 }
