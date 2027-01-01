@@ -43,17 +43,20 @@ const server=http.createServer((req,res)=>{
       const encoded=screenshot.toString('base64');
       for(let i=0;i<encoded.length;i+=4000)console.log('YUIN_PREVIEW:'+encoded.slice(i,i+4000));
     }
-    // Header blends into the background; primary controls are rounded squares without perforations.
+    // Washi cream, vermilion title, fixed bottom navigation with five line icons.
     assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
-    assert.equal(await page.locator('#nav button').first().evaluate(b=>getComputedStyle(b).borderRadius),'12px');
-    assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>{const c=getComputedStyle(b),r=b.getBoundingClientRect();return (c.maskImage||c.webkitMaskImage)==='none'&&r.width>=44&&Math.abs(r.height-r.width)<2}))); 
-    assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().width<=56)));
-    assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('br').count(),2);
+    assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(248, 243, 232)');
+    assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el).color),'rgb(165, 66, 50)');
+    assert.equal(await page.locator('#nav').evaluate(el=>getComputedStyle(el).position),'fixed');
+    assert.ok(await page.locator('#nav').evaluate(el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight)<3));
+    assert.ok(await page.locator('#nav button').evaluateAll(buttons=>buttons.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44&&b.querySelector('svg')})));
+    assert.equal(await page.locator('#nav button svg').count(),5);
+    assert.equal(await page.locator('.collection-progress').count(),1);
     assert.equal(await page.getByRole('button',{name:'関連検索',exact:true}).count(),0);
     assert.equal(await page.getByRole('button',{name:'切手',exact:true}).count(),0);
     assert.equal(await page.locator('#nav button').count(),5);
     assert.equal(await page.locator('header .subtitle').innerText(),'風景印・小型印');
-    assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}).locator('span').innerText(),'地図\n・\n新着');
+    assert.equal(await page.getByRole('button',{name:'地図 新着',exact:true}) .locator('span').innerText(),'地図・新着');
     assert.ok(await page.locator('#autoOpen').evaluate(b=>{const c=getComputedStyle(b);return c.borderRadius==='10px'&&(c.maskImage||c.webkitMaskImage)==='none'}));
     assert.match(await page.locator('#results').textContent(),/郵便局名・地域/);
     assert.equal(await page.evaluate(()=>document.querySelector('main').lastElementChild.id),'autoNotice');
