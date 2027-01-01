@@ -135,3 +135,9 @@ assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(db.photos)',migratio
 assert.equal(vm.runInContext("unpackStorage(localStorage.getItem(key)).marks.find(m=>m.id==='legacy-linked').owned",migrationVm),true);
 vm.runInContext("db.marks.find(m=>m.id==='legacy-linked').owned=false;syncExistingPhotoOwnership()",migrationVm);
 assert.equal(vm.runInContext("db.marks.find(m=>m.id==='legacy-linked').owned",migrationVm),false);
+
+// Every prefecture belongs to exactly one clickable region and counts use actual records.
+assert.equal(run("regionGroups.flatMap(g=>g[3]).length"),47);
+assert.equal(run("new Set(regionGroups.flatMap(g=>g[3])).size"),47);
+assert.equal(run("prefs.every(p=>regionGroups.some(g=>g[3].includes(p)))"),true);
+assert.deepEqual(JSON.parse(run("JSON.stringify(regionCounts([{pref:'東京都',owned:true},{pref:'東京都',owned:false},{pref:'沖縄県',owned:true}]).get('東京都'))")),{total:2,owned:1});

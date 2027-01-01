@@ -192,6 +192,12 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.getByRole('link',{name:'風景印（公式）',exact:true}).getAttribute('href'),'https://www.post.japanpost.jp/enjoy/culture/stamp/fuke/');
     assert.equal(await page.getByRole('link',{name:'小型印（公式）',exact:true}).getAttribute('href'),'https://www.post.japanpost.jp/enjoy/culture/stamp/small/');
     assert.equal(await page.locator('#mapList article').count(),0);
+    assert.equal(await page.locator('#japanRegionMap .region-tile').count(),9);
+    assert.equal(await page.locator('#regions').isVisible(),false);
+    assert.ok(await page.locator('#japanRegionMap .region-tile').evaluateAll(els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44})));
+    await page.locator('[data-japan-region="中部"]').click();
+    assert.equal(await page.locator('#regions button.region').count(),9);
+    assert.equal(await page.locator('[data-japan-region="中部"]').getAttribute('aria-pressed'),'true');
     const region=page.locator('#regions button[data-region="岐阜県"]');
     assert.deepEqual(await region.evaluate(el=>{const c=getComputedStyle(el);return [c.borderRadius,c.boxShadow]}),['12px','none']);
     await region.click();
