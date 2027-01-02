@@ -5,6 +5,26 @@ const els=new Map();function el(sel){if(!els.has(sel))els.set(sel,{innerHTML:'',
 const data=new Map();const c={document:{querySelector:el,getElementById:x=>el('#'+x),querySelectorAll:()=>[],addEventListener(){}},localStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)},location:{protocol:'file:'},navigator:{},console,URL,AbortController,setTimeout,clearTimeout,alert:()=>{},payload};
 vm.createContext(c);vm.runInContext(s,c);
 const run=x=>vm.runInContext(x,c);
+// Upcoming official notices separate landscape retirement dates from small postmark mail deadlines.
+const sections=run(`upcomingPostalSections([
+  {kind:'風景印',name:'後の廃止',abolished:'2027-01-20',deadline:'2026-12-25'},
+  {kind:'風景印',name:'先の使用終了',end:'2027-01-05',owned:true},
+  {kind:'風景印',name:'新規使用',start:'2027-01-04',deadline:'2027-01-04'},
+  {kind:'風景印',name:'終了済み',end:'2026-12-30'},
+  {kind:'小型印',name:'後の小型印',deadline:'2027-01-12'},
+  {kind:'小型印',name:'今日締切',deadline:'2027-01-02'},
+  {kind:'小型印',name:'締切済み小型印',deadline:'2026-12-31',end:'2027-01-10'}
+],'2027-01-02')`);
+const [landscapeSection,smallSection]=sections.split('<section aria-label="小型印の締切">');
+assert.match(landscapeSection,/<h3>風景印の廃止<\/h3>/);
+assert.match(smallSection,/<h3>小型印の締切<\/h3>/);
+assert.ok(landscapeSection.indexOf('先の使用終了')<landscapeSection.indexOf('後の廃止'));
+assert.match(landscapeSection,/郵頼締切：2026-12-25（締切済み）/);
+assert.match(landscapeSection,/収集済み/);
+assert.doesNotMatch(landscapeSection,/新規使用|終了済み|今日締切/);
+assert.ok(smallSection.indexOf('今日締切')<smallSection.indexOf('後の小型印'));
+assert.doesNotMatch(smallSection,/締切済み小型印|先の使用終了|後の廃止/);
+assert.match(run("upcomingPostalSections([],'2027-01-02')"),/今後の廃止・使用終了予定はありません。.*今後の郵頼締切はありません。/);
 const initial=run('db.marks.length'),expected=run('new Set([...db.marks,...payload.marks].map(m=>m.id)).size');assert.ok(initial>=228);
 assert.equal(run("pageWindow(db.marks,0).items.length"),50);
 assert.equal(run("pageWindow(db.marks,100000).items.length"),(initial-1)%50+1);
